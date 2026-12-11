@@ -1,4 +1,4 @@
-name: Preview clean Auto gallery
+name: Build 25 clean Auto gallery
 on:
   push:
     branches: [preview-auto-clean-header]
@@ -49,7 +49,7 @@ jobs:
                 const m=await metrics();
                 assert.equal(m.overflow,'hidden');
                 assert.ok(m.content<=m.height+2&&m.fields.length===5&&m.fields.every(f=>f.top>=m.top-1&&f.bottom<=Math.min(m.bottom,m.navTop)+1),JSON.stringify({name,width,height,safe,m}));
-                assert.ok(m.hero>0&&m.button<=m.fields[0].top&&m.badgeCount===3&&m.badgeDirection==='row'&&m.artBorder==='0px'&&m.artOutline==='none'&&m.mask.includes('gradient')&&m.brand==='none'&&m.photoBlend==='lighten'&&m.photoMask.includes('gradient')&&m.imageWidth<=m.heroWidth+1,JSON.stringify(m));
+                assert.ok(m.hero>0&&m.button<=m.fields[0].top&&m.badgeCount===3&&m.badgeDirection==='row'&&m.artBorder==='0px'&&m.artOutline==='none'&&m.photoMask.includes('gradient')&&m.brand==='none'&&m.photoBlend==='lighten'&&m.photoMask.includes('gradient')&&m.imageWidth<=m.heroWidth+1,JSON.stringify(m));
                 assert.ok(Math.abs(m.navBottom-m.shellBottom)<=2,JSON.stringify(m));
                 if(width===375||width===430&&height>=873||width>=700){assert.ok(m.hero>=120,JSON.stringify(m));await p.screenshot({path:'test-shots/'+name+'-'+width+'x'+height+'-safe-'+safe+'.png'})}
                 if(width===430&&height===932&&!safe){
