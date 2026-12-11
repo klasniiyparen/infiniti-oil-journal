@@ -107,7 +107,7 @@ body.home-locked main{flex:1 1 0;min-height:0;padding-bottom:6px;overflow:hidden
 body.home-locked #home{flex:1 1 0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto auto auto auto auto;gap:clamp(4px,1.1vh,10px);justify-content:normal;align-content:stretch;overflow:hidden}
 body.home-locked header.home-header{height:clamp(48px,10vh,calc(var(--u)*26))}
 body.home-locked header img{max-height:100%;width:calc(var(--u)*48.4);height:clamp(44px,9.5vh,calc(var(--u)*24.7))}
-body.home-locked #home .hero{height:auto;min-height:0;max-height:calc(var(--u)*32);background-size:cover;background-position:center}
+body.home-locked #home .hero{height:auto;min-height:0;max-height:calc(var(--u)*32);margin:0;background-size:cover;background-position:center}
 body.home-locked .heading{min-height:0;margin:0;padding:0 6px;gap:8px}
 body.home-locked .heading h1{font-size:clamp(17px,5.4vw,27px);line-height:1.15}
 body.home-locked .heading .muted{font-size:clamp(11px,3.8vw,16px);margin-top:2px}
@@ -236,7 +236,7 @@ const $=id=>document.getElementById(id), key='infiniti-oil-journal-v1';const ico
   }
   if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)){
     navigator.serviceWorker.addEventListener('controllerchange',()=>{if(updating)reload()});
-    navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{registration=reg;check()}).catch(()=>{});
+    navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{registration=reg;if(reg.waiting)workerBuild(reg.waiting).then(build=>{if(build===BUILD&&reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'})});check()}).catch(()=>{});
   }
   update.onclick=async()=>{
     if(updating)return;updating=true;update.disabled=true;update.textContent='Обновление…';refreshUpdate();
