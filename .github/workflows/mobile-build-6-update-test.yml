@@ -1,0 +1,57 @@
+name: Mobile Build 6 update integration
+on:
+  push:
+    branches: [mobile-build-6]
+    paths:
+      - '.github/workflows/mobile-build-6-update-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  update-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test real service worker update
+        run: |
+          npm install --prefix /tmp/oil-update --no-save playwright@1.58.2
+          python3 -m http.server 8765 >/tmp/oil-server.log 2>&1 &
+          cat > /tmp/oil-update/test.cjs <<'TEST'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          const fs=require('node:fs');
+          const url='http://127.0.0.1:8765/';
+          (async()=>{
+           const browser=await chromium.launch({channel:'chrome'});
+           const c=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'ru-RU'});
+           const page=await c.newPage();
+           await page.goto(url);await page.locator('#splash').waitFor({state:'hidden'});
+           await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+           await page.locator('#home [data-go="add"]').click();await page.locator('#mileage').fill('240000');await page.locator('#next').fill('250000');await page.locator('#oilName').fill('Test 5W-40');
+           await page.locator('#entryForm button[type=submit]').click();await page.locator('#latest').getByText('Test 5W-40').waitFor();
+           assert.equal(await page.locator('#updateApp').isVisible(),false);
+           await c.setOffline(true);await page.reload();await page.locator('#latest').getByText('Test 5W-40').waitFor();await c.setOffline(false);
+           console.log('Offline cache and local journal PASS');
+           const sw=fs.readFileSync('sw.js','utf8'), html=fs.readFileSync('index.html','utf8');
+           assert.ok(sw.includes('BUILD=6'));assert.ok(html.includes('BUILD=6'));
+           fs.writeFileSync('index.html',html.replace('BUILD=6','BUILD=7').replace('Mobile Build 6. Независимый','Mobile Build 7. Независимый'));
+           fs.writeFileSync('sw.js',sw.replace('BUILD=6','BUILD=7'));
+           fs.writeFileSync('version.json',JSON.stringify({version:'0.1.0',build:7}));
+           await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+           await page.locator('#updateApp').waitFor({state:'visible'});
+           assert.ok((await page.locator('#about').textContent()).includes('Build 6'));
+           await page.locator('#updateApp').click();
+           await page.waitForFunction(()=>document.querySelector('#about').textContent.includes('Build 7'),{},{timeout:35000});
+           await page.locator('#latest').getByText('Test 5W-40').waitFor();
+           assert.equal(await page.locator('#updateApp').isVisible(),false);
+           await c.setOffline(true);await page.reload();await page.locator('#latest').getByText('Test 5W-40').waitFor();
+           assert.ok((await page.locator('#about').textContent()).includes('Build 7'));
+           console.log('Real service-worker update 6 to 7, persistence and offline reload PASS');
+           await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          TEST
+          node /tmp/oil-update/test.cjs

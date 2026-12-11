@@ -1,0 +1,71 @@
+name: Mobile Build 6 smoke tests
+on:
+  push:
+    branches: [mobile-build-6]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependencies
+        run: |
+          npm install --prefix /tmp/oil-tests --no-save playwright@1.58.2
+          /tmp/oil-tests/node_modules/.bin/playwright install --with-deps webkit
+      - name: Validate JavaScript and mobile browser screens
+        run: |
+          node --check sw.js
+          python3 -m http.server 8765 >/tmp/oil-test-server.log 2>&1 &
+          cat > /tmp/oil-tests/test.cjs <<'TEST'
+          const {chromium,webkit}=require('playwright');
+          const assert=require('node:assert/strict');
+          const URL='http://127.0.0.1:8765/';
+          const key='infiniti-oil-journal-v1';
+          (async()=>{
+           for(const [name,engine,opts] of [['Chromium',chromium,{channel:'chrome'}],['WebKit',webkit,{}]]){
+           const browser=await engine.launch(opts);
+           const dimensions=[[320,480],[320,568],[375,667],[390,844],[430,932],[360,640],[412,732],[480,320],[667,375],[844,390],[1024,768]];
+           for(const [width,height] of dimensions){
+            const c=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true,serviceWorkers:'block',locale:'ru-RU'});
+            await c.addInitScript(({key})=>localStorage.setItem(key,JSON.stringify({entries:[{id:'one',date:'2026-12-10',mileage:242500,next:252500,oilName:'Motul 8100 X-cess 5W-40 '+ 'А'.repeat(70)}],car:{model:'FX35 (S50)',year:2003}})),{key});
+            const page=await c.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+            await page.route('**/version.json?*',r=>r.fulfill({json:{version:'0.1.0',build:7}}));
+            await page.goto(URL);await page.locator('#splash').waitFor({state:'hidden'});await page.locator('#updateApp').waitFor({state:'visible'});
+            await page.locator('#installApp').waitFor({state:'visible'});
+            const metrics=await page.evaluate(()=>{
+             const home=document.getElementById('home'),r=home.getBoundingClientRect(),nav=document.querySelector('.nav').getBoundingClientRect();
+             const visible=[...home.children].filter(e=>e.getClientRects().length&&getComputedStyle(e).display!=='none');
+             const clipped=visible.filter(e=>{const b=e.getBoundingClientRect();return b.bottom>r.bottom+1||b.top<r.top-1||b.left<r.left-1||b.right>r.right+1}).map(e=>e.id||e.className);
+             const inner=[...document.querySelectorAll('#latest .data,.pwa-action')].filter(e=>e.getClientRects().length).filter(e=>e.scrollWidth>e.clientWidth+3).map(e=>e.className);
+             return {clipped,inner,scrollHeight:document.documentElement.scrollHeight,scrollWidth:document.documentElement.scrollWidth,height:innerHeight,width:innerWidth,navBottom:nav.bottom};
+            });
+            assert.equal(metrics.clipped.length,0,JSON.stringify({name,width,height,metrics}));
+            assert.equal(metrics.inner.length,0,JSON.stringify({name,width,height,metrics}));
+            assert.ok(metrics.scrollHeight<=metrics.height+2,JSON.stringify(metrics));
+            assert.ok(metrics.scrollWidth<=metrics.width+2,JSON.stringify(metrics));
+            assert.ok(metrics.navBottom<=metrics.height+1,JSON.stringify(metrics));
+            assert.deepEqual(errors,[]);
+            console.log(name,width,height,'PASS',JSON.stringify(metrics));
+            await c.close();
+           }
+           // Test ordinary navigation, browser installation fallback, and preserved journal.
+           const c=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block',locale:'ru-RU'});
+           const page=await c.newPage();await page.route('**/version.json?*',r=>r.fulfill({json:{version:'0.1.0',build:6}}));
+           await page.goto(URL);await page.locator('#splash').waitFor({state:'hidden'});assert.equal(await page.locator('#updateApp').isVisible(),false);
+           await page.locator('#installApp').click();await page.locator('#installGuide').waitFor({state:'visible'});await page.locator('#closeInstall').click();
+           await page.locator('#home [data-go="add"]').click();await page.locator('#mileage').fill('10000');await page.locator('#next').fill('15000');await page.locator('#oilName').fill('Demo oil 5W-40');await page.locator('#entryForm button[type=submit]').click();
+           await page.locator('#latest').getByText('Demo oil 5W-40').waitFor();
+           await page.reload();await page.locator('#splash').waitFor({state:'hidden'});await page.locator('#latest').getByText('Demo oil 5W-40').waitFor();
+           await page.evaluate(()=>window.dispatchEvent(new Event('appinstalled')));assert.equal(await page.locator('#installApp').isVisible(),false);
+           console.log(name,'install guide, journal persistence, update visibility PASS');
+           await browser.close();
+           }
+          })().catch(e=>{console.error(e);process.exit(1)});
+          TEST
+          node /tmp/oil-tests/test.cjs
