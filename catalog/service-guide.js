@@ -28,6 +28,14 @@ const INFINITI_GUIDE={
     "obd": {
       "name": "Справочник общих кодов OBD-II",
       "url": "https://obd2.com/dtc-library/powertrain-codes/"
+    },
+    "fxLU": {
+      "name": "Заводское руководство 2003 FX, LU-9–10 и LU-26–27 (архив NICOclub)",
+      "url": "https://www.nicoclub.com/service-manual?fsm_download=FX%2F2003+FX45-35%2Flu.pdf"
+    },
+    "fxTSB": {
+      "name": "Бюллетень INFINITI ITB06-009, март 2006 (архив)",
+      "url": "https://charm.li/Infiniti/2003/FX35%20RWD%20V6-3.5L%20%28VQ35DE%29/Repair%20and%20Diagnosis/Technical%20Service%20Bulletins/Customer%20Interest/Engine%20-%20Oil%20Leaks%20From%20Oil%20Cooler%20Oil%20Seal/"
     }
   },
   "sections": [
@@ -300,7 +308,11 @@ const INFINITI_GUIDE={
       "part": "15208-65F0E",
       "standard": "12 070 км / 6 месяцев",
       "severe": "6 035 км / 3 месяца",
-      "rwdOil": "4,7 л с фильтром; 4,4 л без фильтра"
+      "rwdOil": "4,7 л с фильтром; 4,4 л без фильтра",
+      "oil": "4,7 л с фильтром; 4,4 л без фильтра"
+    },
+    "fx45_2003": {
+      "oil": "6,4 л с фильтром; 5,8 л без фильтра"
     }
   }
 };
