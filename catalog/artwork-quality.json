@@ -1,5 +1,5 @@
 {
-  "description": "Fixed silver artistic images; source dimensions disclose actual detail limits. Two FX restyling groups share the corresponding generation artwork.",
+  "description": "38 distinct fixed silver artistic images. Source dimensions disclose actual detail limits; four FX images newly generated, others enhanced from prior artwork.",
   "images": [
     {
       "id": "ex-j50",
@@ -13,32 +13,6 @@
       ],
       "upscaled": true,
       "bytes": 69322
-    },
-    {
-      "id": "fx-s50",
-      "source": [
-        300,
-        154
-      ],
-      "output": [
-        960,
-        493
-      ],
-      "upscaled": true,
-      "bytes": 54058
-    },
-    {
-      "id": "fx-s51",
-      "source": [
-        220,
-        114
-      ],
-      "output": [
-        960,
-        497
-      ],
-      "upscaled": true,
-      "bytes": 39786
     },
     {
       "id": "g-v35-coupe",
@@ -468,6 +442,58 @@
       ],
       "upscaled": true,
       "bytes": 48148
+    },
+    {
+      "id": "fx-s50-early",
+      "source": [
+        764,
+        508
+      ],
+      "output": [
+        960,
+        638
+      ],
+      "upscaled": true,
+      "bytes": 63560
+    },
+    {
+      "id": "fx-s50-facelift",
+      "source": [
+        764,
+        508
+      ],
+      "output": [
+        960,
+        638
+      ],
+      "upscaled": true,
+      "bytes": 64938
+    },
+    {
+      "id": "fx-s51-early",
+      "source": [
+        764,
+        508
+      ],
+      "output": [
+        960,
+        638
+      ],
+      "upscaled": true,
+      "bytes": 69010
+    },
+    {
+      "id": "fx-s51-facelift",
+      "source": [
+        764,
+        508
+      ],
+      "output": [
+        960,
+        638
+      ],
+      "upscaled": true,
+      "bytes": 73590
     }
   ]
 }
