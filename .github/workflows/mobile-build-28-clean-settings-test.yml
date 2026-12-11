@@ -1,0 +1,84 @@
+name: Build 28 settings
+on:
+  push:
+    branches: [mobile-build-28-clean-settings]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  settings:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --prefix /tmp/oil-nav --no-save playwright@1.58.2
+          /tmp/oil-nav/node_modules/.bin/playwright install --with-deps chromium webkit
+      - name: Test real settings and saved preferences
+        run: |
+          node --check sw.js
+          mkdir -p test-shots
+          python3 -m http.server 8765 >/tmp/oil-nav-server.log 2>&1 &
+          cat > /tmp/oil-nav/settings.cjs <<'TEST'
+          const {chromium,webkit}=require('playwright');
+          const assert=require('node:assert/strict');
+          const seed={entries:[{id:'one',date:'2026-12-10',mileage:100000,next:106000,oilName:'Motul'}],car:{model:'FX35 (S50)',year:2003,engine:'VQ35DE',drive:'AWD',catalogId:'fx-s50-early'}};
+          (async()=>{
+            for(const [name,engine] of [['Chromium',chromium],['WebKit',webkit]]){
+              const browser=await engine.launch();
+              for(const [width,height] of [[320,480],[375,667],[390,844],[430,932],[1024,768]]){
+                const c=await browser.newContext({viewport:{width,height},isMobile:width<700,hasTouch:width<700,serviceWorkers:'block',acceptDownloads:true});
+                await c.addInitScript(seed=>{if(!localStorage.getItem('infiniti-oil-journal-v1'))localStorage.setItem('infiniti-oil-journal-v1',JSON.stringify(seed))},seed);
+                const p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
+                let remote=28,fail=false;
+                await p.route('**/version.json?check=*',r=>r.fulfill({status:fail?503:200,contentType:'application/json',body:JSON.stringify({version:'0.1.0',build:remote})}));
+                await p.goto('http://127.0.0.1:8765');await p.locator('#splash').waitFor({state:'hidden'});
+                await p.locator('.nav [data-go="settings"]').click();
+                assert.equal(await p.locator('#settings .setting').count(),5);
+                assert.equal(await p.locator('#settings .settings-footer').count(),0);
+                assert.ok(await p.evaluate(()=>{const e=document.querySelector('#settings');return getComputedStyle(e).backgroundImage==='none'&&getComputedStyle(e,'::after').display==='none'&&getComputedStyle(e,'::before').display==='none'}));
+                assert.equal(await p.locator('#appearance').count(),0);
+                assert.ok((await p.locator('#settingsCar').textContent()).includes('FX35'));
+                const bounds=await p.evaluate(()=>{const main=document.querySelector('main').getBoundingClientRect();return [...document.querySelectorAll('#settings .setting')].map(e=>{const r=e.getBoundingClientRect();return {w:r.width,h:r.height,top:r.top,bottom:r.bottom,mainTop:main.top,mainBottom:main.bottom}})});
+                if(height>=667)assert.ok(bounds.every(r=>r.top>=r.mainTop-1&&r.bottom<=r.mainBottom+1),JSON.stringify(bounds));
+                if(width===430)await p.screenshot({path:'test-shots/'+name+'-settings.png'});
+                if(width===430){
+                  await p.locator('#settings [data-go="interval"]').click();
+                  await p.locator('#defaultIntervalOptions input[value="8000"]').check();
+                  await p.locator('#intervalSettingsForm button[type=submit]').click();
+                  assert.match(await p.locator('#settingsIntervalLabel').textContent(),/8\s*000/);
+                  await p.locator('.nav [data-go="add"]').click();
+                  assert.equal(await p.locator('#intervalChoice').inputValue(),'8000');
+                  await p.locator('#mileage').fill('120000');assert.match(await p.locator('#nextDisplay').textContent(),/128\s*000/);
+                  await p.locator('#intervalChoice').selectOption('5000');await p.locator('#entryForm button[type=submit]').click();
+                  await p.locator('.nav [data-go="settings"]').click();
+                  assert.match(await p.locator('#settingsIntervalLabel').textContent(),/8\s*000/);
+                  await p.locator('#settings [data-go="interval"]').click();
+                  await p.locator('#defaultIntervalOptions input[value="custom"]').check();await p.locator('#defaultCustomInterval').fill('6500');
+                  await p.locator('#intervalSettingsForm button[type=submit]').click();
+                  await p.reload();await p.locator('#splash').waitFor({state:'hidden'});await p.locator('.nav [data-go="settings"]').click();
+                  assert.match(await p.locator('#settingsIntervalLabel').textContent(),/6\s*500/);
+                  await p.locator('#settings [data-go="backup"]').click();const d=p.waitForEvent('download');await p.locator('#export').click();const download=await d;const data=JSON.parse(require('node:fs').readFileSync(await download.path(),'utf8'));assert.equal(data.defaultInterval,6500);assert.equal(data.entries.length,2);assert.equal(data.entries.find(e=>e.id==='one').next,106000);
+                  await p.locator('#backBtn').click();
+                  await p.locator('#settingsUpdate').click();await p.waitForFunction(()=>document.querySelector('#settingsUpdateStatus').textContent==='Установлен Build 28');
+                  fail=true;await p.locator('#settingsUpdate').click();await p.waitForFunction(()=>document.querySelector('#settingsUpdateStatus').textContent==='Не удалось проверить');
+                  fail=false;remote=29;await p.locator('#settingsUpdate').click();await p.waitForFunction(()=>document.querySelector('#settingsUpdateTitle').textContent==='Обновить приложение');
+                  assert.equal(await p.locator('#settingsUpdateStatus').textContent(),'Доступен Build 29');
+                  await p.locator('#settings [data-go="about"]').click();assert.match(await p.locator('#about').textContent(),/Mobile Build 28/);
+                  await p.locator('#backBtn').click();await p.locator('#settings [data-go="car"]').click();assert.equal(await p.locator('#engine').inputValue(),'VQ35DE');
+                }
+                assert.deepEqual(errors,[]);console.log(name,width,height,'PASS');await c.close();
+              }
+              await browser.close();
+            }
+          })().catch(e=>{console.error(e);process.exit(1)});
+          TEST
+          node /tmp/oil-nav/settings.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-28-settings-screenshots
+          path: test-shots/
