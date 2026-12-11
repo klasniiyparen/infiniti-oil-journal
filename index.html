@@ -980,6 +980,38 @@ body:has(#car[data-step="0"]:not([hidden])) header #headerTitle:after{display:no
  body:has(#car[data-step="0"]:not([hidden])) .shell>header:not(.home-header){height:62px;grid-template-rows:minmax(0,1fr) 24px;padding-top:2px}
 }
 body.keyboard-open:has(#car[data-step="0"]:not([hidden])) .shell>header:not(.home-header){height:44px;grid-template-rows:1fr;padding-top:0}
+
+/* Preview: simplified Auto gallery. Keep all existing fields and dock intact. */
+body:has(#car[data-step="0"]:not([hidden])) .shell>header:not(.home-header){
+ height:54px;min-height:54px;grid-template-columns:42px minmax(0,1fr) 42px;
+ grid-template-rows:minmax(0,1fr);padding:4px 17px 0;background:transparent;
+}
+body:has(#car[data-step="0"]:not([hidden])) header #brand{display:none!important}
+body:has(#car[data-step="0"]:not([hidden])) header #headerTitle{
+ grid-row:1;grid-column:2;align-self:center;justify-self:center;white-space:nowrap;
+ font-size:clamp(18px,5vw,23px);font-weight:600;letter-spacing:-.25px;color:#f8f6ff;
+}
+body:has(#car[data-step="0"]:not([hidden])) header #backBtn{grid-row:1;align-self:center;margin:0}
+body:has(#car[data-step="0"]:not([hidden])) .shell{
+ background:radial-gradient(ellipse at 50% 31%,#241333 0%,#120c1b 35%,transparent 65%),#09080e;
+}
+#car[data-step="0"] .garage-photo{margin:0 -10px;isolation:auto;overflow:hidden}
+#car[data-step="0"] .garage-photo:before{
+ inset:0;transform:none;filter:none;background:radial-gradient(ellipse at 50% 55%,#672b9b30,transparent 67%);
+}
+#car[data-step="0"] .vehicle-raster{
+ align-items:flex-end;justify-content:center;overflow:hidden;
+ mask-image:none;-webkit-mask-image:none;
+}
+#car[data-step="0"] .vehicle-render{
+ max-width:100%;max-height:100%;width:auto;height:auto;mix-blend-mode:lighten;
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 8%,#000 92%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 13%,#000 74%,transparent 100%);
+ mask-image:linear-gradient(90deg,transparent 0%,#000 8%,#000 92%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 13%,#000 74%,transparent 100%);
+ -webkit-mask-composite:source-in;mask-composite:intersect;
+}
+#car[data-step="0"] .garage-identity{margin-top:-7px}
+body.keyboard-open:has(#car[data-step="0"]:not([hidden])) .shell>header:not(.home-header){height:44px;min-height:44px;padding-top:0}
+
 </style></head><body><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="display:none"><symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 14-2l1 6M19 16a8 8 0 0 1-14 2l-1-6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></symbol><symbol id="i-add-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7h.01"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 0-4h-1a2 2 0 0 1 0-4h5a3 3 0 0 0 3-3c0-4-4-7-9-7Z M7 9h.01M11 6h.01M16 8h.01M6 14h.01"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3z"/></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="m4 10 2-5h12l2 5M3 11l1-1h16l1 1v7H3zM5 18v2M19 18v2M6 14h2M16 14h2"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="m10 2 4 0 1 3 3 1 3-1 2 4-2 2v3l2 2-2 4-3-1-3 1-1 2h-4l-1-2-3-1-3 1-2-4 2-2v-3L1 9l2-4 3 1 3-1z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-engine" viewBox="0 0 24 24"><path d="M8 5h8M12 5v3M5 8h13l2 3h2v7h-3l-2 2H8l-3-4H2V9h3ZM2 12H1M1 9v7"/></symbol>
 <symbol id="i-drive" viewBox="0 0 24 24"><rect x="3" y="2" width="4" height="6" rx="1"/><rect x="17" y="2" width="4" height="6" rx="1"/><rect x="3" y="16" width="4" height="6" rx="1"/><rect x="17" y="16" width="4" height="6" rx="1"/><path d="M7 5h10M7 19h10M12 5v14"/><circle cx="12" cy="12" r="2"/></symbol>
 <symbol id="i-plate" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 14l2-4 2 4M7 12.5h2M13 10h2v4M18 10h2l-2 4"/></symbol>
