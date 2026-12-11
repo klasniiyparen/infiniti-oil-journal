@@ -1155,7 +1155,7 @@ function renderWizard(keepScroll=false){
   }
   next.hidden=false;next.innerHTML=icon('check')+'<span>Выбрать</span>';next.onclick=()=>{
    if(!garageSelected)return;
-   const priorEngine=$('engine').value;$('model').value=modelName(garageSelected,garageVariant);syncEngineChoices(priorEngine,true);garageBefore=null;garageStep=0;
+   const newName=modelName(garageSelected,garageVariant),sameVehicle=garageBefore?.model?.id===garageSelected.id&&$('model').value===newName;const priorEngine=sameVehicle?$('engine').value:'';$('model').value=newName;syncEngineChoices(priorEngine,true);garageBefore=null;garageStep=0;
    $('garageWizard').hidden=true;$('garageProfile').hidden=false;$('headerTitle').textContent='Мой Infiniti';$('backBtn').onclick=()=>show('home');wizardMode(0);paintGarage();$('carForm').requestSubmit()
   };
  }
