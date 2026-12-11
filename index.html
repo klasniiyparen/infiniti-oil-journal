@@ -1119,6 +1119,12 @@ body.keyboard-open:has(#car[data-step="0"]:not([hidden])) .shell>header:not(.hom
 .fuse-table-row{display:grid;grid-template-columns:30px 45px minmax(0,1fr);gap:7px;padding:10px;border-bottom:1px solid #72578755;font-size:12px}
 .fuse-link{padding:14px;border:1px solid #8e68b0;border-radius:12px;background:#261a34}
 .ipdm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,60px));justify-content:center;gap:4px;padding:8px;background:#100c17;border-radius:10px}.ipdm-grid .fuse-cell{min-height:34px}
+/* Build 31: searchable diagnostic library and larger fuse block maps */
+.guide-dtc-count{font-size:12px;color:#cbb6df;padding:2px 4px;line-height:1.45}
+.guide-dtc-scope{font-weight:600;color:#d9b8ff}
+.fuse-block2{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;padding:7px;background:#120d1b;border:1px solid #6f5784;border-radius:10px;margin:9px 0}
+.fuse-block2 .fuse-cell{min-height:44px}
+.fuse-grid .fuse-cell{min-height:44px}
 </style></head><body><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="display:none"><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5c-3-3-7-3-10-2v16c4-1 7-1 10 2 3-3 6-3 10-2V3c-3-1-7-1-10 2Zm0 0v16"/></symbol>
 <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14 4a6 6 0 0 0-7 8L2.8 17a3 3 0 0 0 4.2 4.2L12 16a6 6 0 0 0 8-7l-4 4-4-4 4-4Z"/></symbol>
 <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3Zm0 6v5m0 3v1"/></symbol>
@@ -1157,16 +1163,23 @@ body.keyboard-open:has(#car[data-step="0"]:not([hidden])) .shell>header:not(.hom
 <button type="button" class="setting" data-go="car"><span class="settings-icon" data-icon="car"></span><span class="details"><strong >Мой Infiniti</strong><small class="muted" id="settingsCar">Указать автомобиль</small></span><span class="settings-chevron" aria-hidden="true">›</span></button>
 <button type="button" class="setting" data-go="interval"><span class="settings-icon" data-icon="gauge"></span><span class="details"><strong >Интервал замены</strong><small class="muted" id="settingsIntervalLabel">По умолчанию: 6 000 км</small></span><span class="settings-chevron" aria-hidden="true">›</span></button>
 <button type="button" class="setting" data-go="backup"><span class="settings-icon" data-icon="db"></span><span class="details"><strong >Резервная копия</strong><small class="muted">Сохранение и восстановление</small></span><span class="settings-chevron" aria-hidden="true">›</span></button>
-<button type="button" class="setting" id="settingsUpdate"><span class="settings-icon" data-icon="install"></span><span class="details"><strong id="settingsUpdateTitle">Проверить обновления</strong><small class="muted" id="settingsUpdateStatus">Build 30</small></span><span class="settings-chevron" aria-hidden="true">›</span></button>
+<button type="button" class="setting" id="settingsUpdate"><span class="settings-icon" data-icon="install"></span><span class="details"><strong id="settingsUpdateTitle">Проверить обновления</strong><small class="muted" id="settingsUpdateStatus">Build 31</small></span><span class="settings-chevron" aria-hidden="true">›</span></button>
 <button type="button" class="setting" data-go="about"><span class="settings-icon" data-icon="info"></span><span class="details"><strong >О приложении</strong><small class="muted" id="settingsVersion">Версия 0.1.0</small></span><span class="settings-chevron" aria-hidden="true">›</span></button>
 </section>
 <section class="screen" id="interval" hidden><h1 class="page-title">Интервал замены</h1><div class="interval-art" aria-hidden="true"></div><h2 class="interval-heading">Интервал по умолчанию</h2><p class="info">Выберите пробег между заменами масла. Значение будет подставляться в новые записи. Уже сохранённые замены не изменятся.</p>
 <form id="intervalSettingsForm"><div class="interval-options" id="defaultIntervalOptions" role="radiogroup" aria-label="Интервал по умолчанию"></div><label class="field" id="defaultCustomWrap" hidden><span>Свой интервал, км</span><input id="defaultCustomInterval" type="number" inputmode="numeric" min="1" max="99999999" step="1" aria-label="Свой интервал, км" disabled></label><button class="primary" type="submit"><span data-icon="check"></span>Сохранить</button><button class="secondary" type="button" data-go="settings">Отмена</button></form></section>
 <section class="screen" id="backup" hidden><h1 class="page-title">Резервная копия</h1><p class="info">Записи хранятся на этом устройстве. Скачайте резервную копию перед очисткой браузера или переносом на другой телефон.</p><button class="primary" id="export">Скачать копию</button><button class="secondary" id="importBtn">Восстановить из файла</button><input class="hidden" id="importFile" type="file" accept=".json,application/json"><p class="notice" id="backupMsg" role="status"></p></section>
-<section class="screen" id="about" hidden><h1 class="page-title">О приложении</h1><h2>INFINITI Oil Journal</h2><p class="info">Версия 0.1.0 · Mobile Build 30. Независимый проект для владельцев Infiniti. Не является официальным приложением производителя. Журнал не отслеживает пробег, не подключается к автомобилю и не рассчитывает интервал обслуживания. Все значения вводятся владельцем вручную.</p><details class="artwork-credits"><summary>Иллюстрации автомобилей</summary><p class="info">Серебристые художественные изображения кузовов. Детали могут отличаться от заводских автомобилей.</p></details><details id="viewportDetails"><summary>Диагностика экрана</summary><pre id="viewportReport"></pre></details></section></main><nav class="nav" aria-label="Основная навигация"><button data-go="home"><span data-icon="home"></span>Главная</button><button data-go="history"><span data-icon="history"></span>История</button><button data-go="add"><span data-icon="add-circle"></span>Добавить</button><button data-go="guide"><span data-icon="book"></span>Справочник</button><button data-go="settings"><span data-icon="settings"></span>Настройки</button></nav></div><div class="splash" id="splash" aria-label="Загрузка приложения"><div class="splash-content"><img class="splash-brand" src="art/brand.webp" alt="INFINITI Oil Journal"><p class="splash-description">Учёт замены масла для владельцев Infiniti</p><img class="splash-car" src="art/car.webp" alt=""><div class="load-track"><span></span></div><small>Загрузка приложения...</small></div></div><div id="bottomInsetProbe" aria-hidden="true" style="position:absolute;visibility:hidden;pointer-events:none;width:0;height:env(safe-area-inset-bottom,0px)"></div><div id="toast" class="toast hidden" role="status"></div><div class="pwa-overlay" id="installGuide" hidden><div class="pwa-dialog" role="dialog" aria-modal="true" aria-labelledby="installTitle"><h2 id="installTitle">Установить приложение</h2><p id="installInstructions"></p><button class="primary" id="closeInstall">Понятно</button></div></div>
+<section class="screen" id="about" hidden><h1 class="page-title">О приложении</h1><h2>INFINITI Oil Journal</h2><p class="info">Версия 0.1.0 · Mobile Build 31. Независимый проект для владельцев Infiniti. Не является официальным приложением производителя. Журнал не отслеживает пробег, не подключается к автомобилю и не рассчитывает интервал обслуживания. Все значения вводятся владельцем вручную.</p><details class="artwork-credits"><summary>Иллюстрации автомобилей</summary><p class="info">Серебристые художественные изображения кузовов. Детали могут отличаться от заводских автомобилей.</p></details><details id="viewportDetails"><summary>Диагностика экрана</summary><pre id="viewportReport"></pre></details></section></main><nav class="nav" aria-label="Основная навигация"><button data-go="home"><span data-icon="home"></span>Главная</button><button data-go="history"><span data-icon="history"></span>История</button><button data-go="add"><span data-icon="add-circle"></span>Добавить</button><button data-go="guide"><span data-icon="book"></span>Справочник</button><button data-go="settings"><span data-icon="settings"></span>Настройки</button></nav></div><div class="splash" id="splash" aria-label="Загрузка приложения"><div class="splash-content"><img class="splash-brand" src="art/brand.webp" alt="INFINITI Oil Journal"><p class="splash-description">Учёт замены масла для владельцев Infiniti</p><img class="splash-car" src="art/car.webp" alt=""><div class="load-track"><span></span></div><small>Загрузка приложения...</small></div></div><div id="bottomInsetProbe" aria-hidden="true" style="position:absolute;visibility:hidden;pointer-events:none;width:0;height:env(safe-area-inset-bottom,0px)"></div><div id="toast" class="toast hidden" role="status"></div><div class="pwa-overlay" id="installGuide" hidden><div class="pwa-dialog" role="dialog" aria-modal="true" aria-labelledby="installTitle"><h2 id="installTitle">Установить приложение</h2><p id="installInstructions"></p><button class="primary" id="closeInstall">Понятно</button></div></div>
 <script src="catalog/models.js"></script>
 <script src="catalog/service-guide.js"></script>
 <script src="catalog/reference-data.js"></script>
+<script src="catalog/dtc-p.js"></script>
+<script src="catalog/dtc-b.js"></script>
+<script src="catalog/dtc-c.js"></script>
+<script src="catalog/dtc-u.js"></script>
+<script src="catalog/dtc-infiniti.js"></script>
+<script src="catalog/dtc-nissan.js"></script>
+<script src="catalog/diagnostic-profiles.js"></script>
 
 <script>
 'use strict';
@@ -1316,6 +1329,15 @@ guideData.sources.fxAir={name:'Оригинальный каталог филь�
 guideData.sources.fxSparkSchedule={name:'INFINITI USA · интервал свечей FX35 2003',url:'https://www.infinitiusa.com/maintenance-schedules/2003/fx35/components/spark-plugs/?LocaleID=en_US&RegionID=1'};
 guideData.sources.fxCoolantSchedule={name:'INFINITI USA · интервал антифриза FX35 2003',url:'https://www.infinitiusa.com/maintenance-schedules/2003/fx35/components/engine-coolant/?LocaleID=en_US&RegionID=1'};
 const fuseLinks=[
+[['g20-p11'],1998,2002,'https://fuse-box.info/infiniti/infiniti-g20-p11-1998-2002-fuses-and-relays'],
+[['g-v35-sedan','g-v35-coupe'],2002,2007,'https://fuse-box.info/infiniti/infiniti-g35-v35-2002-2007-fuses-and-relays'],
+[['i-a32'],1995,1999,'https://fuse-box.info/infiniti/infiniti-i30-a32-1995-1999-fuses-and-relays'],
+[['i-a33'],1998,2004,'https://fuse-box.info/infiniti/infiniti-i30-i35-a33-1998-2004-fuses-and-relays'],
+[['m-y34'],2003,2004,'https://fuse-box.info/infiniti/infiniti-m45-y34-2003-2004-fuses-and-relays'],
+[['q45-y33'],1996,2001,'https://fuse-box.info/infiniti/infiniti-q45-y33-1996-2001-fuses-and-relays'],
+[['q45-f50'],2001,2006,'https://fuse-box.info/infiniti/infiniti-q45-f50-2001-2006-fuses-and-relays'],
+[['qx4-r50'],1996,2003,'https://fuse-box.info/infiniti/infiniti-qx4-1996-2003-fuses-and-relays'],
+[['qx50-j55'],2019,2022,'https://fuse-box.info/infiniti/infiniti-qx50-j55-2019-2022-fuses'],
 [['fx-s50-early','fx-s50-facelift'],2003,2008,INFINITI_REFERENCE.fxSources.layout],
 [['fx-s51-early','fx-s51-facelift'],2008,2017,'https://car-box.info/infiniti/fx/fx35-fx37-fx50-qx70-s51-2008-2017.html'],
 [['g-v36-sedan','g-v36-coupe','g-v36-convertible'],2006,2015,'https://car-box.info/infiniti/g/g35-g37-g25-q40-2006-2015.html'],
@@ -1328,6 +1350,57 @@ const fuseLinks=[
 [['ex-j50'],2007,2013,'https://car-box.info/infiniti/ex/ex25-ex35-ex37-2007-2013.html'],
 [['ex-j50'],2013,2018,'https://car-box.info/infiniti/qx/qx50-j50-2013-2018.html']
 ];
+// Build 31: independent generic, manufacturer and documented model scopes.
+const diagnosticProfiles=INFINITI_DIAGNOSTIC_PROFILES;
+const dtcCollections=globalThis.INFINITI_DTC;
+function gLink(parent,title,url){const a=gEl('a','guide-source',title+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';parent.append(a);return a}
+function renderDiagnostics(root,p){
+ const year=Number(p.c.year),fx=p.fx,old=year&&year<1996;
+ const generic=['p','b','c','u'].flatMap(k=>dtcCollections[k].map(([code,desc])=>({code,desc,scope:'generic'})));
+ const brand=['infiniti','nissan'].flatMap(k=>dtcCollections[k].map(([code,desc])=>({code,desc,scope:k})));
+ const local=new Map(guideData.codes.map(([code,title,cat,body])=>[code,{title,body}]));
+ const factorySet=new Set(fx?[...diagnosticProfiles.fxCodes,...(p.c.drive==='RWD'?diagnosticProfiles.fxAbs:[])]:[]);
+ const factory=[...factorySet].map(code=>({code,desc:generic.find(x=>x.code===code)?.desc||'',scope:'factory'}));
+ const exact=diagnosticProfiles.modelIndexes.find(r=>r[0]===p.m?.id&&r[1]===p.name&&r[2]===year&&r[3]===p.c.drive);
+ const banner=gEl('div','guide-interval-banner');
+ banner.append(gEl('small','','Диагностика · '+(p.name||'автомобиль не выбран')),gEl('strong','',String(generic.length+brand.length).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' определений'),gEl('small','',fx?'Есть частичный индекс 2003 FX35 VQ35DE':'Заводская привязка всех кодов к данному ЭБУ не подтверждена'));
+ root.append(banner);
+ gNote(root,old?'Для этого года стандартный OBD-II может не поддерживаться. Используйте руководство и соответствующий сканер.':'Общие P/B/C/U, отдельно справочные Nissan/Infiniti и подтверждённые в индексе модели. Не каждый код поддерживается вашим ЭБУ. Описания открытой базы не заменяют заводской диагноз.');
+ const search=gEl('input','guide-search');search.type='search';search.placeholder='Код, например P0420, или название';search.setAttribute('aria-label','Поиск кода');root.append(search);
+ let scope='all',family='all',limit=40;
+ const filters=gEl('div','guide-tabs'),types=gEl('div','guide-tabs'),status=gEl('p','guide-dtc-count'),list=gEl('div','guide-list'),more=gEl('button','secondary','Показать ещё 40');
+ root.append(filters,types,status,list,more);
+ const labels={generic:'Общий OBD-II',infiniti:'Infiniti · справочный',nissan:'Nissan · справочный',factory:'В индексе FX35 2003'};
+ function filterButtons(el,values,selected,onchange){for(const [v,label] of values){const b=gEl('button','guide-tab',label);b.type='button';b.classList.toggle('selected',v===selected);b.setAttribute('aria-pressed',String(v===selected));b.onclick=()=>{for(const x of el.children){x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b))}onchange(v);limit=40;draw()};el.append(b)}}
+ filterButtons(filters,[['all','Все'],['factory','Мой автомобиль'],['infiniti','Infiniti'],['nissan','Nissan'],['generic','OBD-II']],scope,v=>scope=v);
+ filterButtons(types,[['all','Все системы'],['P','P · ДВС / КПП'],['B','B · Кузов'],['C','C · Шасси'],['U','U · Связь']],family,v=>family=v);
+ function title(row){
+  // OEM codes in shared data can have conflicting descriptions; do not silently substitute.
+  if(row.scope==='factory')return diagnosticProfiles.ru[row.code]||(row.code[1]==='0'?local.get(row.code)?.title||row.desc:'Сверьте расшифровку в заводском индексе')||'См. руководство';
+  if(row.scope==='generic')return local.get(row.code)?.title||(row.code[1]==='0'?diagnosticProfiles.ru[row.code]:null)||row.desc;
+  return row.desc
+ }
+ function draw(){
+  const q=search.value.trim().toLowerCase().replace(/\s+/g,'');
+  let rows=scope==='all'?[...factory,...generic.filter(x=>!factorySet.has(x.code)),...brand]:scope==='factory'?factory:scope==='generic'?generic:brand.filter(x=>x.scope===scope);
+  rows=rows.filter(r=>(family==='all'||r.code[0]===family)&&(!q||[r.code,title(r),r.desc].join(' ').toLowerCase().replace(/\s+/g,'').includes(q)));
+  // Exact codes precede other matches; preserve separate manufacturer meanings.
+  if(q)rows.sort((a,b)=>Number(b.code.toLowerCase()===q)-Number(a.code.toLowerCase()===q)||Number(b.scope==='factory')-Number(a.scope==='factory')||a.code.localeCompare(b.code));
+  else if(scope==='all'&&fx)rows.sort((a,b)=>Number(b.scope==='factory')-Number(a.scope==='factory')||a.code.localeCompare(b.code));
+  else rows.sort((a,b)=>a.code.localeCompare(b.code));
+  status.textContent=rows.length?'Найдено: '+rows.length+' · показано '+Math.min(rows.length,limit):scope==='factory'?'Для этой комплектации встроенный индекс пока неполный или отсутствует. Откройте руководство ниже.':'Код не найден. Проверьте ввод и блок управления.';
+  list.replaceChildren();for(const r of rows.slice(0,limit)){
+   const known=local.get(r.code),d=gCard(list,r.code,title(r),'engine',r.scope==='factory'?(known?.body||'Код присутствует в доступном индексе модели. Сверьте блок, условия регистрации и алгоритм проверки в руководстве.') : r.scope==='generic'&&known?known.body:'Запишите код, блок управления и стоп-кадр. Расшифровка справочная; проверяйте схему и условия регистрации по руководству, не меняйте деталь только по коду.',null);
+   const detail=d.querySelector('.guide-expanded');detail.prepend(gEl('p','guide-dtc-scope',labels[r.scope]));if(r.scope==='factory')gLink(detail,'Заводской индекс / процедуры',r.code[0]==='C'?diagnosticProfiles.charm:diagnosticProfiles.fxUrl);else{if(r.desc&&r.desc!==title(r))detail.append(gEl('p','muted','Оригинал: '+r.desc));gLink(detail,'Открытая база · MIT','https://github.com/driveforgelabs/vehicle-db')}
+  }
+  more.hidden=rows.length<=limit
+ }
+ search.oninput=()=>{limit=40;draw()};more.type='button';more.onclick=()=>{limit+=40;draw()};draw();
+ if(fx)gLink(root,'Заводской индекс VQ35DE · 2003 FX · EC-15 и далее',diagnosticProfiles.fxUrl);
+ if(exact)gLink(root,'Диагностические карты '+p.name+' '+year+' · '+p.c.drive,exact[4]);
+ if(p.m)gNote(root,'Для '+p.name+' '+(year||'')+' '+(p.engine||'')+' выбирайте разделы EC (двигатель), AT/TM (коробка), BRC (ABS/VDC), SRS, BCM и LAN в сервисном руководстве своего года.');
+ root.append(gSource('fsm'));gLink(root,'Заводская сервисная информация Infiniti',guideData.sources.repair.url);gLink(root,'Лицензия и источники базы','catalog/DTC-LICENSE.txt');
+}
 function renderFuses(root,p){
  gNote(root,'Выключите зажигание и потребители. Ставьте только предохранитель того же номинала. Не перемыкайте контакты. Сверяйте схему с крышкой блока и документацией конкретного года.');
  const isS50=p.m?.id.startsWith('fx-s50-'),year=Number(p.c.year);
@@ -1335,8 +1408,8 @@ function renderFuses(root,p){
   const block=gEl('div','guide-card fuse-location');block.append(gEl('h3','','Расположение блоков · S50'));
   // Original schematic, not a workshop illustration: top view, LHD orientation.
   block.insertAdjacentHTML('beforeend','<svg class="fuse-map" viewBox="0 0 320 190" role="img" aria-label="Условный вид сверху: перед автомобиля вверху, салонный блок слева, подкапотные блоки справа у аккумулятора"><rect x="69" y="12" width="182" height="166" rx="40" fill="#171021" stroke="#9674ba"/><path d="M75 87H245M75 132H245" stroke="#75538e"/><rect x="96" y="27" width="98" height="46" rx="10" fill="#2a2037" stroke="#78558c"/><text x="145" y="54" text-anchor="middle" fill="#ddd">ДВС</text><rect x="206" y="55" width="29" height="23" rx="3" fill="#544063" stroke="#c3a2eb"/><text x="202" y="81" text-anchor="middle" fill="#fff">АКБ</text><circle cx="230" cy="35" r="13" fill="#9558c8"/><text x="230" y="40" text-anchor="middle" fill="white">2</text><circle cx="87" cy="100" r="13" fill="#9558c8"/><text x="87" y="105" text-anchor="middle" fill="white">1</text><circle cx="220" cy="66" r="12" fill="#9558c8"/><text x="220" y="71" text-anchor="middle" fill="white">3</text><text x="160" y="8" text-anchor="middle" fill="#d9c7eb" font-size="9">ПЕРЕД АВТО</text><text x="160" y="121" text-anchor="middle" fill="#ddd">САЛОН</text><text x="160" y="157" text-anchor="middle" fill="#ddd">БАГАЖНИК</text></svg>');
-  block.append(gEl('p','','1 — салон: под панелью со стороны водителя (левый руль).'),gEl('p','','2 — моторный отсек: рядом с АКБ, IPDM и силовой блок.'),gEl('p','','3 — плавкие вставки на плюсовой клемме АКБ. Положение маркеров условное.'),gSource('fxFuseLayout'));root.append(block);
-  const cabin=gEl('div','guide-card fuse-panel');cabin.append(gEl('h3','','Салонный блок J/B'),gEl('p','muted','Схема ячеек FX35 2003, вид спереди. Сравните с крышкой. Нажмите на ячейку.'));
+  block.append(gEl('p','','1 — салон: под панелью со стороны водителя (левый руль).'),gEl('p','','2 — моторный отсек: рядом с АКБ, IPDM и силовой блок.'),gEl('p','','3 — плавкие вставки на плюсовой клемме АКБ. Это обзор, не монтажная схема. С 2006 года второй блок реле расположен под крышкой со стороны водителя.'),gSource('fxFuseLayout'));root.append(block);
+  const cabin=gEl('div','guide-card fuse-panel');cabin.append(gEl('h3','','Салонный блок J/B'),gEl('p','muted','S50 2003–2008, вид со стороны предохранителей. №5 свободен; №16 меняется по году. Сравните с крышкой. Нажмите на ячейку.'));
   const grid=gEl('div','fuse-grid'),detail=gEl('p','fuse-selected','Выберите предохранитель.');detail.setAttribute('aria-live','polite');
   const top=[1,2,3,4,5,6,7,0,8,9,10,11,0],bottom=[12,13,14,15,16,17,18,19,20,21,22,0,0];
   const visibleRows=INFINITI_REFERENCE.cabin.map(r=>r[0]===16&&year>=2006?[16,0,'Не используется на 2006–2008']:r);
@@ -1349,7 +1422,24 @@ function renderFuses(root,p){
   const layout=gEl('div','ipdm-grid'),selection=gEl('p','fuse-selected','Нажмите на номер для расшифровки.');selection.setAttribute('aria-live','polite');
   const left=[71,72,73,74,75,76,0,77,78,79,80],right=[0,81,82,83,84,85,86,87,88,89,0];
   for(let i=0;i<left.length;i++){for(const n of [left[i],right[i]]){if(!n){layout.append(gEl('span','fuse-spacer'));continue}const r=engineFuses.find(x=>x[0]===n),b=gEl('button','fuse-cell');b.type='button';b.style.setProperty('--fuse-color',({10:'#b64950',15:'#356da5',20:'#b09529',30:'#327950'})[r[1]]);b.append(gEl('strong','',n),gEl('small','',r[1]+'A'));b.onclick=()=>{selection.textContent='№ '+n+' · '+r[1]+' А — '+r[2];for(const other of layout.querySelectorAll('button'))other.classList.toggle('selected',other===b)};layout.append(b)}}
-  ipdm.append(layout,selection,gEl('p','muted','Увеличенная схема двух колонок предохранителей; соседние реле и разъёмы см. по ссылке.'),gSource('fxFuseLayout'));root.append(ipdm);
+  ipdm.append(layout,selection,gEl('p','muted','Расположение колонок по PG-27 (2004): 81 напротив 72; 86 напротив промежутка; 89 напротив 79. Сверьте со своим блоком.'),gSource('fxFuseLayout'));gLink(ipdm,'Схема IPDM и реле · PG-27 (2004)','https://www.nicoclub.com/service-manual?fsm_download=FX%2F2004.0+FX45-35%2Fpg.pdf#page=27');root.append(ipdm);
+  const extra=gEl('div','guide-card fuse-panel');extra.append(gEl('h3','','Блок №2 · рядом с АКБ'),gEl('p','muted','Силовые вставки и малые предохранители. Вид сверху, по схеме S50. Учитывайте вариант маркировки и год.'));
+  const extraRows=[[31,30,'Освещение прицепа'],[32,15,'Аудио, дисплей, навигация'],[33,10,'Генератор'],[34,15,'Звуковой сигнал'],[35,10,'Адаптивный круиз-контроль ICC'],[36,10,'Дневные ходовые огни'],[37,10,'TCM'],[38,10,'Intelligent Key и блокировка руля'],['F',40,'Зажигание, стартер'],['G',40,'Вентиляторы охлаждения №1 и №3'],['H',40,'Вентилятор №2'],['I',50,'ABS'],['J',0,'Свободно'],['K',30,'Реле аксессуаров №2'],['L',30,'ABS'],['M',50,'BCM, стеклоподъёмники, сиденья, освещение']];
+  const grid2=gEl('div','fuse-block2'),sel2=gEl('p','fuse-selected','Нажмите на ячейку.');sel2.setAttribute('aria-live','polite');
+  for(const n of [38,37,36,35,'M','L','K','J','I','H','G','F',34,33,32,31]){const r=extraRows.find(x=>x[0]===n),b=gEl('button','fuse-cell');b.type='button';b.style.setProperty('--fuse-color',({10:'#b64950',15:'#356da5',30:'#327950',40:'#8e7550',50:'#925038'})[r[1]]||'#3e344a');b.append(gEl('strong','',n),gEl('small','',r[1]?r[1]+'A':'—'));b.onclick=()=>{for(const x of grid2.children)x.classList.toggle('selected',x===b);sel2.textContent='№ '+n+' · '+(r[1]?r[1]+' А':'—')+' — '+r[2]};grid2.append(b)}
+  extra.append(grid2,sel2,gEl('p','muted','Слева два реле: R2 — аксессуары №2, R1 — звуковой сигнал. №31 может быть пустым. Не переносите буквенную маркировку с другой схемы.'),gSource('fxFuseLayout'));root.append(extra);
+  const main=gEl('div','guide-card fuse-panel');main.append(gEl('h3','','Главные плавкие вставки · плюс АКБ'),gEl('p','muted','Номиналы по схеме S50; силовые вставки проверяются специалистом.'));
+  const power=[['A',120,'Генератор, питание B и C'],['B',100,'Блок №2'],['C',80,'Фары, стеклоочиститель, часть IPDM'],['D',60,'Салонные цепи, аксессуары, отопитель'],['E',80,'Зажигание, насос, часть IPDM']];
+  for(const [n,a,desc] of power){const row=gEl('div','fuse-table-row');row.append(gEl('strong','',n),gEl('span','',a+' А'),gEl('span','',desc));main.append(row)}main.append(gSource('fxFuseLayout'));root.append(main);
+  const relays=gEl('div','guide-card fuse-panel');relays.append(gEl('h3','','Реле IPDM E/R'));
+  const rnames=['ECM','Дальний свет','Ближний свет','Стартер','Зажигание','Вентилятор №3','Вентилятор №1','Вентилятор №2','Дроссель','Бензонасос','Противотуманные фары'];rnames.forEach((v,i)=>{const row=gEl('div','guide-spec-row');row.append(gEl('span','','R'+(i+1)),gEl('strong','',v));relays.append(row)});relays.append(gSource('fxFuseLayout'));root.append(relays);
+  // One search covers all mini and high-current fuses, not just cabin.
+  for(const [blockName,rows] of [['IPDM',engineFuses],['Блок №2',extraRows],['АКБ',power]])for(const [n,a,desc] of rows){const row=gEl('div','fuse-table-row');row.append(gEl('strong','',String(n)),gEl('span','',a?a+' А':'—'),gEl('span','',blockName+' · '+desc));row.dataset.q=[blockName,n,a,desc].join(' ').toLowerCase();table.append(row)}
+  search.placeholder='Номер, розетка, бензонасос, ABS…';
+  gLink(block,'Оригинал схемы расположения и фото','https://fuse-box.info/infiniti/infiniti-fx35-fx45-s50-2003-2008-fuses-and-relays');
+  gLink(cabin,'Форма салонного блока, передняя и задняя стороны','https://fuse-box.info/wp-content/uploads/2019/12/Infiniti-FX35_FX45-2003-2008_in1-fuse-box-diagram.jpg');
+  gLink(ipdm,'Полная схема корпуса IPDM','https://fuse-box.info/wp-content/uploads/2019/12/Infiniti-FX35_FX45-2003-2008_en1-fuse-box-diagram.jpg');
+  gLink(extra,'Полная схема корпуса блока №2','https://fuse-box.info/wp-content/uploads/2019/12/Infiniti-FX35_FX45-2003-2008_en2-fuse-box-diagram.jpg');
   gCard(root,'Подкапотные блоки и реле','Схемы IPDM, силового блока, реле','engine','Номера подкапотных предохранителей в источниках могут различаться в зависимости от версии. Откройте схему именно своего года и сверяйте маркировку.','fxFuseLayout');
   if(year===2003&&p.name==='FX35')root.append(gSource('fxFuseYear'));
  }else{
@@ -1357,7 +1447,7 @@ function renderFuses(root,p){
   if(match){const a=gEl('a','guide-source fuse-link','Открыть схемы блоков · '+p.m.generation+' · '+match[1]+'–'+match[2]+' ↗');a.href=match[3];a.target='_blank';a.rel='noopener noreferrer';root.append(a);gNote(root,'Схемы доступны по ссылке. Встроенная таблица для этой комплектации ещё не проверена.')}
   else gNote(root,'Встроенной схемы для выбранного года пока нет. Используйте руководство по своей модели; не применяйте схему другого кузова.');
  }
- root.append(gSource('fuseIndex'),gSource('fsm'));
+ gLink(root,'Дополнительный каталог схем Infiniti','https://fuse-box.info/infiniti');root.append(gSource('fuseIndex'),gSource('fsm'));
 }
 
 function guideProfile(){
@@ -1433,9 +1523,7 @@ function renderGuide(page){
   for(const [title,cat,body] of guideData.faults)add(cat,title,'Что проверить в первую очередь','warning',body,'repair');
   gSearch(root,items,'Поиск по симптому',['Двигатель','Трансмиссия','Ходовая'])
  }else if(id==='obd'){
-  gNote(root,'Общие коды OBD-II. Поддержка зависит от ЭБУ и рынка. Код не является диагнозом.');
-  for(const [code,title,cat,body] of guideData.codes){if(p.engine&&code==='P2002'&&!p.diesel||p.engine&&code==='P0299'&&!p.turbo&&!p.diesel||p.spec.includes('I4')&&code==='P0430')continue;add(cat,code,title,'engine',body,'obd')}
-  gSearch(root,items,'Поиск по коду (например, P0420)',['Двигатель','Трансмиссия']);root.append(gSource('obd'))
+  renderDiagnostics(root,p)
  }else if(id==='specs'){
   if(p.m){const hero=gEl('div','guide-detail-hero guide-spec-art');const img=gEl('img','');img.src='art/collection/silver/'+photoKey(p.m)+'.webp';img.alt='';hero.append(img);root.append(hero)}
   const table=gEl('div','guide-spec-table');for(const [key,val] of [['Модель',p.name?'INFINITI '+p.name:p.c.model],['Поколение',p.m?.generation],['Кузов',p.m?.body],['Год выпуска',p.c.year],['Двигатель',p.engine],['Объём / конфигурация',p.spec],['Привод',p.c.drive],['Мощность','Уточнить по рынку и году'],['Крутящий момент','Уточнить по рынку и году'],['Коробка передач','Уточнить по комплектации']]){const row=gEl('div','guide-spec-row');row.append(gEl('span','',key),gEl('strong','',val||'Не указано'));table.append(row)}root.append(table);gNote(root,'Профиль пользователя и справочник двигателей. Полные заводские характеристики пока не загружены.');root.append(gSource('manual'))
@@ -1444,7 +1532,7 @@ function renderGuide(page){
 $('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,...state,defaultInterval:getDefaultInterval()},null,2)],{type:'application/json'}));a.download=`infiniti-oil-journal-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>5000000)throw Error('Размер файла превышает 5 МБ');const v=JSON.parse(await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('Не удалось прочитать файл'));reader.readAsText(f)}));if(v.version!==1||!validate(v))throw Error('Неверный формат резервной копии');if(confirm('Заменить текущий журнал данными из резервной копии?')&&save({entries:v.entries,car:v.car,defaultInterval:v.defaultInterval??getDefaultInterval()})){$('backupMsg').textContent='Данные восстановлены';render()}}catch(err){$('backupMsg').textContent='Ошибка: '+err.message}finally{e.target.value=''}};show('home');setTimeout(()=>$('splash').hidden=true,750);
 /* Build 6: PWA install, update and responsive viewport. */
 (function(){
-  const BUILD=30, install=$('installApp'), update=$('updateApp'), guide=$('installGuide'), row=$('pwaActions');
+  const BUILD=31, install=$('installApp'), update=$('updateApp'), guide=$('installGuide'), row=$('pwaActions');
   const media=window.matchMedia('(display-mode: standalone)'), vv=window.visualViewport;
   let promptEvent=null, installed=false, latest=BUILD, registration=null, updating=false, checkPromise=null, updateTimer=null;
   const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
