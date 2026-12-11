@@ -1,0 +1,106 @@
+name: Build 12 interval and navigation
+on:
+  push:
+    branches: [mobile-build-12-interval]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  navigation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependencies
+        run: |
+          npm install --prefix /tmp/oil-nav --no-save playwright@1.58.2
+          /tmp/oil-nav/node_modules/.bin/playwright install --with-deps webkit
+      - name: Test pinned navigation
+        run: |
+          node --check sw.js
+          python3 -m http.server 8765 >/tmp/oil-nav-server.log 2>&1 &
+          cat > /tmp/oil-nav/test.cjs <<'TEST'
+          const {chromium,webkit}=require('playwright');
+          const assert=require('node:assert/strict');
+          const URL='http://127.0.0.1:8765/';
+          (async()=>{
+           for(const [name,engine,opts] of [['Chromium',chromium,{channel:'chrome'}],['WebKit',webkit,{}]]){
+           const browser=await engine.launch(opts);
+           for(const [width,height] of [[320,480],[375,667],[390,844],[393,852],[430,932],[360,640],[844,390],[1024,768]]){
+            const c=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true,serviceWorkers:'block',locale:'ru-RU'});
+            await c.addInitScript(()=>localStorage.setItem('infiniti-oil-journal-v1',JSON.stringify({entries:Array.from({length:25},(_,i)=>({id:String(i),date:'2026-12-10',mileage:100000+i*10000,next:110000+i*10000,oilName:'Motul 8100 X-cess 5W-40'})),car:{model:'FX35 (S50)',year:2003}})));
+            const p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
+            await p.route('**/version.json?*',r=>r.fulfill({json:{version:'0.1.0',build:13}}));
+            await p.goto(URL);await p.locator('#splash').waitFor({state:'hidden'});await p.locator('#updateApp').waitFor({state:'visible'});
+            const metrics=()=>p.evaluate(()=>{const shell=document.querySelector('.shell').getBoundingClientRect(),nav=document.querySelector('.nav').getBoundingClientRect(),main=document.querySelector('main'),home=document.querySelector('#home'),h=home.getBoundingClientRect();return {shellBottom:shell.bottom,navBottom:nav.bottom,navTop:nav.top,view:innerHeight,documentScroll:document.documentElement.scrollHeight,mainScroll:main.scrollTop,mainHeight:main.clientHeight,mainContent:main.scrollHeight,clipped:home.hidden?[]:[...home.children].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().bottom>h.bottom+1).map(e=>e.id||e.className)}});
+            const check=async(stage)=>{const m=await metrics();assert.ok(Math.abs(m.navBottom-m.shellBottom)<=2,JSON.stringify({name,width,height,stage,m}));assert.ok(Math.abs(m.navBottom-(m.view-(width>=700&&height>=601?12:0)))<=2,JSON.stringify({name,width,height,stage,m}));assert.ok(m.documentScroll<=m.view+2,JSON.stringify(m));assert.deepEqual(m.clipped,[],JSON.stringify({name,width,height,stage,m}));return m};
+            const initial=await check('home');
+            await p.locator('.nav [data-go="history"]').click();assert.ok(Math.abs((await check('history')).navTop-initial.navTop)<=2);
+            await p.locator('main').evaluate(e=>e.scrollTop=e.scrollHeight);const m=await check('history scrolled');assert.ok(m.mainScroll>0);
+            await p.locator('.nav [data-go="settings"]').click();assert.ok(Math.abs((await check('settings')).navTop-initial.navTop)<=2);
+            await p.locator('.nav [data-go="car"]').click();assert.ok(Math.abs((await check('car')).navTop-initial.navTop)<=2);
+            await p.locator('.nav [data-go="home"]').click();await check('home again');
+            await p.evaluate(()=>{if(window.visualViewport){try{Object.defineProperty(window.visualViewport,'height',{configurable:true,value:innerHeight-65});window.visualViewport.dispatchEvent(new Event('resize'));}catch(e){}}});
+            await check('visual viewport mismatch');
+            await p.evaluate(()=>window.dispatchEvent(new Event('appinstalled')));await check('standalone');
+            assert.deepEqual(errors,[]);
+            console.log(name,width,height,'PASS fixed navigation, scrolling, viewport mismatch, install state');
+            await c.close();
+           }
+           const c=await browser.newContext({viewport:{width:393,height:798},screen:{width:393,height:852},isMobile:true,hasTouch:true,serviceWorkers:'block',userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1'});
+           await c.addInitScript(()=>Object.defineProperty(navigator,'standalone',{configurable:true,value:true}));
+           const p=await c.newPage();
+           await p.goto(URL);await p.locator('#splash').waitFor({state:'hidden'});
+           await p.addStyleTag({content:':root{--dock-safe-top:54px!important}#bottomInsetProbe{height:34px!important}'});
+           await p.evaluate(()=>window.dispatchEvent(new Event('resize')));
+           const m=await p.evaluate(()=>({frame:document.querySelector('.shell').getBoundingClientRect().bottom,dock:document.querySelector('.nav').getBoundingClientRect().bottom,button:document.querySelector('.nav button').getBoundingClientRect().bottom,screen:screen.height,reported:innerHeight}));
+           assert.equal(m.screen,852);assert.equal(m.reported,798);assert.ok(Math.abs(m.frame-798)<=1,JSON.stringify(m));assert.ok(Math.abs(m.dock-798)<=1,JSON.stringify(m));assert.ok(Math.abs(m.button-794)<=1,JSON.stringify(m));
+           console.log(name,'iOS standalone shortened viewport: controls remain paintable without doubled safe area PASS',JSON.stringify(m));
+           await c.close();
+           const art=await browser.newContext({viewport:{width:375,height:812},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+           const ap=await art.newPage();await ap.goto(URL);await ap.locator('#splash').waitFor({state:'hidden'});
+           const gradient=async(selector,pseudo=null)=>{const a=await ap.locator(selector).first().evaluate((el,pseudo)=>{const c=getComputedStyle(el,pseudo);return {mask:c.maskImage||c.webkitMaskImage,clip:c.clipPath||c.webkitClipPath,shadow:c.boxShadow}},pseudo);assert.ok(a.mask.includes('gradient'),JSON.stringify({selector,a}));assert.ok(a.mask.includes('0, 0, 0, 0')||a.mask.includes('transparent'),JSON.stringify({selector,a}));return a;};
+           const hero=await gradient('#home .hero');assert.equal(hero.clip,'none');assert.equal(hero.shadow,'none');
+           await gradient('#home .tile','::before');await gradient('#brand img');
+           await ap.locator('.nav [data-go="history"]').click();await gradient('.history-art');
+           await ap.locator('.nav [data-go="car"]').click();await gradient('.car-art');await gradient('#car','::after');
+           await ap.locator('.nav [data-go="settings"]').click();await gradient('#settings','::after');await gradient('#settings .setting','::after');
+           await ap.locator('.nav [data-go="add"]').click();await gradient('#add .oilmark');
+           console.log(name,'gradient artwork on all screens PASS');
+           await ap.locator('#mileage').fill('242500');
+           assert.match(await ap.locator('#nextDisplay').textContent(),/248\s500/);
+           for(const n of [5000,6000,7000,8000,10000]){
+             await ap.locator('#intervalChoice').selectOption(String(n));
+             assert.equal((await ap.locator('#nextDisplay').textContent()).replace(/\D/g,''),String(242500+n));
+           }
+           await ap.locator('#intervalChoice').selectOption('custom');
+           assert.ok(await ap.locator('#customWrap').isVisible());
+           await ap.locator('#customInterval').fill('0');assert.equal(await ap.locator('#nextDisplay').textContent(),'— км');
+           await ap.locator('#customInterval').fill('7500');
+           assert.match(await ap.locator('#nextDisplay').textContent(),/250\s000/);
+           await ap.locator('#mileage').fill('99999999');assert.equal(await ap.locator('#nextDisplay').textContent(),'— км');
+           await ap.locator('#mileage').fill('242500');
+           await ap.locator('#oilName').fill('Motul');
+           await ap.locator('#entryForm button[type=submit]').click();
+           assert.ok(await ap.locator('#home').isVisible());
+           const saved=await ap.evaluate(()=>JSON.parse(localStorage.getItem('infiniti-oil-journal-v1')).entries[0]);
+           assert.equal(saved.next,250000);assert.equal(saved.mileage,242500);assert.equal(saved.oilName,'Motul');
+           await ap.reload();await ap.locator('#splash').waitFor({state:'hidden'});
+           await ap.locator('.nav [data-go="add"]').click();
+           assert.equal(await ap.locator('#intervalChoice').inputValue(),'custom');assert.equal(await ap.locator('#customInterval').inputValue(),'7500');
+           await ap.locator('#entryForm [data-go="home"]').click();
+           await ap.locator('.nav [data-go="history"]').click();await ap.locator('.record').first().click();
+           assert.equal(await ap.locator('#customInterval').inputValue(),'7500');assert.match(await ap.locator('#nextDisplay').textContent(),/250\s000/);
+           await ap.locator('#intervalChoice').selectOption('8000');await ap.locator('#entryForm button[type=submit]').click();
+           const edited=await ap.evaluate(()=>JSON.parse(localStorage.getItem('infiniti-oil-journal-v1')).entries);
+           assert.equal(edited.length,1);assert.equal(edited[0].id,saved.id);assert.equal(edited[0].next,250500);
+           console.log(name,'interval presets, custom, overflow validation, save, reload, edit PASS');
+           await art.close();
+           await browser.close();
+           }
+          })().catch(e=>{console.error(e);process.exit(1)});
+          TEST
+          node /tmp/oil-nav/test.cjs
