@@ -355,7 +355,7 @@ const $=id=>document.getElementById(id), key='infiniti-oil-journal-v1';const ico
     const active=document.activeElement, editingField=active&&/^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName);
     const keyboardOpen=!!(editingField&&vv&&Math.max(window.innerHeight,root.clientHeight)-vv.height>100);
     let frameHeight=Math.round(window.innerHeight||root.clientHeight);
-    if(vv&&!keyboardOpen&&Math.abs(vv.scale-1)<0.02)frameHeight=Math.round(vv.height);
+    if(vv&&!keyboardOpen&&Math.abs(vv.scale-1)<0.02&&Math.abs(vv.height-frameHeight)<=2)frameHeight=Math.round(vv.height);
     if(iosFull&&!keyboardOpen){
       // In an iOS standalone app with translucent status bar the screen is the coordinate space.
       // WebKit can report a viewport shortened by a system bar even after it has disappeared.
