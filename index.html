@@ -1426,6 +1426,10 @@ function renderDiagnostics(root,p){
  if(p.m)gNote(root,'Для '+p.name+' '+(year||'')+' '+(p.engine||'')+' выбирайте разделы EC (двигатель), AT/TM (коробка), BRC (ABS/VDC), SRS, BCM и LAN в сервисном руководстве своего года.');
  root.append(gSource('fsm'),gSource('newtech'));gLink(root,'Заводская сервисная информация Infiniti',guideData.sources.repair.url);gLink(root,'Лицензия и источники базы','catalog/DTC-LICENSE.txt');
 }
+function ruFuseTable(root,title,rows){
+ const box=gEl('div','guide-card fuse-panel');box.append(gEl('h3','',title),gEl('p','muted','Таблица номеров, не схема физического положения.'));
+ const table=gEl('div','guide-spec-table');for(const [n,amp,desc] of rows){const row=gEl('div','fuse-table-row');row.append(gEl('strong','',n),gEl('span','',amp?amp+' А':'—'),gEl('span','',desc));table.append(row)}box.append(table);gLink(box,'Схема и фото монтажного блока на русском','https://gmkaservice.ru/predohraniteli-i-rele-infiniti-fx35-fx45-s50-2002-2008/');root.append(box)
+}
 function renderFuses(root,p){
  gNote(root,'Выключите зажигание и потребители. Ставьте только предохранитель того же номинала. Не перемыкайте контакты. Сверяйте схему с крышкой блока и документацией конкретного года.');
  const isS50=p.m?.id.startsWith('fx-s50-'),year=Number(p.c.year);
@@ -1465,6 +1469,9 @@ function renderFuses(root,p){
   gLink(cabin,'Форма салонного блока, передняя и задняя стороны','https://fuse-box.info/wp-content/uploads/2019/12/Infiniti-FX35_FX45-2003-2008_in1-fuse-box-diagram.jpg');
   gLink(ipdm,'Полная схема корпуса IPDM','https://fuse-box.info/wp-content/uploads/2019/12/Infiniti-FX35_FX45-2003-2008_en1-fuse-box-diagram.jpg');
   gLink(extra,'Полная схема корпуса блока №2','https://fuse-box.info/wp-content/uploads/2019/12/Infiniti-FX35_FX45-2003-2008_en2-fuse-box-diagram.jpg');
+  ruFuseTable(root,'Подкапотный блок №2',[[31,30,'Освещение прицепа'],[32,15,'Аудио, дисплей, климат'],[33,10,'Генератор'],[34,15,'Звуковой сигнал'],[35,10,'Активный круиз-контроль'],[36,10,'Дневной свет'],[37,10,'Блок управления АКПП'],[38,10,'Ключ, блокировка руля'],['F',40,'Зажигание, стартер'],['G',40,'Вентиляторы охлаждения №1 и №3'],['H',40,'Вентилятор №2'],['I',50,'ABS'],['J',0,'Свободно'],['K',30,'Розетки №2 и №3 через реле'],['L',30,'ABS'],['M',50,'BCM, сиденья, стёкла, люк, освещение']]);
+  ruFuseTable(root,'Силовые вставки АКБ',[['A',120,'Генератор'],['B',100,'Питание блока №2'],['C',80,'Освещение, часть IPDM'],['D',60,'Питание салонного блока'],['E',80,'Цепи зажигания, часть IPDM']]);
+  gLink(root,'Все схемы и фото блоков S50 на русском','https://gmkaservice.ru/predohraniteli-i-rele-infiniti-fx35-fx45-s50-2002-2008/');
   gCard(root,'Подкапотные блоки и реле','Схемы IPDM, силового блока, реле','engine','Номера подкапотных предохранителей в источниках могут различаться в зависимости от версии. Откройте схему именно своего года и сверяйте маркировку.','fxFuseLayout');
   if(year===2003&&p.name==='FX35')root.append(gSource('fxFuseYear'));
  }else{
@@ -1472,6 +1479,14 @@ function renderFuses(root,p){
   if(match){const a=gEl('a','guide-source fuse-link','Открыть схемы блоков · '+p.m.generation+' · '+match[1]+'–'+match[2]+' ↗');a.href=match[3];a.target='_blank';a.rel='noopener noreferrer';root.append(a);gNote(root,'Схемы с изображениями и таблицами доступны по ссылке. Встроенная таблица для этой комплектации ещё не проверена.')}
   else gNote(root,'Встроенной схемы для выбранного года пока нет. Используйте руководство по своей модели; не применяйте схему другого кузова.');
  }
+ const ruFuseLinks=[
+ [['fx-s51-early','fx-s51-facelift'],2008,2017,'https://gmkaservice.ru/predohraniteli-i-rele-infiniti-fx-35-37-50-qx70-s51-2008-2017/'],
+ [['qx56-z62','qx80-z62'],2010,2017,'https://knigaproavto.ru/shemy/infiniti/qx/1682-shema-predohranitelej-infiniti-qx56-i-qx80-2010-2017.html'],
+ [['qx50-j55','qx55'],2018,2025,'https://vsepredohraniteli.ru/infiniti/qx50-qx55.html']
+ ];const ruMatch=ruFuseLinks.find(([ids,from,to])=>ids.includes(p.m?.id)&&year>=from&&year<=to);
+ if(ruMatch)gLink(root,'Схемы и фото блоков · русский язык',ruMatch[3]);
+ if(p.m?.id==='q50-v37'&&p.engine==='VQ37VHR'&&year>=2013&&year<=2015)gLink(root,'Схемы V37 3.7 · русский язык','https://knigaproavto.ru/shemy/infiniti/q/1688-shema-predohranitelej-infiniti-q50-q60.html');
+ gLink(root,'Русскоязычный каталог схем Infiniti','https://knigaproavto.ru/shemy/infiniti/');
  gLink(root,'Дополнительный каталог схем Infiniti','https://fuse-box.info/infiniti');root.append(gSource('fuseIndex'),gSource('fsm'));
 }
 
