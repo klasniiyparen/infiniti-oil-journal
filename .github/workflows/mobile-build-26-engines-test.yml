@@ -73,7 +73,8 @@ jobs:
                   await p.locator('.catalog-series').filter({has:p.locator('strong',{hasText:/^Q$/})}).click();
                   await p.locator('.catalog-model').filter({has:p.locator('strong',{hasText:/^Q50$/})}).click();
                   await p.locator('#wizardContinue').click();
-                  // VQ35HR is also an actual Q50 hybrid engine and remains valid.
+                  // A different multi-engine model starts unselected, even if a shared engine code exists.
+                  assert.equal(await p.locator('#engine').inputValue(),'');
                   assert.deepEqual(await p.locator('#engine option').evaluateAll(o=>o.map(x=>x.value)),['','VQ37VHR','VQ35HR','VR30DDTT','M274','OM651']);
                   await p.locator('#engine').selectOption('VR30DDTT');
                   await p.locator('#carSave').click();
