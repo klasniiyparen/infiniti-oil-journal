@@ -817,9 +817,18 @@ body:not(.keyboard-open) .shell>main>#car[data-step="0"]:not([hidden]){
  mask-image:radial-gradient(ellipse 75% 73% at 50% 46%,#000 48%,#000e 64%,#0005 85%,transparent 100%);
  -webkit-mask-composite:source-over;mask-composite:add;
 }
+#car[data-step="0"] .garage-photo:before{
+ content:"";position:absolute;pointer-events:none;inset:9% -17% 5%;
+ background:radial-gradient(ellipse at 50% 49%,transparent 50%,#71329730 53%,#b168eb75 54%,#5f2d7940 55%,transparent 58%);
+ transform:rotate(-13deg);filter:blur(1px);
+}
+#car[data-step="0"] .vehicle-raster{display:flex;align-items:center;justify-content:center}
 #car[data-step="0"] .vehicle-render{
- position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;
+ position:relative;inset:auto;display:block;width:auto;height:auto;max-width:100%;max-height:100%;
  object-fit:contain;object-position:center;border:0;outline:0;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 79%,transparent);
+ mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 79%,transparent);
+ -webkit-mask-composite:source-in;mask-composite:intersect;
 }
 #car[data-step="0"] .garage-identity{margin:0;text-align:center;min-width:0}
 #car[data-step="0"] .garage-identity h2{
