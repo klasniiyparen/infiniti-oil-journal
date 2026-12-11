@@ -248,6 +248,7 @@ const $=id=>document.getElementById(id), key='infiniti-oil-journal-v1';const ico
       await registration.update();
       if(await activateWaiting())return;
       if(await workerBuild(registration.active)>=latest){reload();return}
+      if(await activateWaiting())return;
       const worker=registration.installing;
       if(worker){worker.addEventListener('statechange',()=>{if(worker.state==='installed')activateWaiting();if(worker.state==='redundant'&&updating)failed()});if(worker.state==='installed')activateWaiting();return}
       failed();
