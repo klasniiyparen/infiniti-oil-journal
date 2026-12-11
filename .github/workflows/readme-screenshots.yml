@@ -1,0 +1,91 @@
+name: Capture README screenshots
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/readme-screenshots.yml'
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser
+        run: |
+          npm install --prefix /tmp/oil-preview --no-save playwright@1.58.2
+          /tmp/oil-preview/node_modules/.bin/playwright install --with-deps chromium
+      - name: Capture actual screens
+        run: |
+          mkdir -p screenshots
+          python3 -m http.server 8765 > /tmp/oil-server.log 2>&1 &
+          cat > /tmp/oil-preview/capture.cjs <<'JS'
+          const {chromium} = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            const page = await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true,locale:'ru-RU',serviceWorkers:'block'});
+            await page.addInitScript(() => localStorage.setItem('infiniti-oil-journal-v1',JSON.stringify({car:{model:'FX35 (S50)',year:2003},entries:[
+              {id:'demo1',date:'2025-12-20',mileage:220000,next:232000,oilName:'5W-40'},
+              {id:'demo2',date:'2026-06-15',mileage:232000,next:242000,oilName:'5W-40'},
+              {id:'demo3',date:'2026-12-10',mileage:242500,next:252500,oilName:'Motul 8100 X-cess 5W-40'}
+            ]})));
+            await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
+            await page.locator('#splash').waitFor({state:'hidden'});
+            await page.locator('#latest').getByText('Motul 8100 X-cess 5W-40').waitFor();
+            await page.screenshot({path:'screenshots/home.png',fullPage:true,animations:'disabled'});
+            await page.locator('#home [data-go="add"]').first().click();
+            await page.locator('#date').fill('2026-12-12');
+            await page.locator('#mileage').fill('242500');
+            await page.locator('#next').fill('252500');
+            await page.locator('#oilName').fill('Motul 8100 X-cess 5W-40');
+            await page.locator('#oilName').blur();
+            await page.screenshot({path:'screenshots/entry.png',fullPage:true,animations:'disabled'});
+            await page.locator('.nav [data-go="history"]').click();
+            await page.locator('#records .record').first().waitFor();
+            await page.screenshot({path:'screenshots/history.png',fullPage:true,animations:'disabled'});
+            await page.locator('.nav [data-go="settings"]').click();
+            await page.locator('#settingsCar').getByText('FX35 (S50) 2003').waitFor();
+            await page.screenshot({path:'screenshots/settings.png',fullPage:true,animations:'disabled'});
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node /tmp/oil-preview/capture.cjs
+      - name: Update README gallery
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('README.md')
+          s=p.read_text()
+          start='<!-- screenshots:start -->'
+          end='<!-- screenshots:end -->'
+          gallery='''<!-- screenshots:start -->
+          <div align="center">
+            <table>
+              <tr><th>Главная</th><th>Новая замена</th><th>История</th><th>Настройки</th></tr>
+              <tr>
+                <td><img src="screenshots/home.png" width="190" alt="Главный экран"></td>
+                <td><img src="screenshots/entry.png" width="190" alt="Добавление замены"></td>
+                <td><img src="screenshots/history.png" width="190" alt="История замен"></td>
+                <td><img src="screenshots/settings.png" width="190" alt="Настройки"></td>
+              </tr>
+            </table>
+            <sub>Реальные экраны веб-приложения. Демонстрационные данные.</sub>
+          </div>
+          <!-- screenshots:end -->'''
+          if start in s:
+              s=s.split(start)[0]+gallery+s.split(end,1)[1]
+          else:
+              s=s.replace('## Возможности',gallery+'\n\n## Возможности',1)
+          p.write_text(s)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md screenshots
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: add real mobile application screenshots"
+            git push
+          fi
