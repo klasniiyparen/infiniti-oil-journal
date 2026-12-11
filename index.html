@@ -662,6 +662,99 @@ body.keyboard-open #car .garage-brand,body.keyboard-open #car .garage-photo{disp
 #car .custom-color input::-webkit-color-swatch-wrapper{padding:4px}
 #car #wizardContinue{margin-top:20px}
 body.keyboard-open #car .garage-identity{display:none}
+
+/* Build 19: match the approved six-screen Collection reference. */
+#car[hidden],#car [hidden]{display:none!important}
+#car:not([hidden]){display:flex;flex-direction:column;min-height:100%;padding:0 2px 12px}
+body:has(#car:not([hidden])) header:not(.home-header){height:52px;min-height:52px}
+body:has(#car:not([hidden])) header #backBtn{width:37px;height:37px;min-width:37px;min-height:37px;border:1px solid #8254a5;border-radius:11px;background:linear-gradient(160deg,#352044,#130d20);box-shadow:inset 0 1px 3px #be87ef30}
+body:has(#car:not([hidden])) header #backBtn .ico{width:22px;height:22px}
+body:has(#car:not([hidden])) header #headerTitle{font-size:clamp(18px,5vw,23px);font-weight:650}
+#car .garage-brand{height:clamp(38px,6.6vh,60px);min-height:38px;margin:0 0 7px;display:grid;place-items:center}
+#car .garage-brand img{width:100%;height:100%;max-height:100%;object-fit:contain;mix-blend-mode:screen;mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent)}
+#car .garage-photo{margin:0}
+#car .car-art{height:clamp(125px,25vh,220px);margin:0;border:0;border-radius:0}
+#car .car-art.has-model{background:radial-gradient(ellipse at 50% 62%,#7d39bd47,transparent 71%);mask-image:none;-webkit-mask-image:none}
+#car .car-art.has-raster{background:none;border:0;height:clamp(135px,26vh,230px)}
+#car .vehicle-raster,#car .vehicle-sketch{width:100%;height:100%;position:relative;display:grid;place-items:center;overflow:hidden}
+#car .vehicle-raster{aspect-ratio:1.55;background:radial-gradient(ellipse at 50% 62%,#6935a13b,transparent 72%);mask-image:linear-gradient(to right,transparent 0%,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 85%,transparent);mask-composite:intersect;-webkit-mask-composite:source-in}
+#car .vehicle-raster.wide{aspect-ratio:1.92}
+#car .vehicle-render{display:block;width:100%;height:100%;max-height:100%;object-fit:contain;opacity:0;transition:opacity .15s ease}
+#car .vehicle-render.ready{opacity:1}
+#car .vehicle-sketch svg{width:100%;height:100%}
+#car .art-caption{position:absolute;right:4px;bottom:2px;color:#b9a7cc;font-size:9px}
+#car .garage-identity{margin:0 0 10px;text-align:center}
+#car .garage-identity h2{font-size:clamp(22px,6vw,27px);line-height:1.08;letter-spacing:.1px;font-weight:750;margin:0}
+#car .garage-identity p{font-size:clamp(12px,3.8vw,15px);margin:5px 0 9px;color:#ded0e9}
+#car .garage-badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#car .garage-badges span{min-height:47px;min-width:0;padding:5px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid #73548d;border-radius:13px;background:linear-gradient(160deg,#2c2138,#130f1b 65%);box-shadow:inset 0 1px 2px #bf8ee928;color:#f7f0ff}
+#car .garage-badges span .ico{width:21px;height:21px;color:#f4e4ff}
+#car .garage-badges b{font-size:clamp(10px,3.3vw,13px);line-height:1.1;max-width:100%;overflow-wrap:anywhere;font-weight:600}
+#car .field{min-height:43px;margin:5px 0;padding:3px 8px;gap:5px;border-radius:12px;background:linear-gradient(150deg,#2e2539,#17111f 85%);border:1px solid #715687}
+#car .field>span{font-size:clamp(12px,3.6vw,15px);gap:7px}
+#car .field .ico{width:20px;height:20px}
+#car .car-field-icon{flex:0 0 20px}
+#car .field input:not([type=hidden]),#car .garage-select,#car .garage-model{width:49%;max-width:49%;min-height:36px;border-radius:13px;background:linear-gradient(145deg,#231a30,#100d17 70%);border:1px solid #725789;box-shadow:inset 0 1px 3px #b58add22;font-size:16px;line-height:1.15;padding:6px 9px}
+#car .garage-model{font-size:clamp(12px,3.7vw,15px);font-weight:650}
+#car .garage-select{padding:0}
+#car .garage-select select{height:35px;font-size:16px;letter-spacing:-.3px}
+#car .field input:focus-visible,#car .garage-select:focus-within{outline:2px solid #b98af0;outline-offset:1px}
+#car #changeCar,#car #carSave,#car #wizardContinue{width:100%;min-height:46px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:clamp(15px,4.4vw,19px);margin-top:12px;background:radial-gradient(ellipse at 36% -45%,#e0adff 0,transparent 70%),linear-gradient(160deg,#9a5bd6,#6528a1 58%,#40116b);border:1px solid #ce8bff;box-shadow:inset 0 1px 4px #f4d8ff75,inset 0 -2px 8px #d16cff65,0 0 14px #b758ef3a}
+#car #changeCar .garage-arrow{margin-left:auto;font-size:24px}
+#car #changeCar .ico{width:23px;height:23px}
+#car #garageWizard:not([hidden]){display:flex;flex-direction:column;flex:1;min-height:0}
+#car #wizardBody{flex:1;min-width:0}
+#car[data-step="1"] .garage-brand,#car[data-step="2"] .garage-brand{margin-bottom:17px}
+#car .wizard-heading{margin:10px 0 18px;font-size:clamp(17px,4.6vw,21px)}
+#car .catalog-card{position:relative;min-height:0;gap:10px;padding:0;overflow:hidden;border:1px solid #775b90;border-radius:15px;background:radial-gradient(ellipse at 80% -20%,#74508b45,transparent 80%),linear-gradient(155deg,#2d2238,#15101d 82%);box-shadow:inset 0 1px 3px #c19aee1f;margin:0 0 10px}
+#car .catalog-card.selected{border-color:#e4a4ff;box-shadow:inset 0 0 12px #b84dff66,0 0 9px #b95aff80}
+#car .catalog-thumb{flex:none;min-width:0;display:grid;place-items:center;overflow:hidden}
+#car .catalog-series{height:clamp(63px,9.5vh,84px)}
+#car .catalog-series .catalog-thumb{width:36%;height:100%;align-self:stretch}
+#car .series-art{width:100%;height:100%;object-fit:cover;object-position:30% center;mask-image:linear-gradient(90deg,#000 68%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 68%,transparent)}
+#car .catalog-model{height:clamp(80px,11vh,99px)}
+#car .catalog-model .catalog-thumb{width:48%;height:100%;padding:2px}
+#car .catalog-label{padding:5px 0;gap:4px}
+#car .catalog-label strong{font-size:clamp(18px,5.1vw,22px);font-weight:750;line-height:1.1}
+#car .catalog-label small{font-size:clamp(11px,3.4vw,14px);color:#e0d1ee;white-space:pre-line;line-height:1.22}
+#car .catalog-chevron{margin-right:12px;font-size:25px;color:#fff}
+#car .generation-group{border:1px solid #735787;border-radius:16px;background:linear-gradient(150deg,#2b1d38,#14101c 80%);margin-bottom:13px;overflow:hidden}
+#car .generation-group.selected{border-color:#e09bff;box-shadow:inset 0 0 14px #ba57ff55,0 0 10px #d269ff70}
+#car .catalog-generation{height:auto;min-height:0;flex-direction:column;align-items:stretch;gap:0;padding:0;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+#car .catalog-generation.selected{border:0;box-shadow:none}
+#car .catalog-generation .catalog-thumb{width:100%;height:clamp(128px,20vh,188px);padding:4px 8px 0}
+#car .catalog-generation .catalog-label{padding:0 13px 10px;gap:4px}
+#car .catalog-generation .catalog-label strong{font-size:22px}
+#car .catalog-generation .catalog-chevron{position:absolute;right:9px;top:10px;margin:0;width:29px;height:29px;display:grid;place-items:center;border:1px solid #f5e9ff;border-radius:50%;font-size:17px}
+#car .catalog-generation.selected .catalog-chevron{background:linear-gradient(#c15aef,#7430b2);box-shadow:0 0 8px #db82ff}
+#car .generation-variants{display:flex;gap:6px;padding:0 10px 10px}
+#car .generation-variants button{flex:1;min-height:36px;padding:4px;font-size:12px;line-height:1.1;border:1px solid #795994;border-radius:10px;background:#1a1225;color:#dbcbea}
+#car .generation-variants button.selected{border-color:#d397ff;background:linear-gradient(160deg,#7543a7,#35194f);color:#fff}
+#car .generation-note{display:block;text-align:center;font-size:10px;color:#c1a8d1;margin:0 0 8px}
+#car .catalog-preview{height:clamp(160px,30vh,265px);margin:0 0 16px;background:none}
+#car .catalog-colors{gap:16px 8px;margin:12px 0 17px}
+#car .color-choice{gap:7px}
+#car .color-swatch,#car .custom-swatch{display:grid;place-items:center;width:clamp(42px,12vw,55px);height:clamp(42px,12vw,55px);border:1px solid #c0a3d8;border-radius:50%;box-shadow:inset 0 1px 4px #ffffff40,0 3px 8px #0006}
+#car .color-check{display:none;font-size:24px;color:#fff;text-shadow:0 1px 3px #000}
+#car .color-choice.selected .color-check{display:block}
+#car .color-choice.selected .color-swatch{outline:2px solid #e29bff;outline-offset:3px;box-shadow:0 0 13px #d565ff}
+#car .color-choice small{font-size:clamp(10px,3.1vw,12px);white-space:normal}
+#car .custom-swatch{position:relative;background:conic-gradient(#f25,#ff0,#0e4,#06f,#f0f,#f25)}
+#car .custom-color input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+#car .custom-swatch>span{pointer-events:none;color:#fff;font-size:22px;text-shadow:0 1px 4px #000}
+#car #wizardContinue{margin-top:14px;min-height:49px;flex-shrink:0}
+body.garage-wizard-open #car{padding-bottom:calc(16px + var(--dock-safe-bottom,0px))}
+body.garage-wizard-open .shell>.nav{display:none!important}
+@media(max-height:760px) and (orientation:portrait){
+ #car .garage-brand{height:39px}
+ #car .car-art.has-raster{height:clamp(115px,21vh,175px)}
+ #car .garage-badges span{min-height:43px}
+ #car .catalog-series{height:64px}
+ #car .catalog-model{height:80px}
+ #car .catalog-generation .catalog-thumb{height:clamp(112px,17vh,155px)}
+ #car .catalog-preview{height:clamp(135px,26vh,205px)}
+}
+body.keyboard-open #car .garage-brand,body.keyboard-open #car .garage-photo,body.keyboard-open #car .garage-identity{display:none}
 </style></head><body><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="display:none"><symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 14-2l1 6M19 16a8 8 0 0 1-14 2l-1-6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></symbol><symbol id="i-add-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7h.01"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 0-4h-1a2 2 0 0 1 0-4h5a3 3 0 0 0 3-3c0-4-4-7-9-7Z M7 9h.01M11 6h.01M16 8h.01M6 14h.01"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3z"/></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="m4 10 2-5h12l2 5M3 11l1-1h16l1 1v7H3zM5 18v2M19 18v2M6 14h2M16 14h2"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="m10 2 4 0 1 3 3 1 3-1 2 4-2 2v3l2 2-2 4-3-1-3 1-1 2h-4l-1-2-3-1-3 1-2-4 2-2v-3L1 9l2-4 3 1 3-1z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-engine" viewBox="0 0 24 24"><path d="M8 5h8M12 5v3M5 8h13l2 3h2v7h-3l-2 2H8l-3-4H2V9h3ZM2 12H1M1 9v7"/></symbol>
 <symbol id="i-drive" viewBox="0 0 24 24"><rect x="3" y="2" width="4" height="6" rx="1"/><rect x="17" y="2" width="4" height="6" rx="1"/><rect x="3" y="16" width="4" height="6" rx="1"/><rect x="17" y="16" width="4" height="6" rx="1"/><path d="M7 5h10M7 19h10M12 5v14"/><circle cx="12" cy="12" r="2"/></symbol>
 <symbol id="i-plate" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 14l2-4 2 4M7 12.5h2M13 10h2v4M18 10h2l-2 4"/></symbol>
@@ -673,7 +766,7 @@ body.keyboard-open #car .garage-identity{display:none}
 <section class="screen" id="add" hidden><h1 class="page-title" id="formTitle">Новая замена</h1><div class="oilmark" data-icon="oil"></div><h2 style="text-align:center">Замена масла (ДВС)</h2><form id="entryForm"><label class="field"><span><svg class="ico"><use href="#i-calendar" xlink:href="#i-calendar"/></svg>Дата замены</span><div class="date-wrap"><span id="dateDisplay"></span><input id="date" type="date" required aria-label="Дата замены"></div></label><label class="field"><span><svg class="ico"><use href="#i-gauge" xlink:href="#i-gauge"/></svg>Пробег при замене</span><div class="mileage-wrap"><input id="mileage" aria-label="Пробег при замене, км" type="number" min="0" max="99999999" step="1" inputmode="numeric" placeholder="—" required><span class="unit" aria-hidden="true">км</span></div></label><div class="field compact-interval"><span><svg class="ico"><use href="#i-flag" xlink:href="#i-flag"/></svg>Следующая замена</span><div class="interval-side"><div class="interval-picker"><select id="intervalChoice" aria-label="Интервал следующей замены"><option value="5000">Через 5 000 км</option><option value="6000" selected>Через 6 000 км</option><option value="7000">Через 7 000 км</option><option value="8000">Через 8 000 км</option><option value="10000">Через 10 000 км</option><option value="custom">Свой интервал</option></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="mileage-wrap" id="customWrap" hidden><input id="customInterval" type="number" min="1" max="99999999" step="1" inputmode="numeric" placeholder="Интервал" aria-label="Свой интервал, км" disabled><span class="unit">км</span></div><div class="next-preview"><svg class="ico" aria-hidden="true"><use href="#i-gauge" xlink:href="#i-gauge"/></svg><output id="nextDisplay" aria-live="polite">— км</output></div></div></div><label class="field oil-field"><span><svg class="ico" aria-hidden="true"><use href="#i-oil" xlink:href="#i-oil"/></svg>Название масла</span><input id="oilName" type="text" maxlength="120" autocomplete="off" placeholder="Например, Motul 8100 X-cess 5W-40" aria-label="Название масла (необязательно)"></label><p class="notice" id="formError" role="alert"></p><button class="primary" type="submit"><span data-icon="check"></span>Сохранить</button><button class="secondary" type="button" data-go="home">Отмена</button><button class="secondary danger hidden" type="button" id="deleteEntry">Удалить запись</button></form></section>
 <section class="screen" id="history" hidden><h1 class="page-title">История замен</h1><div id="records"></div><button class="secondary" data-go="backup"><span data-icon="db"></span>Экспорт / Резервная копия</button></section>
 <section class="screen" id="car" hidden><h1 class="page-title">Мой Infiniti</h1>
-<div class="garage-brand"><img src="art/brand.webp" alt="INFINITI Oil Journal"></div>
+<div class="garage-brand"><img id="garageBrandImg" alt="INFINITI"></div>
 <div id="garageProfile"><div class="garage-photo"><div class="car-art" id="garageArt" role="img" aria-label="Иллюстрация автомобиля"></div></div><div class="garage-identity"><h2 id="garageName">Ваш Infiniti</h2><p id="garageSubtitle">Выберите автомобиль</p><div id="garageBadges" class="garage-badges"></div></div><form id="carForm">
 <label class="field"><span><span class="car-field-icon" data-icon="car"></span>Модель</span><button type="button" class="garage-model" id="modelPick"><span id="modelValue">Выбрать модель</span><span aria-hidden="true">›</span></button><input id="model" type="hidden"></label>
 <label class="field"><span><span class="car-field-icon" data-icon="calendar"></span>Год выпуска</span><input id="year" inputmode="numeric" type="number" min="1989" max="2100" step="1" placeholder="Не указан"></label>
@@ -681,12 +774,13 @@ body.keyboard-open #car .garage-identity{display:none}
 <label class="field"><span><span class="car-field-icon" data-icon="drive"></span>Привод</span><div class="garage-select"><select id="drive" aria-label="Привод"><option value="">Не указан</option><option value="AWD">Полный AWD</option><option value="RWD">Задний RWD</option><option value="FWD">Передний FWD</option></select><span aria-hidden="true">⌄</span></div></label>
 <label class="field"><span><span class="car-field-icon" data-icon="plate"></span>Госномер</span><input id="plate" placeholder="Не указан" maxlength="20" autocomplete="off" spellcheck="false"></label>
 <label class="field"><span><span class="car-field-icon" data-icon="vin"></span>VIN</span><input id="vin" placeholder="Не указан" maxlength="17" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
-<button type="button" class="secondary" id="changeCar"><span data-icon="car"></span>Изменить автомобиль <span aria-hidden="true">›</span></button><button class="primary" type="submit" id="carSave"><span data-icon="check"></span>Сохранить изменения</button></form></div>
+<button type="button" class="primary" id="changeCar"><span data-icon="car"></span>Изменить автомобиль <span class="garage-arrow" aria-hidden="true">›</span></button><button class="primary" type="submit" id="carSave" hidden><span data-icon="check"></span>Сохранить изменения</button></form></div>
 <div id="garageWizard" hidden><div id="wizardBody"></div><button type="button" class="primary" id="wizardContinue" hidden>Продолжить</button></div></section>
 <section class="screen" id="settings" hidden><h1 class="page-title">Настройки</h1><button class="setting" data-go="car"><span data-icon="car"></span><span class="details">Мой Infiniti<br><small class="muted" id="settingsCar">Указать автомобиль</small></span>›</button><button class="setting" data-go="backup"><span data-icon="db"></span><span class="details">Резервная копия<br><small class="muted">Сохранение и восстановление</small></span>›</button><button class="setting" data-go="appearance"><span data-icon="palette"></span><span class="details">Оформление<br><small class="muted">Тёмная тема (фиолетовая)</small></span>›</button><button class="setting" data-go="about"><span data-icon="info"></span><span class="details">О приложении<br><small class="muted">Версия 0.1.0 · Build 7</small></span>›</button></section>
 <section class="screen" id="appearance" hidden><div class="setting"><span data-icon="palette"></span><span class="details">Premium Dark<br><small class="muted">Тёмная тема (фиолетовая)</small></span>✓</div><p class="info">Используется утверждённое оформление приложения.</p></section><section class="screen" id="backup" hidden><h1 class="page-title">Резервная копия</h1><p class="info">Записи хранятся на этом устройстве. Скачайте резервную копию перед очисткой браузера или переносом на другой телефон.</p><button class="primary" id="export">Скачать копию</button><button class="secondary" id="importBtn">Восстановить из файла</button><input class="hidden" id="importFile" type="file" accept=".json,application/json"><p class="notice" id="backupMsg" role="status"></p></section>
-<section class="screen" id="about" hidden><h1 class="page-title">О приложении</h1><h2>INFINITI Oil Journal</h2><p class="info">Версия 0.1.0 · Mobile Build 18. Независимый проект для владельцев Infiniti. Не является официальным приложением производителя. Журнал не отслеживает пробег, не подключается к автомобилю и не рассчитывает интервал обслуживания. Все значения вводятся владельцем вручную.</p><details id="viewportDetails"><summary>Диагностика экрана</summary><pre id="viewportReport"></pre></details></section></main><nav class="nav" aria-label="Основная навигация"><button data-go="home"><span data-icon="home"></span>Главная</button><button data-go="history"><span data-icon="history"></span>История</button><button data-go="add"><span data-icon="add-circle"></span>Добавить</button><button data-go="car"><span data-icon="car"></span>Авто</button><button data-go="settings"><span data-icon="settings"></span>Настройки</button></nav></div><div class="splash" id="splash" aria-label="Загрузка приложения"><div class="splash-content"><img class="splash-brand" src="art/brand.webp" alt="INFINITI Oil Journal"><p class="splash-description">Учёт замены масла для владельцев Infiniti</p><img class="splash-car" src="art/car.webp" alt=""><div class="load-track"><span></span></div><small>Загрузка приложения...</small></div></div><div id="bottomInsetProbe" aria-hidden="true" style="position:absolute;visibility:hidden;pointer-events:none;width:0;height:env(safe-area-inset-bottom,0px)"></div><div id="toast" class="toast hidden" role="status"></div><div class="pwa-overlay" id="installGuide" hidden><div class="pwa-dialog" role="dialog" aria-modal="true" aria-labelledby="installTitle"><h2 id="installTitle">Установить приложение</h2><p id="installInstructions"></p><button class="primary" id="closeInstall">Понятно</button></div></div>
+<section class="screen" id="about" hidden><h1 class="page-title">О приложении</h1><h2>INFINITI Oil Journal</h2><p class="info">Версия 0.1.0 · Mobile Build 19. Независимый проект для владельцев Infiniti. Не является официальным приложением производителя. Журнал не отслеживает пробег, не подключается к автомобилю и не рассчитывает интервал обслуживания. Все значения вводятся владельцем вручную.</p><details id="viewportDetails"><summary>Диагностика экрана</summary><pre id="viewportReport"></pre></details></section></main><nav class="nav" aria-label="Основная навигация"><button data-go="home"><span data-icon="home"></span>Главная</button><button data-go="history"><span data-icon="history"></span>История</button><button data-go="add"><span data-icon="add-circle"></span>Добавить</button><button data-go="car"><span data-icon="car"></span>Авто</button><button data-go="settings"><span data-icon="settings"></span>Настройки</button></nav></div><div class="splash" id="splash" aria-label="Загрузка приложения"><div class="splash-content"><img class="splash-brand" src="art/brand.webp" alt="INFINITI Oil Journal"><p class="splash-description">Учёт замены масла для владельцев Infiniti</p><img class="splash-car" src="art/car.webp" alt=""><div class="load-track"><span></span></div><small>Загрузка приложения...</small></div></div><div id="bottomInsetProbe" aria-hidden="true" style="position:absolute;visibility:hidden;pointer-events:none;width:0;height:env(safe-area-inset-bottom,0px)"></div><div id="toast" class="toast hidden" role="status"></div><div class="pwa-overlay" id="installGuide" hidden><div class="pwa-dialog" role="dialog" aria-modal="true" aria-labelledby="installTitle"><h2 id="installTitle">Установить приложение</h2><p id="installInstructions"></p><button class="primary" id="closeInstall">Понятно</button></div></div>
 <script src="catalog/models.js"></script>
+<script src="catalog/artwork.js"></script>
 <script>
 'use strict';
 // Keep the same proportions on small iPhones, notched displays and large Android screens.
@@ -696,7 +790,7 @@ body.keyboard-open #car .garage-identity{display:none}
  // Fallback when date inputs are not supported.
  var d=document.getElementById('date');if(d.type!=='date'){d.placeholder='ГГГГ-ММ-ДД';d.style.cssText='opacity:1;position:static;width:100%;font-size:16px';document.getElementById('dateDisplay').style.display='none';}
 })();
-const $=id=>document.getElementById(id), key='infiniti-oil-journal-v1';const icon=n=>`<svg class="ico" aria-hidden="true"><use href="#i-${n}" xlink:href="#i-${n}"/></svg>`;document.querySelectorAll('[data-icon]').forEach(x=>x.innerHTML=icon(x.dataset.icon));let state={entries:[],car:{model:'',year:''}}, editing=null,timer;const integer=n=>Number.isSafeInteger(n)&&n>=0&&n<=99999999;const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;function validCarExtras(c){return (c.catalogId===undefined||typeof c.catalogId==='string'&&c.catalogId.length<=80)&&(c.color===undefined||typeof c.color==='string'&&/^#[0-9a-f]{6}$/i.test(c.color))&&['engine','plate','vin','drive'].every(k=>c[k]===undefined||typeof c[k]==='string'&&c[k].length<=({engine:40,plate:20,vin:17,drive:3}[k]))&&(c.drive===undefined||['','AWD','RWD','FWD'].includes(c.drive))&&(c.photo===undefined||c.photo===''||typeof c.photo==='string'&&c.photo.length<=420000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(c.photo))}function validate(s){return s&&Array.isArray(s.entries)&&s.entries.length<=10000&&s.car&&typeof s.car.model==='string'&&s.car.model.length<=60&&validCarExtras(s.car)&&(s.car.year===''||integer(s.car.year)&&s.car.year>=1989&&s.car.year<=2100)&&s.entries.every(e=>e&&typeof e.id==='string'&&e.id.length<=100&&validDate(e.date)&&integer(e.mileage)&&integer(e.next)&&e.next>=e.mileage&&(e.oilName===undefined||typeof e.oilName==='string'&&e.oilName.length<=120))&&new Set(s.entries.map(e=>e.id)).size===s.entries.length}try{const raw=localStorage.getItem(key);if(raw){const parsed=JSON.parse(raw);if(validate(parsed))state=parsed;else throw Error('Invalid')}}catch(e){setTimeout(()=>notify('Не удалось прочитать сохранённые данные'),100)}function save(candidate){if(!validate(candidate)){notify('Проверьте введённые данные.');return false}try{localStorage.setItem(key,JSON.stringify(candidate));state=candidate;return true}catch(e){notify('Не удалось сохранить данные. Проверьте настройки браузера.');return false}}function notify(t){$('toast').textContent=t;$('toast').classList.remove('hidden');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.add('hidden'),3500)}const km=n=>n.toLocaleString('ru-RU')+' км',fmt=d=>d.split('-').reverse().join('.'),today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};const ordered=()=>[...state.entries].reverse().sort((a,b)=>b.date.localeCompare(a.date)||b.mileage-a.mileage);function render(){const car=[state.car.model,state.car.year].filter(Boolean).join(' ');$('carLabel').textContent='Текущая запись';$('settingsCar').textContent=car||'Указать автомобиль';const list=ordered(),e=list[0];const valueIcon=(name)=>name==='calendar'?icon('calendar'):'<svg class="ico value-road" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 2 21M16 3l6 18M12 3v4m0 4v3m0 4v3"/></svg>';const valueCapsule=(name,value,empty,unit=false)=>'<strong class="value-capsule'+(value===null?' value-empty':'')+'">'+valueIcon(name)+'<span class="value-content">'+(value===null?empty:unit?value.toLocaleString('ru-RU')+' <small>км</small>':value)+'</span></strong>';$('latest').innerHTML='<div class="data value-row">'+icon('calendar')+'<span class="data-label">Дата замены</span>'+valueCapsule('calendar',e?fmt(e.date):null,'Не указана')+'</div><div class="data value-row">'+icon('gauge')+'<span class="data-label">Замена на пробеге</span>'+valueCapsule('road',e?e.mileage:null,'Не указан',true)+'</div><div class="data value-row accent">'+icon('flag')+'<span class="data-label">Следующая замена</span>'+valueCapsule('road',e?e.next:null,'Не указана',true)+'</div>';if(e){const row=document.createElement('div');row.className='data oil-data';row.innerHTML=icon('oil')+'<span class="oil-text"><span class="data-label">Название масла</span><strong></strong></span>';row.querySelector('strong').textContent=e.oilName&&e.oilName.trim()||'Не указано';$('latest').insertBefore(row,$('latest').querySelector('.accent'));}$('records').textContent='';if(!list.length){const p=document.createElement('p');p.className='empty';p.textContent='История пока пуста.';const art=document.createElement('div');art.className='history-art';art.setAttribute('aria-hidden','true');$('records').append(art);$('records').append(p)}list.forEach((e,i)=>{const b=document.createElement('button');b.className='record';b.innerHTML=`${icon('oil')}<span class="details"><span class="top"><strong>№ ${list.length-i}</strong><strong>${fmt(e.date)}</strong></span><span class="muted">Замена: ${km(e.mileage)}<br>Следующая: ${km(e.next)}</span></span>›`;if(e.oilName&&e.oilName.trim()){const oil=document.createElement('span');oil.className='oil-history';oil.textContent='Масло: '+e.oilName;b.querySelector('.details').appendChild(oil);}b.onclick=()=>openEntry(e);$('records').append(b)})}function show(page){document.documentElement.classList.toggle('home-locked',page==='home');document.body.classList.toggle('home-locked',page==='home');document.querySelectorAll('.screen').forEach(x=>x.hidden=x.id!==page);document.querySelectorAll('.nav button').forEach(x=>{x.classList.toggle('active',x.dataset.go===page||(page==='backup'||page==='about'||page==='appearance')&&x.dataset.go==='settings');if(x.dataset.go===page)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});const home=page==='home';document.querySelector('header').classList.toggle('home-header',home);$('backBtn').hidden=home;$('backBtn').innerHTML=icon('back');$('backBtn').onclick=()=>show(['backup','about','appearance'].includes(page)?'settings':'home');$('headerTitle').textContent=page==='add'?$('formTitle').textContent:({history:'История замен',car:'Мой Infiniti',settings:'Настройки',backup:'Резервная копия',about:'О приложении',appearance:'Оформление'}[page]||'');document.querySelector('.nav').hidden=page==='add';if(page==='car'){loadCarForm()}else{garageStep=0}render();document.activeElement&&document.activeElement.blur&&document.activeElement.blur();document.querySelector('.shell>main').scrollTop=0;window.scrollTo(0,0);if(window.fitOilHome)window.fitOilHome()}const intervalKey=key+'-last-interval', intervalPresets=[5000,6000,7000,8000,10000];let legacyZero=false;
+const $=id=>document.getElementById(id), key='infiniti-oil-journal-v1';const icon=n=>`<svg class="ico" aria-hidden="true"><use href="#i-${n}" xlink:href="#i-${n}"/></svg>`;document.querySelectorAll('[data-icon]').forEach(x=>x.innerHTML=icon(x.dataset.icon));let state={entries:[],car:{model:'',year:''}}, editing=null,timer;const integer=n=>Number.isSafeInteger(n)&&n>=0&&n<=99999999;const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;function validCarExtras(c){return (c.catalogId===undefined||typeof c.catalogId==='string'&&c.catalogId.length<=80)&&(c.color===undefined||typeof c.color==='string'&&/^#[0-9a-f]{6}$/i.test(c.color))&&['engine','plate','vin','drive'].every(k=>c[k]===undefined||typeof c[k]==='string'&&c[k].length<=({engine:40,plate:20,vin:17,drive:3}[k]))&&(c.drive===undefined||['','AWD','RWD','FWD'].includes(c.drive))&&(c.photo===undefined||c.photo===''||typeof c.photo==='string'&&c.photo.length<=420000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(c.photo))}function validate(s){return s&&Array.isArray(s.entries)&&s.entries.length<=10000&&s.car&&typeof s.car.model==='string'&&s.car.model.length<=60&&validCarExtras(s.car)&&(s.car.year===''||integer(s.car.year)&&s.car.year>=1989&&s.car.year<=2100)&&s.entries.every(e=>e&&typeof e.id==='string'&&e.id.length<=100&&validDate(e.date)&&integer(e.mileage)&&integer(e.next)&&e.next>=e.mileage&&(e.oilName===undefined||typeof e.oilName==='string'&&e.oilName.length<=120))&&new Set(s.entries.map(e=>e.id)).size===s.entries.length}try{const raw=localStorage.getItem(key);if(raw){const parsed=JSON.parse(raw);if(validate(parsed))state=parsed;else throw Error('Invalid')}}catch(e){setTimeout(()=>notify('Не удалось прочитать сохранённые данные'),100)}function save(candidate){if(!validate(candidate)){notify('Проверьте введённые данные.');return false}try{localStorage.setItem(key,JSON.stringify(candidate));state=candidate;return true}catch(e){notify('Не удалось сохранить данные. Проверьте настройки браузера.');return false}}function notify(t){$('toast').textContent=t;$('toast').classList.remove('hidden');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.add('hidden'),3500)}const km=n=>n.toLocaleString('ru-RU')+' км',fmt=d=>d.split('-').reverse().join('.'),today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};const ordered=()=>[...state.entries].reverse().sort((a,b)=>b.date.localeCompare(a.date)||b.mileage-a.mileage);function render(){const car=[state.car.model,state.car.year].filter(Boolean).join(' ');$('carLabel').textContent='Текущая запись';$('settingsCar').textContent=car||'Указать автомобиль';const list=ordered(),e=list[0];const valueIcon=(name)=>name==='calendar'?icon('calendar'):'<svg class="ico value-road" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 2 21M16 3l6 18M12 3v4m0 4v3m0 4v3"/></svg>';const valueCapsule=(name,value,empty,unit=false)=>'<strong class="value-capsule'+(value===null?' value-empty':'')+'">'+valueIcon(name)+'<span class="value-content">'+(value===null?empty:unit?value.toLocaleString('ru-RU')+' <small>км</small>':value)+'</span></strong>';$('latest').innerHTML='<div class="data value-row">'+icon('calendar')+'<span class="data-label">Дата замены</span>'+valueCapsule('calendar',e?fmt(e.date):null,'Не указана')+'</div><div class="data value-row">'+icon('gauge')+'<span class="data-label">Замена на пробеге</span>'+valueCapsule('road',e?e.mileage:null,'Не указан',true)+'</div><div class="data value-row accent">'+icon('flag')+'<span class="data-label">Следующая замена</span>'+valueCapsule('road',e?e.next:null,'Не указана',true)+'</div>';if(e){const row=document.createElement('div');row.className='data oil-data';row.innerHTML=icon('oil')+'<span class="oil-text"><span class="data-label">Название масла</span><strong></strong></span>';row.querySelector('strong').textContent=e.oilName&&e.oilName.trim()||'Не указано';$('latest').insertBefore(row,$('latest').querySelector('.accent'));}$('records').textContent='';if(!list.length){const p=document.createElement('p');p.className='empty';p.textContent='История пока пуста.';const art=document.createElement('div');art.className='history-art';art.setAttribute('aria-hidden','true');$('records').append(art);$('records').append(p)}list.forEach((e,i)=>{const b=document.createElement('button');b.className='record';b.innerHTML=`${icon('oil')}<span class="details"><span class="top"><strong>№ ${list.length-i}</strong><strong>${fmt(e.date)}</strong></span><span class="muted">Замена: ${km(e.mileage)}<br>Следующая: ${km(e.next)}</span></span>›`;if(e.oilName&&e.oilName.trim()){const oil=document.createElement('span');oil.className='oil-history';oil.textContent='Масло: '+e.oilName;b.querySelector('.details').appendChild(oil);}b.onclick=()=>openEntry(e);$('records').append(b)})}function show(page){document.documentElement.classList.toggle('home-locked',page==='home');document.body.classList.toggle('home-locked',page==='home');document.querySelectorAll('.screen').forEach(x=>x.hidden=x.id!==page);document.querySelectorAll('.nav button').forEach(x=>{x.classList.toggle('active',x.dataset.go===page||(page==='backup'||page==='about'||page==='appearance')&&x.dataset.go==='settings');if(x.dataset.go===page)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});const home=page==='home';document.querySelector('header').classList.toggle('home-header',home);$('backBtn').hidden=home;$('backBtn').innerHTML=icon('back');$('backBtn').onclick=()=>show(['backup','about','appearance'].includes(page)?'settings':'home');$('headerTitle').textContent=page==='add'?$('formTitle').textContent:({history:'История замен',car:'Мой Infiniti',settings:'Настройки',backup:'Резервная копия',about:'О приложении',appearance:'Оформление'}[page]||'');document.querySelector('.nav').hidden=page==='add';if(page==='car'){loadCarForm()}else{garageStep=0;document.body.classList.remove('garage-wizard-open')}render();document.activeElement&&document.activeElement.blur&&document.activeElement.blur();document.querySelector('.shell>main').scrollTop=0;window.scrollTo(0,0);if(window.fitOilHome)window.fitOilHome()}const intervalKey=key+'-last-interval', intervalPresets=[5000,6000,7000,8000,10000];let legacyZero=false;
 function getLastInterval(){try{const v=Number(localStorage.getItem(intervalKey));if(integer(v)&&v>0)return v}catch(e){}return 6000}
 function rememberInterval(v){if(v>0)try{localStorage.setItem(intervalKey,String(v))}catch(e){}}
 function selectedInterval(){return $('intervalChoice').value==='custom'?$('customInterval').valueAsNumber:Number($('intervalChoice').value)}
@@ -709,7 +803,7 @@ let garageStep=0,garageFamily='',garageVariant='',garageSelected=null,garageColo
 const familyOf=v=>v.startsWith('FX')?'FX':v.startsWith('QX')?'QX':v.startsWith('Q')?'Q':v.startsWith('EX')?'EX':v.startsWith('G')?'G':v.startsWith('M')?'M':'Другие модели';
 const allVariants=[...new Set(garageModels.flatMap(m=>m.variants))];
 const modelName=(m,v)=>v+(m&&m.generation?' ('+m.generation+')':'');
-const catalogMatch=c=>{const exact=garageModels.find(m=>m.id===c.catalogId&&m.variants.some(v=>c.model===modelName(m,v)));if(exact)return exact;const matches=garageModels.filter(m=>m.variants.some(v=>c.model===modelName(m,v)));return matches.length===1?matches[0]:null};
+const catalogMatch=c=>{const exact=garageModels.find(m=>m.id===c.catalogId&&m.variants.some(v=>c.model===modelName(m,v)));if(exact)return exact;const matches=garageModels.filter(m=>m.variants.some(v=>c.model===modelName(m,v)));if(matches.length===1)return matches[0];if(c.year&&matches.every(m=>m.id.startsWith('fx-s50-')))return matches.find(m=>m.id===(c.year<=2005?'fx-s50-early':'fx-s50-facelift'))||null;return null};
 function vehicleSvg(m,color){
  if(!m)return '';
  const [rs,rp,re,hood,roof,tail,w,grille,light]=m.geometry;
@@ -737,49 +831,133 @@ function vehicleSvg(m,color){
  '<path d="M12 149h36M324 149h30" stroke="#b3a5c3" stroke-width="2"/>'+
  wheel(78)+wheel(291)+'</svg>';
 }
+
+const RASTER_ART_IDS=new Set(Object.keys(GARAGE_ARTWORK).filter(k=>!k.startsWith('series-')&&k!=='garage-brand'));
+const photoKey=m=>!m?null:m.id.startsWith('fx-s50-')?'fx-s50':m.id.startsWith('fx-s51-')?'fx-s51':RASTER_ART_IDS.has(m.id)?m.id:null;
+const seriesKey={'FX':'fx','G':'g','M':'m','Q':'q','QX':'qx','EX':'ex','Другие модели':'other'};
+const seriesDescription={'FX':'Кроссоверы / SUV','G':'Спортседаны / Купе','M':'Бизнес-седаны','Q':'Премиум-линейка','QX':'Внедорожники / SUV','EX':'Компактные SUV','Другие модели':'I / J / ESQ и др.'};
+const generationDates={'fx-s50-early':'2003–2005','fx-s50-facelift':'2006–2008','fx-s51-early':'2008–2011','fx-s51-facelift':'2011–2017'};
+const photoPromises=new Map(),paintPromises=new Map();
+$('garageBrandImg').src=GARAGE_ARTWORK['garage-brand'];
+function loadArtwork(key){if(!photoPromises.has(key))photoPromises.set(key,new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('Artwork unavailable'));im.src=GARAGE_ARTWORK[key]}));return photoPromises.get(key)}
+function paintRaster(key,color){
+ const cacheKey=key+'|'+color;
+ if(paintPromises.has(cacheKey))return paintPromises.get(cacheKey);
+ const promise=loadArtwork(key).then(im=>{
+  const w=im.naturalWidth,h=Math.floor(im.naturalHeight/2),c=document.createElement('canvas');c.width=w;c.height=h;
+  const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0,w,h,0,0,w,h);
+  const original=ctx.getImageData(0,0,w,h),baseDark=key==='fx-s50';
+  if((baseDark&&color.toLowerCase()==='#35313c')||(!baseDark&&color.toLowerCase()==='#aeb3c0'))return c.toDataURL('image/webp',.94);
+  ctx.drawImage(im,0,h,w,h,0,0,w,h);const mask=ctx.getImageData(0,0,w,h).data,d=original.data;
+  const target=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16));
+  for(let i=0;i<d.length;i+=4){const alpha=mask[i]/255;if(alpha<.012)continue;const l=(.2126*d[i]+.7152*d[i+1]+.0722*d[i+2])/255;
+   const shade=Math.min(1.7,Math.max(.16,l/(baseDark?.26:.64)));
+   const highlight=Math.max(0,Math.min(1,(l-.68)/.32));
+   for(let k=0;k<3;k++){const tone=Math.min(255,target[k]*shade+(255-target[k])*highlight*.7);d[i+k]=Math.round(d[i+k]*(1-alpha)+tone*alpha)}
+  }
+  ctx.putImageData(original,0,0);return c.toDataURL('image/webp',.94)
+ });
+ paintPromises.set(cacheKey,promise);if(paintPromises.size>80)paintPromises.delete(paintPromises.keys().next().value);return promise;
+}
+function vehicleArt(m,color,caption=true){
+ const key=photoKey(m);
+ if(!key)return '<div class="vehicle-sketch">'+vehicleSvg(m,color)+(caption?'<small class="art-caption">Схема кузова</small>':'')+'</div>';
+ return '<div class="vehicle-raster'+(key.startsWith('fx-')?' wide':'')+'"><img class="vehicle-render" data-art="'+key+'" data-paint="'+color+'" alt="" decoding="async"></div>';
+}
+function hydrateArt(root=document){
+ for(const el of root.querySelectorAll('img[data-art]')){const key=el.dataset.art,c=el.dataset.paint;if(el.dataset.drawn===key+'|'+c)continue;el.dataset.drawn=key+'|'+c;
+  paintRaster(key,c).then(src=>{if(el.isConnected&&el.dataset.art===key&&el.dataset.paint===c){el.src=src;el.classList.add('ready')}}).catch(()=>{if(el.isConnected){el.alt='Иллюстрация недоступна';el.classList.add('ready')}})}
+}
+function wizardMode(step){
+ $('car').dataset.step=String(step);document.body.classList.toggle('garage-wizard-open',step>0);
+ document.querySelector('.nav').hidden=step>0;
+ if(window.fitOilHome)window.fitOilHome();
+}
+function engineBadge(v){return ({VQ35DE:'3.5 V6',VQ35HR:'3.5 V6',VQ37VHR:'3.7 V6',VK45DE:'4.5 V8',VK50VE:'5.0 V8',VR30DDTT:'3.0 V6',VK56VD:'5.6 V8'}[v.toUpperCase()]||v||'Двигатель')}
 function paintGarage(){
- const m=garageSelected, v=$('model').value;
- $('garageArt').innerHTML=m?vehicleSvg(m,garageColor):'';
- $('garageArt').classList.toggle('has-model',!!m);
+ const m=garageSelected,v=$('model').value,art=$('garageArt');
+ const artId=(m?m.id:'none')+'|'+garageColor;
+ if(art.dataset.rendered!==artId){art.innerHTML=m?vehicleArt(m,garageColor):'';art.dataset.rendered=artId;hydrateArt(art)}
+ art.classList.toggle('has-model',!!m);art.classList.toggle('has-raster',!!photoKey(m));
  $('garageName').textContent=v?'INFINITI '+v.replace(/\s*\(.+\)$/,''):'Ваш Infiniti';
  $('garageSubtitle').textContent=m?[m.generation,$('year').value,m.body].filter(Boolean).join(' · '):v?'Уточните поколение в каталоге':'Выберите автомобиль';
  $('modelValue').textContent=v||'Выбрать модель';
- $('garageBadges').replaceChildren(...[$('engine').value,$('drive').value,m&&m.body].filter(Boolean).map(t=>{const el=document.createElement('span');el.textContent=t;return el}));
+ const chips=[['engine',engineBadge($('engine').value)],['drive',$('drive').value||'Привод'],['car',m&&m.body||'Кузов']];
+ $('garageBadges').replaceChildren(...chips.map(([i,t])=>{const el=document.createElement('span');el.innerHTML=icon(i);const label=document.createElement('b');label.textContent=t;el.append(label);return el}));
+}
+function updateCarButtons(){
+ const dirty=['year','engine','drive','plate','vin'].some(k=>String(state.car[k]??'')!==$(k).value);
+ $('carSave').hidden=!dirty;$('changeCar').hidden=dirty;
 }
 function loadCarForm(){
  garageStep=0;garageBefore=null;garageSelected=catalogMatch(state.car)||null;garageColor=state.car.color||'#35313c';
  for(const id of ['model','year','engine','drive','plate','vin'])$(id).value=state.car[id]??'';
- $('garageProfile').hidden=false;$('garageWizard').hidden=true;$('headerTitle').textContent='Мой Infiniti';paintGarage();
+ $('garageProfile').hidden=false;$('garageWizard').hidden=true;$('headerTitle').textContent='Мой Infiniti';wizardMode(0);paintGarage();updateCarButtons()
 }
-function garageCard({title,subtitle='',art='',selected=false,action}){
- const el=document.createElement('button');el.type='button';el.className='catalog-card'+(selected?' selected':'');el.innerHTML=(art?'<div class="catalog-thumb">'+art+'</div>':'')+'<span class="catalog-label"><strong></strong><small></small></span><span class="catalog-chevron" aria-hidden="true">'+(selected?'✓':'›')+'</span>';el.querySelector('strong').textContent=title;el.querySelector('small').textContent=subtitle;el.onclick=action;return el;
+function garageCard({title,subtitle='',art='',selected=false,action,kind='model'}){
+ const el=document.createElement('button');el.type='button';el.className='catalog-card catalog-'+kind+(selected?' selected':'');
+ el.innerHTML=(art?'<div class="catalog-thumb">'+art+'</div>':'')+'<span class="catalog-label"><strong></strong><small></small></span><span class="catalog-chevron" aria-hidden="true">'+(kind==='generation'?(selected?'✓':''):'›')+'</span>';
+ el.querySelector('strong').textContent=title;el.querySelector('small').textContent=subtitle;el.onclick=action;if(kind==='generation')el.setAttribute('aria-pressed',String(selected));return el
 }
-function garageBack(){if(garageStep>1){garageStep--;renderWizard()}else if(garageStep===1){if(garageBefore){garageSelected=garageBefore.model;garageColor=garageBefore.color}garageBefore=null;garageStep=0;$('garageWizard').hidden=true;$('garageProfile').hidden=false;$('headerTitle').textContent='Мой Infiniti';$('backBtn').onclick=()=>show('home');paintGarage()}else show('home')}
-function renderWizard(){
- $('garageProfile').hidden=true;$('garageWizard').hidden=false;$('backBtn').onclick=garageBack;
- const body=$('wizardBody'),next=$('wizardContinue');body.replaceChildren();next.hidden=true;
+function garageBack(){
+ if(garageStep>1){garageStep--;renderWizard()}
+ else if(garageStep===1){if(garageBefore){garageSelected=garageBefore.model;garageColor=garageBefore.color}garageBefore=null;garageStep=0;$('garageWizard').hidden=true;$('garageProfile').hidden=false;$('headerTitle').textContent='Мой Infiniti';$('backBtn').onclick=()=>show('home');wizardMode(0);paintGarage();updateCarButtons()}
+ else show('home')
+}
+function renderWizard(keepScroll=false){
+ $('garageProfile').hidden=true;$('garageWizard').hidden=false;$('backBtn').onclick=garageBack;wizardMode(garageStep);
+ const body=$('wizardBody'),next=$('wizardContinue'),scroll=document.querySelector('.shell>main'),oldScroll=scroll.scrollTop;body.replaceChildren();next.hidden=true;
  const heading=document.createElement('h2');heading.className='wizard-heading';
  $('headerTitle').textContent=['Мой Infiniti','Выбор модели','Серия '+garageFamily,'INFINITI '+garageVariant,'INFINITI '+garageVariant][garageStep];
- heading.textContent=['','Выберите серию','Выберите модель','Выберите поколение','Выберите цвет кузова'][garageStep];body.append(heading);
- if(garageStep===1){for(const family of garageSeries){const variants=allVariants.filter(v=>familyOf(v)===family),m=garageModels.find(m=>m.variants.includes(variants[0]));body.append(garageCard({title:family,subtitle:variants.length+' моделей',art:vehicleSvg(m,'#35313c'),action:()=>{garageFamily=family;garageStep=2;renderWizard()}}))}}
- if(garageStep===2){for(const variant of allVariants.filter(v=>familyOf(v)===garageFamily)){const options=garageModels.filter(m=>m.variants.includes(variant));body.append(garageCard({title:variant,subtitle:options.map(m=>m.generation||m.body).filter((x,i,a)=>a.indexOf(x)===i).join(' · '),art:vehicleSvg(options[0],'#35313c'),action:()=>{garageVariant=variant;garageSelected=options[0];garageStep=3;renderWizard()}}))}}
- if(garageStep===3){for(const m of garageModels.filter(m=>m.variants.includes(garageVariant))){body.append(garageCard({title:m.generation||m.family,subtitle:m.body,art:vehicleSvg(m,garageColor),selected:garageSelected&&m.id===garageSelected.id,action:()=>{garageSelected=m;renderWizard()}}))}next.hidden=false;next.textContent='Продолжить';next.onclick=()=>{garageStep=4;renderWizard()}}
- if(garageStep===4){
- const preview=document.createElement('div');preview.className='catalog-preview';preview.innerHTML=vehicleSvg(garageSelected,garageColor);body.append(preview);
- const colors=document.createElement('div');colors.className='catalog-colors';
- for(const [id,label,hex] of GARAGE_COLORS){const btn=document.createElement('button');btn.type='button';btn.className='color-choice'+(garageColor.toLowerCase()===hex.toLowerCase()?' selected':'');btn.innerHTML='<span class="color-swatch"></span><small></small>';btn.querySelector('.color-swatch').style.background='linear-gradient(145deg,#ffffff55,transparent 45%),'+hex;btn.querySelector('small').textContent=label;btn.setAttribute('aria-pressed',String(garageColor.toLowerCase()===hex.toLowerCase()));btn.onclick=()=>{garageColor=hex;renderWizard()};colors.append(btn)}
- const custom=document.createElement('label');custom.className='color-choice custom-color';custom.innerHTML='<input type="color" aria-label="Свой цвет"><small>Другой</small>';custom.querySelector('input').value=garageColor;custom.querySelector('input').oninput=e=>{garageColor=e.target.value;preview.innerHTML=vehicleSvg(garageSelected,garageColor);colors.querySelectorAll('button').forEach(b=>{b.classList.remove('selected');b.setAttribute('aria-pressed','false')})};colors.append(custom);body.append(colors);
- next.hidden=false;next.textContent='Сохранить';next.onclick=()=>{$('model').value=modelName(garageSelected,garageVariant);garageBefore=null;garageStep=0;$('garageWizard').hidden=true;$('garageProfile').hidden=false;$('headerTitle').textContent='Мой Infiniti';$('backBtn').onclick=()=>show('home');paintGarage();$('carForm').requestSubmit()};
+ heading.textContent=['','Выберите серию','Выберите модель','Выберите поколение','Выберите цвет кузова'][garageStep];
+ if(garageStep>=3)body.append(heading);
+ if(garageStep===1){
+  for(const family of garageSeries){const img='<img class="series-art" src="'+GARAGE_ARTWORK['series-'+seriesKey[family]]+'" alt="">';body.append(garageCard({kind:'series',title:family,subtitle:seriesDescription[family],art:img,action:()=>{garageFamily=family;garageStep=2;renderWizard()}}))}
  }
- document.querySelector('.shell>main').scrollTop=0;
+ if(garageStep===2){
+  const variants=allVariants.filter(v=>familyOf(v)===garageFamily);
+  if(garageFamily==='FX')variants.sort((a,b)=>['FX35','FX45','FX37','FX50','FX30d'].indexOf(a)-['FX35','FX45','FX37','FX50','FX30d'].indexOf(b));
+  for(const variant of variants){const options=garageModels.filter(m=>m.variants.includes(variant)),chosen=garageSelected&&options.find(m=>m.id===garageSelected.id),preferred=chosen||options[0];
+   const subtitle=variant.startsWith('FX')?(variant==='FX45'?'2003–2008':variant==='FX35'?'S50 · S51':'S51 · 2008–2013'):options.map(m=>m.generation||m.body).filter((x,i,a)=>a.indexOf(x)===i).join(' · ');
+   body.append(garageCard({title:variant,subtitle,art:vehicleArt(preferred,variant==='FX45'||variant==='FX50'?'#aeb3c0':'#35313c'),selected:$('model').value===modelName(preferred,variant),action:()=>{garageVariant=variant;garageSelected=preferred;garageStep=3;renderWizard()}}))
+  }
+ }
+ if(garageStep===3){
+  const groups=new Map();
+  for(const m of garageModels.filter(m=>m.variants.includes(garageVariant))){const k=m.generation||m.id;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(m)}
+  for(const models of groups.values()){
+   const isSelected=models.some(m=>garageSelected&&m.id===garageSelected.id),m=isSelected?garageSelected:models[0];
+   const wrap=document.createElement('div');wrap.className='generation-group'+(isSelected?' selected':'');
+   const label=[generationDates[m.id],m.body].filter(Boolean).join('\n');
+   wrap.append(garageCard({kind:'generation',title:m.generation||m.family,subtitle:label,art:vehicleArt(m,m.generation==='S51'&&!isSelected?'#aeb3c0':garageColor),selected:isSelected,action:()=>{garageSelected=m;renderWizard(true)}}));
+   if(isSelected&&models.length>1){const opts=document.createElement('div');opts.className='generation-variants';for(const item of models){const btn=document.createElement('button');btn.type='button';btn.className=item.id===m.id?'selected':'';btn.textContent=item.body;btn.setAttribute('aria-pressed',String(item.id===m.id));btn.onclick=()=>{garageSelected=item;renderWizard(true)};opts.append(btn)}wrap.append(opts)}
+   if(isSelected&&m.id.startsWith('fx-')&&m.id.endsWith('facelift')){const note=document.createElement('small');note.className='generation-note';note.textContent='Общий вид поколения';wrap.append(note)}
+   body.append(wrap)
+  }
+  next.hidden=false;next.innerHTML='› <span>Продолжить</span>';next.onclick=()=>{garageStep=4;renderWizard()}
+ }
+ if(garageStep===4){
+  const preview=document.createElement('div');preview.className='catalog-preview';preview.innerHTML=vehicleArt(garageSelected,garageColor);body.append(preview);
+  const colors=document.createElement('div');colors.className='catalog-colors';
+  for(const [id,label,hex] of GARAGE_COLORS){
+   const btn=document.createElement('button');btn.type='button';const selected=garageColor.toLowerCase()===hex.toLowerCase();btn.className='color-choice'+(selected?' selected':'');btn.innerHTML='<span class="color-swatch"><span class="color-check" aria-hidden="true">✓</span></span><small></small>';
+   btn.querySelector('.color-swatch').style.background='linear-gradient(154deg,#ffffffa0 0%,#ffffff26 36%,transparent 38%,#00000045 100%),'+hex;btn.querySelector('small').textContent=label;btn.setAttribute('aria-pressed',String(selected));btn.onclick=()=>{garageColor=hex;renderWizard(true)};colors.append(btn)
+  }
+  const custom=document.createElement('label');custom.className='color-choice custom-color';custom.innerHTML='<span class="custom-swatch"><input type="color" aria-label="Свой цвет"><span aria-hidden="true">+</span></span><small>Другой</small>';
+  custom.querySelector('input').value=garageColor;custom.querySelector('input').oninput=e=>{garageColor=e.target.value;preview.innerHTML=vehicleArt(garageSelected,garageColor);hydrateArt(preview);colors.querySelectorAll('button').forEach(b=>{b.classList.remove('selected');b.setAttribute('aria-pressed','false')})};colors.append(custom);body.append(colors);
+  next.hidden=false;next.innerHTML=icon('check')+'<span>Сохранить</span>';next.onclick=()=>{$('model').value=modelName(garageSelected,garageVariant);garageBefore=null;garageStep=0;$('garageWizard').hidden=true;$('garageProfile').hidden=false;$('headerTitle').textContent='Мой Infiniti';$('backBtn').onclick=()=>show('home');wizardMode(0);paintGarage();$('carForm').requestSubmit()}
+ }
+ hydrateArt(body);scroll.scrollTop=keepScroll?oldScroll:0;
 }
 function startGarage(){garageBefore={model:garageSelected,color:garageColor};garageStep=1;renderWizard()}
 $('modelPick').onclick=$('changeCar').onclick=startGarage;
-for(const id of ['year','engine','drive'])$(id).addEventListener('input',paintGarage);
-$('carForm').onsubmit=e=>{e.preventDefault();const car={...state.car,model:$('model').value.trim(),year:$('year').value===''?'':$('year').valueAsNumber,engine:$('engine').value.trim(),drive:$('drive').value,plate:$('plate').value.trim().toUpperCase(),vin:$('vin').value.trim().toUpperCase(),color:garageColor};if(garageSelected)car.catalogId=garageSelected.id;if(save({...state,car})){show('car');notify('Автомобиль сохранён')}};$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,...state},null,2)],{type:'application/json'}));a.download=`infiniti-oil-journal-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>5000000)throw Error('Размер файла превышает 5 МБ');const v=JSON.parse(await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('Не удалось прочитать файл'));reader.readAsText(f)}));if(v.version!==1||!validate(v))throw Error('Неверный формат резервной копии');if(confirm('Заменить текущий журнал данными из резервной копии?')&&save({entries:v.entries,car:v.car})){$('backupMsg').textContent='Данные восстановлены';render()}}catch(err){$('backupMsg').textContent='Ошибка: '+err.message}finally{e.target.value=''}};show('home');setTimeout(()=>$('splash').hidden=true,750);
+for(const id of ['year','engine','drive','plate','vin'])$(id).addEventListener('input',()=>{paintGarage();updateCarButtons()});
+$('drive').addEventListener('change',()=>{paintGarage();updateCarButtons()});
+$('carForm').onsubmit=e=>{e.preventDefault();const car={...state.car,model:$('model').value.trim(),year:$('year').value===''?'':$('year').valueAsNumber,engine:$('engine').value.trim(),drive:$('drive').value,plate:$('plate').value.trim().toUpperCase(),vin:$('vin').value.trim().toUpperCase(),color:garageColor};if(garageSelected)car.catalogId=garageSelected.id;if(save({...state,car})){show('car');notify('Автомобиль сохранён')}};
+$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,...state},null,2)],{type:'application/json'}));a.download=`infiniti-oil-journal-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>5000000)throw Error('Размер файла превышает 5 МБ');const v=JSON.parse(await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('Не удалось прочитать файл'));reader.readAsText(f)}));if(v.version!==1||!validate(v))throw Error('Неверный формат резервной копии');if(confirm('Заменить текущий журнал данными из резервной копии?')&&save({entries:v.entries,car:v.car})){$('backupMsg').textContent='Данные восстановлены';render()}}catch(err){$('backupMsg').textContent='Ошибка: '+err.message}finally{e.target.value=''}};show('home');setTimeout(()=>$('splash').hidden=true,750);
 /* Build 6: PWA install, update and responsive viewport. */
 (function(){
-  const BUILD=18, install=$('installApp'), update=$('updateApp'), guide=$('installGuide'), row=$('pwaActions');
+  const BUILD=19, install=$('installApp'), update=$('updateApp'), guide=$('installGuide'), row=$('pwaActions');
   const media=window.matchMedia('(display-mode: standalone)'), vv=window.visualViewport;
   let promptEvent=null, installed=false, latest=BUILD, registration=null, updating=false, checking=false, updateTimer=null;
   const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
