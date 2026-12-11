@@ -54,11 +54,11 @@ jobs:
            await c.addInitScript(()=>Object.defineProperty(navigator,'standalone',{configurable:true,value:true}));
            const p=await c.newPage();
            await p.goto(URL);await p.locator('#splash').waitFor({state:'hidden'});
-           await p.addStyleTag({content:':root{--dock-safe-top:54px!important}body.ios-fullscreen{--dock-safe-bottom:34px!important}'});
+           await p.addStyleTag({content:':root{--dock-safe-top:54px!important}#bottomInsetProbe{height:34px!important}'});
            await p.evaluate(()=>window.dispatchEvent(new Event('resize')));
            const m=await p.evaluate(()=>({frame:document.querySelector('.shell').getBoundingClientRect().bottom,dock:document.querySelector('.nav').getBoundingClientRect().bottom,button:document.querySelector('.nav button').getBoundingClientRect().bottom,screen:screen.height,reported:innerHeight}));
-           assert.equal(m.screen,852);assert.equal(m.reported,798);assert.ok(Math.abs(m.frame-852)<=1,JSON.stringify(m));assert.ok(Math.abs(m.dock-852)<=1,JSON.stringify(m));assert.ok(Math.abs(m.button-814)<=1,JSON.stringify(m));
-           console.log(name,'iOS standalone shortened viewport with safe-area PASS',JSON.stringify(m));
+           assert.equal(m.screen,852);assert.equal(m.reported,798);assert.ok(Math.abs(m.frame-798)<=1,JSON.stringify(m));assert.ok(Math.abs(m.dock-798)<=1,JSON.stringify(m));assert.ok(Math.abs(m.button-794)<=1,JSON.stringify(m));
+           console.log(name,'iOS standalone shortened viewport: controls remain paintable without doubled safe area PASS',JSON.stringify(m));
            await c.close();
            await browser.close();
            }
