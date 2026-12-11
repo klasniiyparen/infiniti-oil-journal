@@ -1,0 +1,112 @@
+name: Build 31 diagnostics and electrical reference
+on:
+  push:
+    branches: [mobile-build-31-diagnostics]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  guide:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --prefix /tmp/oil-nav --no-save playwright@1.58.2
+          /tmp/oil-nav/node_modules/.bin/playwright install --with-deps chromium webkit
+      - name: Test model-aware guide and existing journal
+        run: |
+          node --check sw.js
+          node --check catalog/service-guide.js
+          node --check catalog/reference-data.js
+          mkdir -p test-shots
+          python3 -m http.server 8765 >/tmp/oil-nav-server.log 2>&1 &
+          cat > /tmp/oil-nav/guide.cjs <<'TEST'
+          const {chromium,webkit}=require('playwright');
+          const assert=require('node:assert/strict');
+          const URL='http://127.0.0.1:8765/';
+          const seed={entries:[{id:'one',date:'2026-12-10',mileage:100000,next:106000,oilName:'Motul'}],defaultInterval:8000,car:{model:'FX35 (S50)',year:2003,engine:'VQ35DE',drive:'AWD',catalogId:'fx-s50-early'}};
+          (async()=>{
+            for(const [name,engine] of [['Chromium',chromium],['WebKit',webkit]]){
+              const browser=await engine.launch();
+              for(const [width,height] of [[320,480],[375,667],[430,932],[1024,768]]){
+                const c=await browser.newContext({viewport:{width,height},isMobile:width<700,hasTouch:width<700,serviceWorkers:'block'});
+                await c.addInitScript(seed=>{if(!localStorage.getItem('infiniti-oil-journal-v1'))localStorage.setItem('infiniti-oil-journal-v1',JSON.stringify(seed))},seed);
+                const p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
+                await p.goto(URL);await p.locator('#splash').waitFor({state:'hidden'});
+                assert.equal(await p.locator('.nav [data-go="car"]').count(),0);
+                assert.equal(await p.locator('.nav [data-go="guide"]').count(),1);
+                await p.locator('.nav [data-go="guide"]').click();
+                assert.match(await p.locator('#guideVehicle').textContent(),/FX35.*VQ35DE.*AWD/);
+                assert.equal(await p.locator('#guideCategories button').count(),8);
+                await p.waitForFunction(()=>document.querySelector('.guide-car-art')?.naturalWidth>0);
+                const ids=['parts','fluids','maintenance','repair','faults','obd','specs','fuses'];
+                for(let i=0;i<ids.length;i++){
+                  await p.locator('#guideCategories button').nth(i).click();
+                  const screen=p.locator('#guide-'+ids[i]);assert.ok(await screen.isVisible());assert.match(await screen.locator('.guide-context').textContent(),/FX35/);
+                  assert.ok(await p.locator('.nav [data-go="guide"]').evaluate(e=>e.classList.contains('active')));
+                  if(ids[i]==='parts'){
+                    await screen.locator('.guide-search').fill('15208-65F0E');
+                    assert.equal(await screen.locator('.guide-card:visible').count(),1);
+                    await screen.locator('.guide-card:visible summary').click();assert.ok(await screen.locator('.guide-card[open] .guide-source').isVisible());
+                  }
+                  if(ids[i]==='fuses'){
+                    assert.equal(await screen.locator('.fuse-grid .fuse-cell').count(),22);
+                    assert.equal(await screen.locator('.ipdm-grid .fuse-cell').count(),19);
+                    await screen.locator('.fuse-grid .fuse-cell').filter({hasText:'7'}).first().click();
+                    assert.ok((await screen.locator('.fuse-panel .fuse-selected').first().textContent()).includes('А'));
+                    await screen.locator('.guide-search').fill('ABS');
+                    assert.ok(await screen.locator('.fuse-table .fuse-table-row:visible').count()>=3);
+                    assert.equal(await screen.locator('.fuse-block2 .fuse-cell').count(),16);
+                    assert.match(await screen.textContent(),/Главные плавкие вставки/);
+                  }
+                  if(ids[i]==='fluids'){assert.match(await screen.textContent(),/Раздаточная коробка/);assert.match(await screen.textContent(),/1,25 л/);assert.match(await screen.textContent(),/Matic J/);}
+                  if(ids[i]==='parts'){
+                    await screen.locator('.guide-search').fill('W 67/1');
+                    assert.equal(await screen.locator('.guide-card:visible').count(),1);
+                    await screen.locator('.guide-search').fill('AF54M-0Z00TNW');
+                    assert.equal(await screen.locator('.guide-card:visible').count(),1);
+                  }
+                  if(ids[i]==='maintenance')assert.match(await screen.textContent(),/8\s*000/);
+                  if(ids[i]==='obd'){
+                    assert.match(await screen.textContent(),/9\s*568/);assert.equal(await screen.locator('.guide-card:visible').count(),40);
+                    await screen.locator('button',{hasText:'Показать ещё 40'}).click();assert.equal(await screen.locator('.guide-card:visible').count(),80);
+                    await screen.locator('.guide-search').fill('P0420');assert.ok(await screen.locator('.guide-card:visible').count()>=1);
+                    await screen.locator('.guide-tab',{hasText:'Мой автомобиль'}).click();assert.equal(await screen.locator('.guide-card:visible').count(),1);
+                    await screen.locator('.guide-search').fill('U1000');assert.equal(await screen.locator('.guide-card:visible').count(),1);
+                    await screen.locator('.guide-search').fill('P2002');assert.equal(await screen.locator('.guide-card:visible').count(),0);
+                    await screen.locator('.guide-tab',{hasText:/^OBD-II$/}).click();assert.ok(await screen.locator('.guide-card:visible').count()>=1);
+                    await screen.locator('.guide-search').fill('B0001');assert.ok(await screen.locator('.guide-card:visible').count()>=1);
+                  }
+                  if(width===430){await p.locator('main').evaluate(e=>e.scrollTop=0);await p.screenshot({path:'test-shots/'+name+'-'+ids[i]+'.png'})}
+                  await p.locator('#backBtn').click();assert.ok(await p.locator('#guide').isVisible());
+                }
+                if(width===430){
+                  await p.screenshot({path:'test-shots/'+name+'-hub.png'});
+                  await p.locator('.nav [data-go="settings"]').click();await p.locator('#settings [data-go="car"]').click();assert.equal(await p.locator('#engine').inputValue(),'VQ35DE');
+                  await p.locator('#backBtn').click();assert.ok(await p.locator('#settings').isVisible());
+                  assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem('infiniti-oil-journal-v1')).entries),seed.entries);
+                  // Switch to a different profile and verify the FX number is not carried over.
+                  await p.evaluate(()=>{const k='infiniti-oil-journal-v1',v=JSON.parse(localStorage.getItem(k));v.car={model:'G20 (P11)',year:2001,engine:'SR20DE',drive:'FWD',catalogId:'g20-p11'};localStorage.setItem(k,JSON.stringify(v))});
+                  await p.reload();await p.locator('#splash').waitFor({state:'hidden'});await p.locator('.nav [data-go="guide"]').click();assert.match(await p.locator('#guideVehicle').textContent(),/G20.*SR20DE.*FWD/);
+                  await p.locator('#guideCategories button').nth(0).click();assert.ok(!(await p.locator('#guide-parts').textContent()).includes('15208-65F0E'));
+                  await p.locator('#backBtn').click();await p.locator('#guideCategories button').nth(1).click();assert.ok(!(await p.locator('#guide-fluids').textContent()).includes('Раздатка'));
+                  await p.locator('#backBtn').click();await p.locator('#guideCategories button').nth(7).click();assert.equal(await p.locator('#guide-fuses .fuse-grid').count(),0);
+                  assert.ok(await p.locator('#guide-fuses a').count()>0);
+                  await p.locator('#backBtn').click();await p.locator('#guideCategories button').nth(5).click();await p.locator('#guide-obd .guide-tab',{hasText:'Мой автомобиль'}).click();assert.equal(await p.locator('#guide-obd .guide-card:visible').count(),0);
+                }
+                assert.deepEqual(errors,[]);console.log(name,width,height,'PASS');await c.close();
+              }
+              await browser.close();
+            }
+          })().catch(e=>{console.error(e);process.exit(1)});
+          TEST
+          node /tmp/oil-nav/guide.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-31-guide-screenshots
+          path: test-shots/
