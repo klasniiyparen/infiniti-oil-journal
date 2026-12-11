@@ -751,6 +751,8 @@ body.keyboard-open #car .garage-brand,body.keyboard-open #car .garage-photo,body
 #car[data-step="3"] .catalog-generation .catalog-thumb{height:clamp(135px,23vh,210px)}
 #car .generation-variants button{min-height:40px}
 #car #wizardContinue{margin-top:16px}
+#car #changeCar{margin:5px 0 12px;min-height:46px}
+#car .garage-identity{margin-bottom:5px}
 </style></head><body><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="display:none"><symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 14-2l1 6M19 16a8 8 0 0 1-14 2l-1-6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></symbol><symbol id="i-add-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7h.01"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 0-4h-1a2 2 0 0 1 0-4h5a3 3 0 0 0 3-3c0-4-4-7-9-7Z M7 9h.01M11 6h.01M16 8h.01M6 14h.01"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3z"/></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="m4 10 2-5h12l2 5M3 11l1-1h16l1 1v7H3zM5 18v2M19 18v2M6 14h2M16 14h2"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="m10 2 4 0 1 3 3 1 3-1 2 4-2 2v3l2 2-2 4-3-1-3 1-1 2h-4l-1-2-3-1-3 1-2-4 2-2v-3L1 9l2-4 3 1 3-1z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-engine" viewBox="0 0 24 24"><path d="M8 5h8M12 5v3M5 8h13l2 3h2v7h-3l-2 2H8l-3-4H2V9h3ZM2 12H1M1 9v7"/></symbol>
 <symbol id="i-drive" viewBox="0 0 24 24"><rect x="3" y="2" width="4" height="6" rx="1"/><rect x="17" y="2" width="4" height="6" rx="1"/><rect x="3" y="16" width="4" height="6" rx="1"/><rect x="17" y="16" width="4" height="6" rx="1"/><path d="M7 5h10M7 19h10M12 5v14"/><circle cx="12" cy="12" r="2"/></symbol>
 <symbol id="i-plate" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 14l2-4 2 4M7 12.5h2M13 10h2v4M18 10h2l-2 4"/></symbol>
@@ -763,14 +765,14 @@ body.keyboard-open #car .garage-brand,body.keyboard-open #car .garage-photo,body
 <section class="screen" id="history" hidden><h1 class="page-title">История замен</h1><div id="records"></div><button class="secondary" data-go="backup"><span data-icon="db"></span>Экспорт / Резервная копия</button></section>
 <section class="screen" id="car" hidden><h1 class="page-title">Мой Infiniti</h1>
 <div class="garage-brand"><img id="garageBrandImg" alt="INFINITI"></div>
-<div id="garageProfile"><div class="garage-photo"><div class="car-art" id="garageArt" role="img" aria-label="Иллюстрация автомобиля"></div></div><div class="garage-identity"><h2 id="garageName">Ваш Infiniti</h2><p id="garageSubtitle">Выберите автомобиль</p><div id="garageBadges" class="garage-badges"></div></div><form id="carForm">
-<label class="field"><span><span class="car-field-icon" data-icon="car"></span>Модель</span><button type="button" class="garage-model" id="modelPick"><span id="modelValue">Выбрать модель</span><span aria-hidden="true">›</span></button><input id="model" type="hidden"></label>
+<div id="garageProfile"><div class="garage-photo"><div class="car-art" id="garageArt" role="img" aria-label="Иллюстрация автомобиля"></div></div><div class="garage-identity"><h2 id="garageName">Ваш Infiniti</h2><p id="garageSubtitle">Выберите автомобиль</p><div id="garageBadges" class="garage-badges"></div></div><button type="button" class="primary" id="changeCar"><span data-icon="car"></span>Изменить автомобиль <span class="garage-arrow" aria-hidden="true">›</span></button><form id="carForm">
+<input id="model" type="hidden">
 <label class="field"><span><span class="car-field-icon" data-icon="calendar"></span>Год выпуска</span><input id="year" inputmode="numeric" type="number" min="1989" max="2100" step="1" placeholder="Не указан"></label>
 <label class="field"><span><span class="car-field-icon" data-icon="engine"></span>Двигатель</span><input id="engine" list="engines" placeholder="Не указан" maxlength="40" autocomplete="off"><datalist id="engines"><option>VQ35DE</option><option>VQ35HR</option><option>VQ37VHR</option><option>VK45DE</option><option>VK50VE</option><option>VR30DDTT</option><option>VK56VD</option></datalist></label>
 <label class="field"><span><span class="car-field-icon" data-icon="drive"></span>Привод</span><div class="garage-select"><select id="drive" aria-label="Привод"><option value="">Не указан</option><option value="AWD">Полный AWD</option><option value="RWD">Задний RWD</option><option value="FWD">Передний FWD</option></select><span aria-hidden="true">⌄</span></div></label>
 <label class="field"><span><span class="car-field-icon" data-icon="plate"></span>Госномер</span><input id="plate" placeholder="Не указан" maxlength="20" autocomplete="off" spellcheck="false"></label>
 <label class="field"><span><span class="car-field-icon" data-icon="vin"></span>VIN</span><input id="vin" placeholder="Не указан" maxlength="17" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
-<button type="button" class="primary" id="changeCar"><span data-icon="car"></span>Изменить автомобиль <span class="garage-arrow" aria-hidden="true">›</span></button><button class="primary" type="submit" id="carSave" hidden><span data-icon="check"></span>Сохранить изменения</button></form></div>
+<button class="primary" type="submit" id="carSave" hidden><span data-icon="check"></span>Сохранить изменения</button></form></div>
 <div id="garageWizard" hidden><div id="wizardBody"></div><button type="button" class="primary" id="wizardContinue" hidden>Продолжить</button></div></section>
 <section class="screen" id="settings" hidden><h1 class="page-title">Настройки</h1><button class="setting" data-go="car"><span data-icon="car"></span><span class="details">Мой Infiniti<br><small class="muted" id="settingsCar">Указать автомобиль</small></span>›</button><button class="setting" data-go="backup"><span data-icon="db"></span><span class="details">Резервная копия<br><small class="muted">Сохранение и восстановление</small></span>›</button><button class="setting" data-go="appearance"><span data-icon="palette"></span><span class="details">Оформление<br><small class="muted">Тёмная тема (фиолетовая)</small></span>›</button><button class="setting" data-go="about"><span data-icon="info"></span><span class="details">О приложении<br><small class="muted">Версия 0.1.0 · Build 7</small></span>›</button></section>
 <section class="screen" id="appearance" hidden><div class="setting"><span data-icon="palette"></span><span class="details">Premium Dark<br><small class="muted">Тёмная тема (фиолетовая)</small></span>✓</div><p class="info">Используется утверждённое оформление приложения.</p></section><section class="screen" id="backup" hidden><h1 class="page-title">Резервная копия</h1><p class="info">Записи хранятся на этом устройстве. Скачайте резервную копию перед очисткой браузера или переносом на другой телефон.</p><button class="primary" id="export">Скачать копию</button><button class="secondary" id="importBtn">Восстановить из файла</button><input class="hidden" id="importFile" type="file" accept=".json,application/json"><p class="notice" id="backupMsg" role="status"></p></section>
@@ -800,7 +802,7 @@ const familyOf=v=>v.startsWith('FX')?'FX':v.startsWith('QX')?'QX':v.startsWith('
 const allVariants=[...new Set(garageModels.flatMap(m=>m.variants))];
 const modelName=(m,v)=>v+(m&&m.generation?' ('+m.generation+')':'');
 const catalogMatch=c=>{const exact=garageModels.find(m=>m.id===c.catalogId&&m.variants.some(v=>c.model===modelName(m,v)));if(exact)return exact;const matches=garageModels.filter(m=>m.variants.some(v=>c.model===modelName(m,v)));if(matches.length===1)return matches[0];if(c.year&&matches.every(m=>m.id.startsWith('fx-s50-')))return matches.find(m=>m.id===(c.year<=2005?'fx-s50-early':'fx-s50-facelift'))||null;return null};
-const photoKey=m=>!m?null:m.id.startsWith('fx-s50-')?'fx-s50':m.id.startsWith('fx-s51-')?'fx-s51':m.id;
+const photoKey=m=>m?m.id:null;
 const seriesDescription={'FX':'Кроссоверы','G':'Седаны / Купе','M':'Бизнес-седаны','Q':'Премиум-линейка','QX':'Внедорожники','EX':'Компактные SUV','I':'Седаны','J':'J30 / JX35'};
 const generationDates={'fx-s50-early':'2003–2005','fx-s50-facelift':'2006–2008','fx-s51-early':'2008–2011','fx-s51-facelift':'2011–2017'};
 $('garageBrandImg').src='art/collection/silver/garage-brand.webp';
@@ -822,7 +824,6 @@ function paintGarage(){
  art.classList.toggle('has-model',!!m);art.classList.toggle('has-raster',!!photoKey(m));
  $('garageName').textContent=v?'INFINITI '+v.replace(/\s*\(.+\)$/,''):'Ваш Infiniti';
  $('garageSubtitle').textContent=m?[m.generation,$('year').value,m.body].filter(Boolean).join(' · '):v?'Уточните поколение в каталоге':'Выберите автомобиль';
- $('modelValue').textContent=v||'Выбрать модель';
  const chips=[['engine',engineBadge($('engine').value)],['drive',$('drive').value||'Привод'],['car',m&&m.body||'Кузов']];
  $('garageBadges').replaceChildren(...chips.map(([i,t])=>{const el=document.createElement('span');el.innerHTML=icon(i);const label=document.createElement('b');label.textContent=t;el.append(label);return el}));
 }
@@ -872,7 +873,6 @@ function renderWizard(keepScroll=false){
    const label=[generationDates[m.id],m.body].filter(Boolean).join('\n');
    wrap.append(garageCard({kind:'generation',title:m.generation||m.family,subtitle:label,art:vehicleArt(m),selected:isSelected,action:()=>{garageSelected=m;renderWizard(true)}}));
    if(isSelected&&models.length>1){const opts=document.createElement('div');opts.className='generation-variants';for(const item of models){const btn=document.createElement('button');btn.type='button';btn.className=item.id===m.id?'selected':'';btn.textContent=item.body;btn.setAttribute('aria-pressed',String(item.id===m.id));btn.onclick=()=>{garageSelected=item;renderWizard(true)};opts.append(btn)}wrap.append(opts)}
-   if(isSelected&&m.id.startsWith('fx-')&&m.id.endsWith('facelift')){const note=document.createElement('small');note.className='generation-note';note.textContent='Общий вид поколения';wrap.append(note)}
    body.append(wrap)
   }
   next.hidden=false;next.innerHTML=icon('check')+'<span>Выбрать</span>';next.onclick=()=>{
@@ -884,7 +884,7 @@ function renderWizard(keepScroll=false){
  scroll.scrollTop=keepScroll?oldScroll:0;
 }
 function startGarage(){garageBefore={model:garageSelected};garageStep=1;renderWizard()}
-$('modelPick').onclick=$('changeCar').onclick=startGarage;
+$('changeCar').onclick=startGarage;
 for(const id of ['year','engine','drive','plate','vin'])$(id).addEventListener('input',()=>{paintGarage();updateCarButtons()});
 $('drive').addEventListener('change',()=>{paintGarage();updateCarButtons()});
 $('carForm').onsubmit=e=>{e.preventDefault();const car={...state.car,model:$('model').value.trim(),year:$('year').value===''?'':$('year').valueAsNumber,engine:$('engine').value.trim(),drive:$('drive').value,plate:$('plate').value.trim().toUpperCase(),vin:$('vin').value.trim().toUpperCase()};if(garageSelected)car.catalogId=garageSelected.id;else delete car.catalogId;if(save({...state,car})){show('car');notify('Автомобиль сохранён')}};
