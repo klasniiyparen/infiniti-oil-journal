@@ -9,7 +9,7 @@ permissions:
   contents: write
 jobs:
   capture:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -43,12 +43,13 @@ jobs:
             await page.locator('#next').fill('252500');
             await page.locator('#oilName').fill('Motul 8100 X-cess 5W-40');
             await page.locator('#oilName').blur();
+            await page.evaluate(() => window.scrollTo(0,0));
             await page.screenshot({path:'screenshots/entry.png',fullPage:true,animations:'disabled'});
             await page.locator('.nav [data-go="history"]').click();
             await page.locator('#records .record').first().waitFor();
             await page.screenshot({path:'screenshots/history.png',fullPage:true,animations:'disabled'});
             await page.locator('.nav [data-go="settings"]').click();
-            await page.locator('#settingsCar').getByText('FX35 (S50) 2003').waitFor();
+            if (!(await page.locator('#settingsCar').textContent()).includes('FX35 (S50) 2003')) throw new Error('Demo car missing');
             await page.screenshot({path:'screenshots/settings.png',fullPage:true,animations:'disabled'});
             await browser.close();
           })().catch(e=>{console.error(e);process.exit(1)});
