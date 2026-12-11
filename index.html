@@ -1316,6 +1316,12 @@ for(const id of ['engine','drive'])$(id).addEventListener('change',()=>{paintGar
 $('carForm').onsubmit=e=>{e.preventDefault();const code=$('engine').value;if(code&&!engineCodesFor(garageSelected,$('model').value).includes(code)){notify('Выберите двигатель из списка для вашего автомобиля.');return}const car={...state.car,model:$('model').value.trim(),year:$('year').value===''?'':$('year').valueAsNumber,engine:$('engine').value.trim(),drive:$('drive').value,plate:$('plate').value.trim().toUpperCase(),vin:$('vin').value.trim().toUpperCase()};if(garageSelected)car.catalogId=garageSelected.id;else delete car.catalogId;if(save({...state,car})){show('car');notify('Автомобиль сохранён')}};
 // Build 29: source-linked, model-aware offline reference.
 const guideData=INFINITI_GUIDE;
+guideData.sources.fxMA31={name:'Заводской раздел MA · FX35/FX45 (2003), MA-12, 28–31',url:'https://manuals.plus/m/8d1d978611199c240dc4c2a862382dd7c53ba241bd47e573adaff42413fcefd5'};
+guideData.sources.q50MA31={name:'Q50 2015 · заводское руководство (зеркало)',url:'https://manualmachine.com/infiniti/q502015/3869134-workshop-manual/'};
+guideData.sources.qx56MA31={name:'QX56 2011 · заводская таблица заправочных объёмов',url:'https://www.nicoclub.com/service-manual?fsm_download=QX56%2F2011%2Ffwd.pdf#page=5'};
+guideData.sources.partsouq={name:'PartSouq · поиск OEM по VIN',url:'https://partsouq.com/en/catalog/genuine'};
+guideData.sources.newtech={name:'Nissan & Infiniti TechInfo · выбор модели и года',url:'https://www.nissan-techinfo.com/'};
+
 guideData.sections.push({id:'fuses',title:'Предохранители и реле',subtitle:'Блоки, схемы, номиналы',icon:'engine',art:'history'});
 guideData.sources.mann={name:'MANN-FILTER · каталог W 67/1',url:'https://www.mann-filter.com/en/catalog/search-results/product.html/w67/1_mann-filter.html'};
 guideData.sources.advantage={name:'INFINITI Maintenance Advantage · 2021, стр. 4–5, 22',url:INFINITI_REFERENCE.source};
@@ -1329,6 +1335,9 @@ guideData.sources.fxAir={name:'Оригинальный каталог филь�
 guideData.sources.fxSparkSchedule={name:'INFINITI USA · интервал свечей FX35 2003',url:'https://www.infinitiusa.com/maintenance-schedules/2003/fx35/components/spark-plugs/?LocaleID=en_US&RegionID=1'};
 guideData.sources.fxCoolantSchedule={name:'INFINITI USA · интервал антифриза FX35 2003',url:'https://www.infinitiusa.com/maintenance-schedules/2003/fx35/components/engine-coolant/?LocaleID=en_US&RegionID=1'};
 const fuseLinks=[
+[['qx60-l51'],2022,2022,'https://www.startmycar.com/infiniti/qx60/info/fusebox/2022'],
+[['q30'],2016,2016,'https://www.startmycar.com/us/infiniti/q30/info/fusebox/2016'],
+[['qx30'],2016,2019,'https://www.startmycar.com/infiniti/qx30/info/fusebox'],
 [['g20-p11'],1998,2002,'https://fuse-box.info/infiniti/infiniti-g20-p11-1998-2002-fuses-and-relays'],
 [['g-v35-sedan','g-v35-coupe'],2002,2007,'https://fuse-box.info/infiniti/infiniti-g35-v35-2002-2007-fuses-and-relays'],
 [['i-a32'],1995,1999,'https://fuse-box.info/infiniti/infiniti-i30-a32-1995-1999-fuses-and-relays'],
@@ -1398,14 +1407,15 @@ function renderDiagnostics(root,p){
  search.oninput=()=>{limit=40;draw()};more.type='button';more.onclick=()=>{limit+=40;draw()};draw();
  if(fx)gLink(root,'Заводской индекс VQ35DE · 2003 FX · EC-15 и далее',diagnosticProfiles.fxUrl);
  if(exact)gLink(root,'Диагностические карты '+p.name+' '+year+' · '+p.c.drive,exact[4]);
+ if(year>=1990&&year<=2013)gLink(root,'Руководства и диагностика по году '+year,'https://charm.li/Infiniti/'+year+'/');
  if(p.m)gNote(root,'Для '+p.name+' '+(year||'')+' '+(p.engine||'')+' выбирайте разделы EC (двигатель), AT/TM (коробка), BRC (ABS/VDC), SRS, BCM и LAN в сервисном руководстве своего года.');
- root.append(gSource('fsm'));gLink(root,'Заводская сервисная информация Infiniti',guideData.sources.repair.url);gLink(root,'Лицензия и источники базы','catalog/DTC-LICENSE.txt');
+ root.append(gSource('fsm'),gSource('newtech'));gLink(root,'Заводская сервисная информация Infiniti',guideData.sources.repair.url);gLink(root,'Лицензия и источники базы','catalog/DTC-LICENSE.txt');
 }
 function renderFuses(root,p){
  gNote(root,'Выключите зажигание и потребители. Ставьте только предохранитель того же номинала. Не перемыкайте контакты. Сверяйте схему с крышкой блока и документацией конкретного года.');
  const isS50=p.m?.id.startsWith('fx-s50-'),year=Number(p.c.year);
  if(isS50&&year>=2003&&year<=2008){
-  const block=gEl('div','guide-card fuse-location');block.append(gEl('h3','','Расположение блоков · S50'));
+  const block=gEl('div','guide-card fuse-location');block.append(gEl('h3','','Обзор расположения блоков · S50'));
   // Original schematic, not a workshop illustration: top view, LHD orientation.
   block.insertAdjacentHTML('beforeend','<svg class="fuse-map" viewBox="0 0 320 190" role="img" aria-label="Условный вид сверху: перед автомобиля вверху, салонный блок слева, подкапотные блоки справа у аккумулятора"><rect x="69" y="12" width="182" height="166" rx="40" fill="#171021" stroke="#9674ba"/><path d="M75 87H245M75 132H245" stroke="#75538e"/><rect x="96" y="27" width="98" height="46" rx="10" fill="#2a2037" stroke="#78558c"/><text x="145" y="54" text-anchor="middle" fill="#ddd">ДВС</text><rect x="206" y="55" width="29" height="23" rx="3" fill="#544063" stroke="#c3a2eb"/><text x="202" y="81" text-anchor="middle" fill="#fff">АКБ</text><circle cx="230" cy="35" r="13" fill="#9558c8"/><text x="230" y="40" text-anchor="middle" fill="white">2</text><circle cx="87" cy="100" r="13" fill="#9558c8"/><text x="87" y="105" text-anchor="middle" fill="white">1</text><circle cx="220" cy="66" r="12" fill="#9558c8"/><text x="220" y="71" text-anchor="middle" fill="white">3</text><text x="160" y="8" text-anchor="middle" fill="#d9c7eb" font-size="9">ПЕРЕД АВТО</text><text x="160" y="121" text-anchor="middle" fill="#ddd">САЛОН</text><text x="160" y="157" text-anchor="middle" fill="#ddd">БАГАЖНИК</text></svg>');
   block.append(gEl('p','','1 — салон: под панелью со стороны водителя (левый руль).'),gEl('p','','2 — моторный отсек: рядом с АКБ, IPDM и силовой блок.'),gEl('p','','3 — плавкие вставки на плюсовой клемме АКБ. Это обзор, не монтажная схема. С 2006 года второй блок реле расположен под крышкой со стороны водителя.'),gSource('fxFuseLayout'));root.append(block);
@@ -1422,7 +1432,7 @@ function renderFuses(root,p){
   const layout=gEl('div','ipdm-grid'),selection=gEl('p','fuse-selected','Нажмите на номер для расшифровки.');selection.setAttribute('aria-live','polite');
   const left=[71,72,73,74,75,76,0,77,78,79,80],right=[0,81,82,83,84,85,86,87,88,89,0];
   for(let i=0;i<left.length;i++){for(const n of [left[i],right[i]]){if(!n){layout.append(gEl('span','fuse-spacer'));continue}const r=engineFuses.find(x=>x[0]===n),b=gEl('button','fuse-cell');b.type='button';b.style.setProperty('--fuse-color',({10:'#b64950',15:'#356da5',20:'#b09529',30:'#327950'})[r[1]]);b.append(gEl('strong','',n),gEl('small','',r[1]+'A'));b.onclick=()=>{selection.textContent='№ '+n+' · '+r[1]+' А — '+r[2];for(const other of layout.querySelectorAll('button'))other.classList.toggle('selected',other===b)};layout.append(b)}}
-  ipdm.append(layout,selection,gEl('p','muted','Расположение колонок по PG-27 (2004): 81 напротив 72; 86 напротив промежутка; 89 напротив 79. Сверьте со своим блоком.'),gSource('fxFuseLayout'));gLink(ipdm,'Схема IPDM и реле · PG-27 (2004)','https://www.nicoclub.com/service-manual?fsm_download=FX%2F2004.0+FX45-35%2Fpg.pdf#page=27');root.append(ipdm);
+  ipdm.append(layout,selection,gEl('p','muted','Расположение колонок по PG-27 (2004): 81 напротив 72; 86 напротив промежутка; 89 напротив 79. Сверьте со своим блоком.'),gSource('fxFuseLayout'));gLink(ipdm,'Схема IPDM и реле · PG-27 (2004, сравнить с крышкой)','https://www.nicoclub.com/service-manual?fsm_download=FX%2F2004.0+FX45-35%2Fpg.pdf#page=27');root.append(ipdm);
   const extra=gEl('div','guide-card fuse-panel');extra.append(gEl('h3','','Блок №2 · рядом с АКБ'),gEl('p','muted','Силовые вставки и малые предохранители. Вид сверху, по схеме S50. Учитывайте вариант маркировки и год.'));
   const extraRows=[[31,30,'Освещение прицепа'],[32,15,'Аудио, дисплей, навигация'],[33,10,'Генератор'],[34,15,'Звуковой сигнал'],[35,10,'Адаптивный круиз-контроль ICC'],[36,10,'Дневные ходовые огни'],[37,10,'TCM'],[38,10,'Intelligent Key и блокировка руля'],['F',40,'Зажигание, стартер'],['G',40,'Вентиляторы охлаждения №1 и №3'],['H',40,'Вентилятор №2'],['I',50,'ABS'],['J',0,'Свободно'],['K',30,'Реле аксессуаров №2'],['L',30,'ABS'],['M',50,'BCM, стеклоподъёмники, сиденья, освещение']];
   const grid2=gEl('div','fuse-block2'),sel2=gEl('p','fuse-selected','Нажмите на ячейку.');sel2.setAttribute('aria-live','polite');
@@ -1444,7 +1454,7 @@ function renderFuses(root,p){
   if(year===2003&&p.name==='FX35')root.append(gSource('fxFuseYear'));
  }else{
   const match=fuseLinks.find(([ids,from,to])=>ids.includes(p.m?.id)&&year>=from&&year<=to);
-  if(match){const a=gEl('a','guide-source fuse-link','Открыть схемы блоков · '+p.m.generation+' · '+match[1]+'–'+match[2]+' ↗');a.href=match[3];a.target='_blank';a.rel='noopener noreferrer';root.append(a);gNote(root,'Схемы доступны по ссылке. Встроенная таблица для этой комплектации ещё не проверена.')}
+  if(match){const a=gEl('a','guide-source fuse-link','Открыть схемы блоков · '+p.m.generation+' · '+match[1]+'–'+match[2]+' ↗');a.href=match[3];a.target='_blank';a.rel='noopener noreferrer';root.append(a);gNote(root,'Схемы с изображениями и таблицами доступны по ссылке. Встроенная таблица для этой комплектации ещё не проверена.')}
   else gNote(root,'Встроенной схемы для выбранного года пока нет. Используйте руководство по своей модели; не применяйте схему другого кузова.');
  }
  gLink(root,'Дополнительный каталог схем Infiniti','https://fuse-box.info/infiniti');root.append(gSource('fuseIndex'),gSource('fsm'));
@@ -1496,11 +1506,22 @@ function renderGuide(page){
    const known=p.fx&&title==='Масляный фильтр';
    add(cat,title,known?'OEM: '+guideData.verified.fx35_2003.part:'Номер уточняется по VIN',ico,known?'Номер указан в оригинальном каталоге FX35 2003 для рынка США. Перед заказом сверить VIN и актуальную замену номера.':body,known?'fxParts':'parts');
   }
-  gSearch(root,items,'Поиск по названию или артикулу',['Основные','Двигатель','Ходовая','Тормоза']);root.append(gSource('parts'))
+  gSearch(root,items,'Поиск по названию или артикулу',['Основные','Двигатель','Ходовая','Тормоза']);root.append(gSource('parts'),gSource('partsouq'))
  }else if(id==='fluids'){
   const hero=gEl('div','guide-detail-hero');hero.style.backgroundImage="url('art/oilmark.webp')";hero.append(gEl('strong','',p.engine||'Масла и жидкости'),gEl('small','',p.spec||'Уточните двигатель'));root.append(hero);
-  const fx45=p.m?.id==='fx-s50-early'&&p.name==='FX45'&&Number(p.c.year)===2003&&p.engine==='VK45DE';const known=p.fx||fx45,oil=fx45?guideData.verified.fx45_2003.oil:guideData.verified.fx35_2003.oil;
-  gCard(root,'Моторное масло',known?oil:'Допуск и объём уточняются','oil',known?'Приблизительный заправочный объём по заводскому разделу LU для двигателя 2003 FX. Фактическое количество зависит от слива; уровень проверять щупом.':'Используйте допуск, вязкость и объём из руководства вашей комплектации. Объём сухого двигателя не равен объёму при замене.',known?'fxLU':'manual');
+  const y=Number(p.c.year),fx45=p.m?.id==='fx-s50-early'&&p.name==='FX45'&&y===2003&&p.engine==='VK45DE',fx03=p.fx||fx45;
+  if(fx03){
+   gCard(root,'Моторное масло',fx45?'6,4 л с фильтром · 5,8 л без':'4,7 л с фильтром · 4,4 л без','oil','Предпочтительно SAE 5W-30 по руководству 2003 года. Допуск API/ILSAC и вязкость сверять с температурой и современными совместимыми спецификациями. Уровень — по щупу.','fxMA31');
+   gCard(root,'АКПП','Nissan Matic J · 10,3 л (общий объём)','drive','10,3 л — справочная вместимость всей системы, не объём частичной замены. При обычном сливе измерить слитое количество и проверить уровень по MA-28. Не смешивать жидкости неизвестной спецификации.','fxMA31');
+   if(p.c.drive==='AWD'){gCard(root,'Раздаточная коробка','Nissan Matic D ATF · 1,25 л','drive','Заправочный объём приблизительный. Не заливать редукторное масло вместо ATF. Пробки по MA: сливная 29,4 Н·м, заливная 34,5 Н·м; сверить по корпусу.','fxMA31');gCard(root,'Передний редуктор','0,65 л · API GL-5 SAE 80W-90','drive','F160A, заводская спецификация 2003 FX. Проверка уровня по MA-31.','fxMA31')}
+   if(p.c.drive==='AWD'||p.c.drive==='RWD')gCard(root,'Задний редуктор','1,4 л · API GL-5 SAE 80W-90','drive','R200/R200V, проверить точную модификацию.','fxMA31');
+   gCard(root,'Антифриз',fx45?'10,0 л (с бачком)':'8,6 л (с бачком)','drop','Nissan Long Life Coolant или совместимый по спецификации. Вместимость системы, не гарантированный объём при сливе. Не открывать горячую систему.','fxMA31');
+   gCard(root,'ГУР','Nissan PSF · около 1,0 л','drop','Тип жидкости зависит от рынка; сверить руководство.','fxMA31');
+   gCard(root,'Тормозная жидкость','DOT 3 по руководству США','drop','Использовать жидкость, соответствующую спецификации производителя; тормоза обслуживать по BR.','fxMA31');return
+  }
+  const q50=p.m?.id==='q50-v37'&&y===2015&&p.engine==='VQ37VHR',qx56=p.m?.id==='qx56-z62'&&y===2011&&p.engine==='VK56VD';
+  const known=q50||qx56,oil=q50?'4,9 л с фильтром; 4,6 л без фильтра':'6,5 л с фильтром; 6,2 л без фильтра';
+  gCard(root,'Моторное масло',known?oil:'Допуск и объём уточняются','oil',known?'Заправочный объём при сливе и замене фильтра. SAE 5W-30 по заводскому руководству данного года. Фактическое количество зависит от слива; уровень проверять щупом.':'Используйте допуск, вязкость и объём из руководства вашей комплектации. Объём сухого двигателя не равен объёму при замене.',known?(q50?'q50MA31':'qx56MA31'):'manual');
   gCard(root,'Жидкость трансмиссии','По типу коробки','drive','Сверьте тип коробки, процедуру измерения уровня и спецификацию. Не смешивайте жидкости без подтверждения совместимости.','manual');
   if(!p.m||!p.c.drive||p.c.drive==='AWD'){gCard(root,'Раздатка / узел полного привода','Если предусмотрен','drive','Конструкция и жидкость зависят от поколения и трансмиссии. Проверить руководство.','manual');gCard(root,'Редукторы полного привода','По конструкции автомобиля','drive','Сверьте спецификацию переднего и заднего редуктора, если они предусмотрены.','manual')}
   else if(p.c.drive==='RWD')gCard(root,'Задний редуктор','По комплектации','drive','Сверьте тип редуктора и допуск масла.','manual');
