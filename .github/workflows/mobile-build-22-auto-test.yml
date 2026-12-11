@@ -185,8 +185,8 @@ jobs:
            await gp.locator('#wizardContinue').click();
            assert.ok(await gp.locator('#garageProfile').isVisible());assert.equal(await gp.locator('.color-choice,input[type=color]').count(),0);
            await gp.locator('#year').fill('2003');await gp.locator('#engine').fill('VQ35DE');await gp.locator('#drive').selectOption('AWD');await gp.locator('#carSave').click();
-           const saved=await gp.evaluate(()=>JSON.parse(localStorage.getItem('infiniti-oil-journal-v1')).car);
-           assert.equal(saved.model,'FX35 (S50)');assert.equal(saved.year,2003);assert.equal(saved.engine,'VQ35DE');assert.equal(saved.drive,'AWD');assert.equal(saved.catalogId,'fx-s50-early');assert.ok(!('color' in saved));
+           const savedCar=await gp.evaluate(()=>JSON.parse(localStorage.getItem('infiniti-oil-journal-v1')).car);
+           assert.equal(savedCar.model,'FX35 (S50)');assert.equal(savedCar.year,2003);assert.equal(savedCar.engine,'VQ35DE');assert.equal(savedCar.drive,'AWD');assert.equal(savedCar.catalogId,'fx-s50-early');assert.ok(!('color' in savedCar));
            await gp.reload();await gp.locator('#splash').waitFor({state:'hidden'});await gp.locator('.nav [data-go="car"]').click();
            await gp.waitForFunction(()=>document.querySelector('#garageArt img')?.naturalWidth>0);
            await gp.locator('#vin').fill('JN8AS08W33X000000');
