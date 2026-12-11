@@ -1,0 +1,57 @@
+name: Build 8 fixed navigation
+on:
+  push:
+    branches: [mobile-build-8-nav]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  navigation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependencies
+        run: |
+          npm install --prefix /tmp/oil-nav --no-save playwright@1.58.2
+          /tmp/oil-nav/node_modules/.bin/playwright install --with-deps webkit
+      - name: Test pinned navigation
+        run: |
+          node --check sw.js
+          python3 -m http.server 8765 >/tmp/oil-nav-server.log 2>&1 &
+          cat > /tmp/oil-nav/test.cjs <<'TEST'
+          const {chromium,webkit}=require('playwright');
+          const assert=require('node:assert/strict');
+          const URL='http://127.0.0.1:8765/';
+          (async()=>{
+           for(const [name,engine,opts] of [['Chromium',chromium,{channel:'chrome'}],['WebKit',webkit,{}]]){
+           const browser=await engine.launch(opts);
+           for(const [width,height] of [[320,480],[375,667],[390,844],[393,852],[430,932],[360,640],[844,390],[1024,768]]){
+            const c=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true,serviceWorkers:'block',locale:'ru-RU'});
+            await c.addInitScript(()=>localStorage.setItem('infiniti-oil-journal-v1',JSON.stringify({entries:Array.from({length:25},(_,i)=>({id:String(i),date:'2026-12-10',mileage:100000+i*10000,next:110000+i*10000,oilName:'Motul 8100 X-cess 5W-40'})),car:{model:'FX35 (S50)',year:2003}})));
+            const p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
+            await p.route('**/version.json?*',r=>r.fulfill({json:{version:'0.1.0',build:9}}));
+            await p.goto(URL);await p.locator('#splash').waitFor({state:'hidden'});await p.locator('#updateApp').waitFor({state:'visible'});
+            const metrics=()=>p.evaluate(()=>{const shell=document.querySelector('.shell').getBoundingClientRect(),nav=document.querySelector('.nav').getBoundingClientRect(),main=document.querySelector('main'),home=document.querySelector('#home'),h=home.getBoundingClientRect();return {shellBottom:shell.bottom,navBottom:nav.bottom,navTop:nav.top,view:innerHeight,documentScroll:document.documentElement.scrollHeight,mainScroll:main.scrollTop,mainHeight:main.clientHeight,mainContent:main.scrollHeight,clipped:home.hidden?[]:[...home.children].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().bottom>h.bottom+1).map(e=>e.id||e.className)}});
+            const check=async(stage)=>{const m=await metrics();assert.ok(Math.abs(m.navBottom-m.shellBottom)<=2,JSON.stringify({name,width,height,stage,m}));assert.ok(Math.abs(m.navBottom-(m.view-(width>=700&&height>=601?12:0)))<=2,JSON.stringify({name,width,height,stage,m}));assert.ok(m.documentScroll<=m.view+2,JSON.stringify(m));assert.deepEqual(m.clipped,[],JSON.stringify({name,width,height,stage,m}));return m};
+            const initial=await check('home');
+            await p.locator('.nav [data-go="history"]').click();assert.ok(Math.abs((await check('history')).navTop-initial.navTop)<=2);
+            await p.locator('main').evaluate(e=>e.scrollTop=e.scrollHeight);const m=await check('history scrolled');assert.ok(m.mainScroll>0);
+            await p.locator('.nav [data-go="settings"]').click();assert.ok(Math.abs((await check('settings')).navTop-initial.navTop)<=2);
+            await p.locator('.nav [data-go="car"]').click();assert.ok(Math.abs((await check('car')).navTop-initial.navTop)<=2);
+            await p.locator('.nav [data-go="home"]').click();await check('home again');
+            await p.evaluate(()=>{if(window.visualViewport){try{Object.defineProperty(window.visualViewport,'height',{configurable:true,value:innerHeight-65});window.visualViewport.dispatchEvent(new Event('resize'));}catch(e){}}});
+            await check('visual viewport mismatch');
+            await p.evaluate(()=>window.dispatchEvent(new Event('appinstalled')));await check('standalone');
+            assert.deepEqual(errors,[]);
+            console.log(name,width,height,'PASS fixed navigation, scrolling, viewport mismatch, install state');
+            await c.close();
+           }
+           await browser.close();
+           }
+          })().catch(e=>{console.error(e);process.exit(1)});
+          TEST
+          node /tmp/oil-nav/test.cjs
