@@ -62,7 +62,7 @@ jobs:
            await c.close();
            const art=await browser.newContext({viewport:{width:375,height:812},isMobile:true,hasTouch:true,serviceWorkers:'block'});
            const ap=await art.newPage();await ap.goto(URL);await ap.locator('#splash').waitFor({state:'hidden'});
-           const rounded=async(selector,pseudo=null)=>{const a=await ap.locator(selector).evaluate((el,pseudo)=>{const c=getComputedStyle(el,pseudo);return {radius:parseFloat(c.borderTopLeftRadius),clip:c.clipPath||c.webkitClipPath,background:c.backgroundImage}},pseudo);assert.ok(a.radius>=15,JSON.stringify({selector,a}));assert.ok(a.clip.includes('round'),JSON.stringify({selector,a}));};
+           const rounded=async(selector,pseudo=null)=>{const a=await ap.locator(selector).first().evaluate((el,pseudo)=>{const c=getComputedStyle(el,pseudo);return {radius:parseFloat(c.borderTopLeftRadius),clip:c.clipPath||c.webkitClipPath,background:c.backgroundImage}},pseudo);assert.ok(a.radius>=15,JSON.stringify({selector,a}));assert.ok(a.clip.includes('round'),JSON.stringify({selector,a}));};
            await rounded('#home .hero');await rounded('#home .tile');
            await ap.locator('.nav [data-go="history"]').click();await rounded('.history-art');
            await ap.locator('.nav [data-go="car"]').click();await rounded('.car-art');await rounded('#car','::after');
