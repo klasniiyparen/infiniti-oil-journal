@@ -1,0 +1,499 @@
+{
+  "description": "38 distinct fixed silver artistic images. Source dimensions disclose actual detail limits; four FX images newly generated, others enhanced from prior artwork.",
+  "images": [
+    {
+      "id": "ex-j50",
+      "source": [
+        440,
+        291
+      ],
+      "output": [
+        960,
+        635
+      ],
+      "upscaled": true,
+      "bytes": 69322
+    },
+    {
+      "id": "g-v35-coupe",
+      "source": [
+        440,
+        292
+      ],
+      "output": [
+        960,
+        637
+      ],
+      "upscaled": true,
+      "bytes": 60274
+    },
+    {
+      "id": "g-v35-sedan",
+      "source": [
+        438,
+        295
+      ],
+      "output": [
+        960,
+        647
+      ],
+      "upscaled": true,
+      "bytes": 60064
+    },
+    {
+      "id": "g-v36-convertible",
+      "source": [
+        440,
+        292
+      ],
+      "output": [
+        960,
+        637
+      ],
+      "upscaled": true,
+      "bytes": 62884
+    },
+    {
+      "id": "g-v36-coupe",
+      "source": [
+        439,
+        292
+      ],
+      "output": [
+        960,
+        639
+      ],
+      "upscaled": true,
+      "bytes": 61978
+    },
+    {
+      "id": "g-v36-sedan",
+      "source": [
+        439,
+        292
+      ],
+      "output": [
+        960,
+        639
+      ],
+      "upscaled": true,
+      "bytes": 65172
+    },
+    {
+      "id": "g20-p10",
+      "source": [
+        437,
+        288
+      ],
+      "output": [
+        960,
+        633
+      ],
+      "upscaled": true,
+      "bytes": 52878
+    },
+    {
+      "id": "g20-p11",
+      "source": [
+        438,
+        288
+      ],
+      "output": [
+        960,
+        631
+      ],
+      "upscaled": true,
+      "bytes": 55834
+    },
+    {
+      "id": "i-a32",
+      "source": [
+        438,
+        286
+      ],
+      "output": [
+        960,
+        627
+      ],
+      "upscaled": true,
+      "bytes": 57188
+    },
+    {
+      "id": "i-a33",
+      "source": [
+        437,
+        286
+      ],
+      "output": [
+        960,
+        628
+      ],
+      "upscaled": true,
+      "bytes": 58084
+    },
+    {
+      "id": "j30-y32",
+      "source": [
+        437,
+        286
+      ],
+      "output": [
+        960,
+        628
+      ],
+      "upscaled": true,
+      "bytes": 56094
+    },
+    {
+      "id": "jx-l50",
+      "source": [
+        350,
+        207
+      ],
+      "output": [
+        960,
+        568
+      ],
+      "upscaled": true,
+      "bytes": 50002
+    },
+    {
+      "id": "m-y34",
+      "source": [
+        440,
+        291
+      ],
+      "output": [
+        960,
+        635
+      ],
+      "upscaled": true,
+      "bytes": 64494
+    },
+    {
+      "id": "m-y50",
+      "source": [
+        439,
+        291
+      ],
+      "output": [
+        960,
+        636
+      ],
+      "upscaled": true,
+      "bytes": 67014
+    },
+    {
+      "id": "m-y51",
+      "source": [
+        439,
+        291
+      ],
+      "output": [
+        960,
+        636
+      ],
+      "upscaled": true,
+      "bytes": 67484
+    },
+    {
+      "id": "m30-f31-convertible",
+      "source": [
+        438,
+        288
+      ],
+      "output": [
+        960,
+        631
+      ],
+      "upscaled": true,
+      "bytes": 51888
+    },
+    {
+      "id": "m30-f31-coupe",
+      "source": [
+        437,
+        288
+      ],
+      "output": [
+        960,
+        633
+      ],
+      "upscaled": true,
+      "bytes": 53428
+    },
+    {
+      "id": "q30",
+      "source": [
+        350,
+        207
+      ],
+      "output": [
+        960,
+        568
+      ],
+      "upscaled": true,
+      "bytes": 51854
+    },
+    {
+      "id": "q45-f50",
+      "source": [
+        438,
+        295
+      ],
+      "output": [
+        960,
+        647
+      ],
+      "upscaled": true,
+      "bytes": 60502
+    },
+    {
+      "id": "q45-g50",
+      "source": [
+        438,
+        286
+      ],
+      "output": [
+        960,
+        627
+      ],
+      "upscaled": true,
+      "bytes": 55386
+    },
+    {
+      "id": "q45-y33",
+      "source": [
+        437,
+        295
+      ],
+      "output": [
+        960,
+        648
+      ],
+      "upscaled": true,
+      "bytes": 60834
+    },
+    {
+      "id": "q50-v37",
+      "source": [
+        350,
+        193
+      ],
+      "output": [
+        960,
+        529
+      ],
+      "upscaled": true,
+      "bytes": 45634
+    },
+    {
+      "id": "q60-v37",
+      "source": [
+        350,
+        193
+      ],
+      "output": [
+        960,
+        529
+      ],
+      "upscaled": true,
+      "bytes": 43606
+    },
+    {
+      "id": "qx30",
+      "source": [
+        350,
+        208
+      ],
+      "output": [
+        960,
+        571
+      ],
+      "upscaled": true,
+      "bytes": 51906
+    },
+    {
+      "id": "qx4-r50",
+      "source": [
+        437,
+        295
+      ],
+      "output": [
+        960,
+        648
+      ],
+      "upscaled": true,
+      "bytes": 63398
+    },
+    {
+      "id": "qx50-j55",
+      "source": [
+        440,
+        292
+      ],
+      "output": [
+        960,
+        637
+      ],
+      "upscaled": true,
+      "bytes": 75374
+    },
+    {
+      "id": "qx55",
+      "source": [
+        350,
+        195
+      ],
+      "output": [
+        960,
+        535
+      ],
+      "upscaled": true,
+      "bytes": 50758
+    },
+    {
+      "id": "qx56-ja60",
+      "source": [
+        439,
+        292
+      ],
+      "output": [
+        960,
+        639
+      ],
+      "upscaled": true,
+      "bytes": 73192
+    },
+    {
+      "id": "qx56-z62",
+      "source": [
+        439,
+        292
+      ],
+      "output": [
+        960,
+        639
+      ],
+      "upscaled": true,
+      "bytes": 72194
+    },
+    {
+      "id": "qx60-l50-facelift",
+      "source": [
+        350,
+        195
+      ],
+      "output": [
+        960,
+        535
+      ],
+      "upscaled": true,
+      "bytes": 47722
+    },
+    {
+      "id": "qx60-l51",
+      "source": [
+        350,
+        196
+      ],
+      "output": [
+        960,
+        538
+      ],
+      "upscaled": true,
+      "bytes": 47666
+    },
+    {
+      "id": "qx65",
+      "source": [
+        350,
+        201
+      ],
+      "output": [
+        960,
+        551
+      ],
+      "upscaled": true,
+      "bytes": 50578
+    },
+    {
+      "id": "qx80-z62",
+      "source": [
+        440,
+        292
+      ],
+      "output": [
+        960,
+        637
+      ],
+      "upscaled": true,
+      "bytes": 76490
+    },
+    {
+      "id": "qx80-z63",
+      "source": [
+        350,
+        208
+      ],
+      "output": [
+        960,
+        571
+      ],
+      "upscaled": true,
+      "bytes": 48148
+    },
+    {
+      "id": "fx-s50-early",
+      "source": [
+        764,
+        508
+      ],
+      "output": [
+        960,
+        638
+      ],
+      "upscaled": true,
+      "bytes": 63560
+    },
+    {
+      "id": "fx-s50-facelift",
+      "source": [
+        764,
+        508
+      ],
+      "output": [
+        960,
+        638
+      ],
+      "upscaled": true,
+      "bytes": 64938
+    },
+    {
+      "id": "fx-s51-early",
+      "source": [
+        764,
+        508
+      ],
+      "output": [
+        960,
+        638
+      ],
+      "upscaled": true,
+      "bytes": 69010
+    },
+    {
+      "id": "fx-s51-facelift",
+      "source": [
+        764,
+        508
+      ],
+      "output": [
+        960,
+        638
+      ],
+      "upscaled": true,
+      "bytes": 73590
+    }
+  ]
+}
