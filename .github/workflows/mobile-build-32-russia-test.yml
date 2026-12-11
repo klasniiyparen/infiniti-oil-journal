@@ -1,0 +1,34 @@
+name: Build 32 Russian reference
+on:
+  push:
+    branches: [mobile-build-31-russia]
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --check sw.js
+          node --check catalog/russia-parts.js
+          npm install --prefix /tmp/oil-nav --no-save playwright@1.58.2
+          /tmp/oil-nav/node_modules/.bin/playwright install --with-deps chromium webkit
+          python3 -m http.server 8765 >/tmp/server.log 2>&1 &
+          cat > /tmp/oil-nav/test.cjs <<'TEST'
+          const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict');
+          (async()=>{for(const engine of [chromium,webkit]){
+           const b=await engine.launch(),c=await b.newContext({viewport:{width:430,height:932},serviceWorkers:'block'}),p=await c.newPage(),errors=[];
+           p.on('pageerror',e=>errors.push(e.message));
+           await c.addInitScript(()=>localStorage.setItem('infiniti-oil-journal-v1',JSON.stringify({entries:[],car:{model:'FX35 (S50)',year:2003,engine:'VQ35DE',drive:'AWD',catalogId:'fx-s50-early'}})));
+           await p.goto('http://127.0.0.1:8765');await p.locator('#splash').waitFor({state:'hidden'});
+           await p.locator('.nav [data-go="guide"]').click();await p.locator('#guideCategories button').filter({hasText:'Запчасти'}).click();
+           assert.match(await p.locator('#guide-parts').textContent(),/15208-65F0A/);
+           await p.locator('#guide-parts .guide-search').first().fill('11026-01M02');
+           const card=p.locator('#guide-parts .guide-card:visible').first();await card.locator('summary').click();assert.ok(await card.locator('.ru-part-actions').isVisible());
+           assert.equal(await card.locator('.ru-stores a').count(),3);
+           await p.locator('#backBtn').click();await p.locator('#guideCategories button').filter({hasText:'Предохранители'}).click();
+           assert.match(await p.locator('#guide-fuses').textContent(),/Силовые вставки АКБ/);
+           await p.locator('#backBtn').click();await p.locator('#guideCategories button').filter({hasText:'Коды ошибок'}).click();assert.ok(await p.locator('#guide-obd .guide-search').isVisible());
+           assert.deepEqual(errors,[]);await b.close();console.log(engine.name(),'PASS');
+          }})().catch(e=>{console.error(e);process.exit(1)});
+          TEST
+          node /tmp/oil-nav/test.cjs
