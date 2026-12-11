@@ -1,5 +1,5 @@
 'use strict';
-const BUILD=8, CACHE='infiniti-oil-journal-0.1.0-mobile'+BUILD;
+const BUILD=9, CACHE='infiniti-oil-journal-0.1.0-mobile'+BUILD;
 const ASSETS=['./art/headlight.webp','./art/brand.webp','./art/oilmark.webp','./art/car.webp','./art/history.webp','./art/road.webp','./art/settings.webp','./','./index.html','./icon-192.png','./headlight.png','./oilmark.png','./form-footer.png','./settings-footer.png','./brand.png','./splash.png','./icon-512.svg','./manifest.webmanifest'];
 const root=new URL('./',self.location.href);
 const assetURLs=new Set(ASSETS.map(path=>new URL(path,root).href));
