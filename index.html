@@ -754,87 +754,166 @@ body.keyboard-open #car .garage-brand,body.keyboard-open #car .garage-photo,body
 #car #changeCar{margin:5px 0 12px;min-height:46px}
 #car .garage-identity{margin-bottom:5px}
 
-/* Build 22 — approved mockup A: compact original, with the actual application assets.
-   Only the vehicle profile is locked; the catalog and keyboard editing remain scrollable. */
-#car[data-step="0"] .garage-brand{height:50px;min-height:0;flex:0 0 50px;margin:0}
-#car[data-step="0"] #garageProfile{display:flex;flex-direction:column;min-height:0;gap:9px}
-#car[data-step="0"] .garage-photo{position:relative;flex:1 1 0;min-height:0;margin:0;display:grid;place-items:stretch}
-#car[data-step="0"] .car-art,#car[data-step="0"] .car-art.has-raster{height:100%;min-height:0;max-height:none;margin:0;position:relative}
-#car[data-step="0"] .vehicle-raster{position:absolute;inset:0;aspect-ratio:auto}
-#car[data-step="0"] .vehicle-render{position:absolute;inset:0;object-fit:contain}
-#car[data-step="0"] .garage-identity{flex:none;margin:0;text-align:center}
-#car[data-step="0"] .garage-identity h2{font-size:26px;line-height:1.08;letter-spacing:.1px;font-weight:750;overflow-wrap:anywhere}
-#car[data-step="0"] .garage-identity p{font-size:14px;line-height:1.35;margin:5px 0 0}
-#car[data-step="0"] .garage-badges{flex:none;gap:7px}
-#car[data-step="0"] .garage-badges>span{height:47px;min-height:0;padding:3px;gap:3px}
-#car[data-step="0"] .garage-badges b{font-size:12px}
-#car[data-step="0"] .garage-actions{flex:none;min-width:0}
-#car[data-step="0"] #changeCar,#car[data-step="0"] #carSave{height:49px;min-height:49px;margin:0;border-radius:26px;padding:0 15px;font-size:18px;font-weight:600;gap:9px}
-#car[data-step="0"] #carForm{display:flex;flex-direction:column;gap:5px;flex:none;margin:0}
-#car[data-step="0"] #carForm .field{height:47px;min-height:0;flex:none;margin:0;padding:4px 8px;gap:5px}
-#car[data-step="0"] #carForm .field>span{font-size:15px;gap:8px}
-#car[data-step="0"] #carForm .field input:not([type=hidden]),#car[data-step="0"] #carForm .garage-select{height:36px;min-height:0;padding:5px 9px;font-size:16px;font-weight:400;border-radius:13px}
-#car[data-step="0"] #carForm .garage-select{padding:0}
-#car[data-step="0"] #carForm .garage-select select{height:100%;min-height:0;font-size:16px}
-#car[data-step="0"] #carForm .field input::placeholder{font-size:15px}
-body:not(.keyboard-open):has(#car[data-step="0"]:not([hidden])) .shell>main{
- overflow:hidden;min-height:0;padding:0 15px 11px;container-type:size;
+
+/* Build 23: approved variant C. A full-height, unframed cinematic profile,
+   horizontal spec capsules and five single-surface editable rows.
+   Main remains scrollable only when keyboard or exceptionally short viewport requires it. */
+body:has(#car[data-step="0"]:not([hidden])) .shell>header:not(.home-header){
+ height:clamp(72px,10.5vh,96px);min-height:0;
+ grid-template-columns:42px minmax(0,1fr) 42px;grid-template-rows:minmax(0,1fr) 30px;
+ padding:3px 17px 0;background:transparent;
 }
+body:has(#car[data-step="0"]:not([hidden])) header #backBtn{
+ grid-column:1;grid-row:1;align-self:start;margin-top:8px;
+}
+body:has(#car[data-step="0"]:not([hidden])) header #brand{
+ display:grid;place-items:center;grid-column:2;grid-row:1;min-height:0;height:100%;width:100%;
+}
+body:has(#car[data-step="0"]:not([hidden])) header #brand img{
+ height:100%;max-height:58px;width:100%;max-width:245px;object-fit:contain;mix-blend-mode:screen;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+ mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+}
+body:has(#car[data-step="0"]:not([hidden])) header #headerTitle{
+ grid-row:2;grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:12px;
+ font-size:clamp(17px,4.6vw,22px);font-weight:550;letter-spacing:0;
+}
+body:has(#car[data-step="0"]:not([hidden])) header #headerTitle:before,
+body:has(#car[data-step="0"]:not([hidden])) header #headerTitle:after{
+ content:"";width:20%;height:1px;background:linear-gradient(90deg,transparent,#a77ecb);
+}
+body:has(#car[data-step="0"]:not([hidden])) header #headerTitle:after{transform:scaleX(-1)}
+body:has(#car[data-step="0"]:not([hidden])) header #rightSpacer{grid-row:1;grid-column:3}
+#car[data-step="0"]>.garage-brand{display:none}
+body:has(#car[data-step="0"]:not([hidden])) .shell{
+ background:radial-gradient(ellipse at 2% 26%,#30153d80,transparent 39%),radial-gradient(ellipse at 97% 76%,#2d163b66,transparent 29%),#09080e;
+}
+body:has(#car[data-step="0"]:not([hidden])) .shell>main{
+ min-height:0;min-width:0;padding:0 clamp(12px,5.3vw,24px) 15px;container-type:size;
+}
+body:not(.keyboard-open):has(#car[data-step="0"]:not([hidden])) .shell>main{overflow:hidden}
 body:not(.keyboard-open) .shell>main>#car[data-step="0"]:not([hidden]){
  display:flex;flex:1 1 0%;min-height:0;min-width:0;padding:0;overflow:hidden;
 }
-body:not(.keyboard-open) #car[data-step="0"] #garageProfile{flex:1 1 0%;padding-top:0}
-@container (max-height:680px){
- #car[data-step="0"] .garage-brand{height:44px;flex-basis:44px}
- #car[data-step="0"] #garageProfile{gap:7px}
- #car[data-step="0"] .garage-identity h2{font-size:24px}
- #car[data-step="0"] .garage-badges>span{height:43px}
- #car[data-step="0"] #changeCar,#car[data-step="0"] #carSave{height:46px;min-height:46px;font-size:17px}
- #car[data-step="0"] #carForm .field{height:44px;padding:3px 8px}
+#car[data-step="0"] #garageProfile{
+ position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto auto auto auto;
+ flex:1 1 0%;min-height:0;min-width:0;gap:clamp(7px,1.9cqh,15px);
+ padding:0 0 clamp(8px,2.4cqh,22px);
 }
-@container (max-height:565px){
- #car[data-step="0"] .garage-brand{height:36px;flex-basis:36px}
- #car[data-step="0"] #garageProfile{gap:5px}
+#car[data-step="0"] #garageProfile:after{
+ content:"";position:absolute;pointer-events:none;bottom:0;right:-10px;width:64%;height:12px;
+ background:radial-gradient(ellipse,#ad45ed80,transparent 70%);filter:blur(4px);transform:rotate(-5deg);
+}
+#car[data-step="0"] .garage-photo{position:relative;min-height:0;min-width:0;margin:0 -12px;overflow:hidden}
+#car[data-step="0"] .car-art,#car[data-step="0"] .car-art.has-raster{
+ position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;margin:0;
+ border:0!important;outline:0!important;border-radius:0;box-shadow:none!important;
+ background-color:transparent;clip-path:none;-webkit-clip-path:none;
+}
+#car[data-step="0"] .car-art.has-raster{background:none;mask-image:none;-webkit-mask-image:none}
+#car[data-step="0"] .vehicle-raster{
+ position:absolute;inset:0;aspect-ratio:auto!important;background:none;display:block;
+ -webkit-mask-image:radial-gradient(ellipse 75% 73% at 50% 46%,#000 48%,#000e 64%,#0005 85%,transparent 100%);
+ mask-image:radial-gradient(ellipse 75% 73% at 50% 46%,#000 48%,#000e 64%,#0005 85%,transparent 100%);
+ -webkit-mask-composite:source-over;mask-composite:add;
+}
+#car[data-step="0"] .vehicle-render{
+ position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;
+ object-fit:contain;object-position:center;border:0;outline:0;
+}
+#car[data-step="0"] .garage-identity{margin:0;text-align:center;min-width:0}
+#car[data-step="0"] .garage-identity h2{
+ font-size:clamp(22px,6.1vw,30px);line-height:1.08;letter-spacing:.1px;font-weight:750;overflow-wrap:anywhere;
+}
+#car[data-step="0"] .garage-identity p{font-size:clamp(12px,3.8vw,15px);line-height:1.25;color:#c5bbd1;margin:5px 0 0}
+#car[data-step="0"] .garage-badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,2vw,10px);margin:0}
+#car[data-step="0"] .garage-badges>span{
+ min-height:0;height:clamp(31px,5.4cqh,41px);display:flex;flex-direction:row;align-items:center;justify-content:center;
+ gap:5px;padding:3px 4px;border-radius:999px;border:1px solid #916cab;
+ background:linear-gradient(160deg,#49355b,#1b1426 61%,#100c18);box-shadow:inset 0 1px 3px #cfb3ea38;
+}
+#car[data-step="0"] .garage-badges>span .ico{width:clamp(15px,4.7vw,22px);height:clamp(15px,4.7vw,22px);flex:none;color:#ead8ff}
+#car[data-step="0"] .garage-badges b{font-size:clamp(10px,3.2vw,14px);font-weight:550;line-height:1.12;overflow-wrap:anywhere}
+#car[data-step="0"] .garage-actions{min-width:0;margin:0 clamp(0px,3vw,16px)}
+#car[data-step="0"] #changeCar,#car[data-step="0"] #carSave{
+ position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+ height:clamp(42px,6.6cqh,49px);min-height:0;margin:0;padding:0 24px;
+ font-size:clamp(14px,4.1vw,19px);font-weight:550;border-radius:999px;border:1px solid #d59ff7;
+ background:radial-gradient(ellipse at 10% 0%,#e0b0ff99,transparent 60%),linear-gradient(165deg,#9870c3,#593481 48%,#39204e 78%,#8452b5);
+ box-shadow:inset 0 1px 3px #f4d8ff80,inset 0 -2px 6px #d483ff80,0 5px 20px #a84fe84f;
+}
+#car[data-step="0"] #changeCar .garage-arrow{position:absolute;right:13px;font-size:23px;margin:0}
+#car[data-step="0"] #changeCar .ico,#car[data-step="0"] #carSave .ico{width:22px;height:22px}
+#car[data-step="0"] #carForm{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(5px,1.3cqh,10px);margin:0;min-width:0}
+#car[data-step="0"] #carForm .field{
+ display:grid;grid-template-columns:46% minmax(0,1fr);align-items:center;gap:0;position:relative;
+ min-height:0;height:clamp(39px,6.9cqh,52px);margin:0;padding:5px clamp(8px,2.7vw,13px);
+ border:1px solid #725787;border-radius:12px;background:linear-gradient(150deg,#37283f,#1c1625 58%,#120f1b);
+ box-shadow:inset 0 1px 5px #bda2d52b;
+}
+#car[data-step="0"] #carForm .field>span{display:flex;align-items:center;min-width:0;gap:clamp(5px,2vw,12px);font-size:clamp(12px,3.65vw,16px);font-weight:400}
+#car[data-step="0"] #carForm .car-field-icon{flex:0 0 22px}
+#car[data-step="0"] #carForm .field .ico{width:22px;height:22px;color:#e3c9f8}
+#car[data-step="0"] #carForm .field input:not([type=hidden]),#car[data-step="0"] #carForm .garage-select{
+ width:100%;max-width:100%;min-width:0;height:100%;min-height:0;margin:0;
+ border:0;border-left:1px solid #80679766;border-radius:0;background:transparent;box-shadow:none;
+ padding:0 17px 0 11px;font-size:16px;font-weight:400;color:#f8f6ff;
+}
+#car[data-step="0"] #carForm .field input::placeholder{font-size:clamp(13px,3.7vw,16px);color:#aaa0b7}
+#car[data-step="0"] #carForm .field input[type=number]{appearance:textfield;-moz-appearance:textfield}
+#car[data-step="0"] #carForm .field input::-webkit-inner-spin-button,#car[data-step="0"] #carForm .field input::-webkit-outer-spin-button{appearance:none;-webkit-appearance:none;margin:0}
+#car[data-step="0"] #carForm .garage-select{padding:0 0 0 11px}
+#car[data-step="0"] #carForm .garage-select select{height:100%;min-height:0;padding:0 17px 0 0;font-size:16px}
+#car[data-step="0"] #carForm .garage-select>span{display:none}
+#car[data-step="0"] #carForm .field:after{
+ content:"";position:absolute;right:12px;top:50%;width:6px;height:6px;border-top:1.5px solid #e1c8fb;border-right:1.5px solid #e1c8fb;
+ transform:translateY(-50%) rotate(45deg);pointer-events:none;
+}
+#car[data-step="0"] #carForm .field:focus-within{border-color:#c995ff;box-shadow:0 0 8px #ad60f444}
+#car[data-step="0"] #carForm .field input:focus-visible,#car[data-step="0"] #carForm .garage-select:focus-within{outline:0}
+@container(max-height:570px){
+ #car[data-step="0"] #garageProfile{gap:7px;padding-bottom:8px}
  #car[data-step="0"] .garage-identity h2{font-size:22px}
  #car[data-step="0"] .garage-identity p{font-size:12px;margin-top:3px}
- #car[data-step="0"] .garage-badges>span{height:38px;gap:1px}
- #car[data-step="0"] .garage-badges span .ico{width:18px;height:18px}
- #car[data-step="0"] .garage-badges b{font-size:11px}
- #car[data-step="0"] #changeCar,#car[data-step="0"] #carSave{height:43px;min-height:43px;font-size:16px;padding:0 9px}
- #car[data-step="0"] #carForm{gap:4px}
- #car[data-step="0"] #carForm .field{height:40px;padding:2px 6px}
- #car[data-step="0"] #carForm .field>span{font-size:13px;gap:5px}
- #car[data-step="0"] #carForm .field input:not([type=hidden]),#car[data-step="0"] #carForm .garage-select{height:33px;padding:3px 6px}
- #car[data-step="0"] #carForm .garage-select{padding:0}
+ #car[data-step="0"] .garage-badges>span{height:30px}
+ #car[data-step="0"] #changeCar,#car[data-step="0"] #carSave{height:42px}
+ #car[data-step="0"] #carForm{gap:5px}
+ #car[data-step="0"] #carForm .field{height:39px}
 }
-@container (max-height:455px){
- #car[data-step="0"] .garage-brand{height:28px;flex-basis:28px}
- #car[data-step="0"] #garageProfile{gap:4px}
+@container(max-height:450px){
+ #car[data-step="0"] #garageProfile{gap:4px;padding-bottom:3px}
  #car[data-step="0"] .garage-identity h2{font-size:19px}
  #car[data-step="0"] .garage-identity p{font-size:11px}
- #car[data-step="0"] .garage-badges>span{height:31px;flex-direction:row;gap:3px}
- #car[data-step="0"] .garage-badges b{font-size:10px}
- #car[data-step="0"] .garage-badges span .ico{width:16px;height:16px}
- #car[data-step="0"] #changeCar,#car[data-step="0"] #carSave{height:39px;min-height:39px;font-size:15px}
+ #car[data-step="0"] .garage-badges>span{height:26px}
+ #car[data-step="0"] #changeCar,#car[data-step="0"] #carSave{height:35px;font-size:14px}
  #car[data-step="0"] #carForm{gap:3px}
- #car[data-step="0"] #carForm .field{height:36px}
- #car[data-step="0"] #carForm .field input:not([type=hidden]),#car[data-step="0"] #carForm .garage-select{height:30px}
+ #car[data-step="0"] #carForm .field{height:33px;padding:2px 6px}
+ #car[data-step="0"] #carForm .field>span{font-size:12px}
+ #car[data-step="0"] #carForm .field .ico{width:18px;height:18px}
 }
 @media(max-width:370px){
- #car[data-step="0"] .garage-identity h2{font-size:22px}
  #car[data-step="0"] .garage-badges b{font-size:10px}
- #car[data-step="0"] #carForm .field>span{font-size:12px;gap:4px}
- #car[data-step="0"] #carForm .field input::placeholder{font-size:13px}
- #car[data-step="0"] #changeCar,#car[data-step="0"] #carSave{font-size:15px;padding-inline:9px}
+ #car[data-step="0"] .garage-badges>span{gap:3px;padding:2px}
+ #car[data-step="0"] #carForm .field>span{gap:4px}
+ #car[data-step="0"] #carForm .field input:not([type=hidden]),#car[data-step="0"] #carForm .garage-select{padding-left:6px}
 }
-/* For very short/landscape windows, never clip editable data. */
-@media(orientation:landscape),(max-height:450px){
+@media(max-height:540px){
+ body:has(#car[data-step="0"]:not([hidden])) .shell>header:not(.home-header){height:62px;grid-template-rows:minmax(0,1fr) 24px}
+}
+@media(max-height:440px){
  body:not(.keyboard-open):has(#car[data-step="0"]:not([hidden])) .shell>main{overflow-y:auto;container-type:normal}
  body:not(.keyboard-open) .shell>main>#car[data-step="0"]:not([hidden]){flex:1 0 auto;overflow:visible}
- #car[data-step="0"] .garage-photo{flex:0 0 120px}
+ #car[data-step="0"] #garageProfile{grid-template-rows:145px auto auto auto auto;gap:7px}
 }
+body.keyboard-open:has(#car[data-step="0"]:not([hidden])) .shell>header:not(.home-header){height:44px;grid-template-rows:1fr}
+body.keyboard-open:has(#car[data-step="0"]:not([hidden])) header #brand{display:none}
+body.keyboard-open:has(#car[data-step="0"]:not([hidden])) header #headerTitle{grid-row:1;grid-column:2}
+body.keyboard-open:has(#car[data-step="0"]:not([hidden])) header #headerTitle:before,
+body.keyboard-open:has(#car[data-step="0"]:not([hidden])) header #headerTitle:after{display:none}
+body.keyboard-open:has(#car[data-step="0"]:not([hidden])) header #backBtn{margin:0;align-self:center}
+body.keyboard-open:has(#car[data-step="0"]:not([hidden])) .shell>main{container-type:normal;overflow-y:auto}
 body.keyboard-open #car[data-step="0"] .garage-badges{display:none}
-body.keyboard-open #car[data-step="0"] #garageProfile{flex:0 0 auto}
+body.keyboard-open #car[data-step="0"] #garageProfile{display:flex;flex-direction:column;flex:0 0 auto;gap:10px}
 body.keyboard-open #car[data-step="0"] #carForm .field{height:47px}
 </style></head><body><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="display:none"><symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 14-2l1 6M19 16a8 8 0 0 1-14 2l-1-6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></symbol><symbol id="i-add-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7h.01"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 0-4h-1a2 2 0 0 1 0-4h5a3 3 0 0 0 3-3c0-4-4-7-9-7Z M7 9h.01M11 6h.01M16 8h.01M6 14h.01"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3z"/></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="m4 10 2-5h12l2 5M3 11l1-1h16l1 1v7H3zM5 18v2M19 18v2M6 14h2M16 14h2"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="m10 2 4 0 1 3 3 1 3-1 2 4-2 2v3l2 2-2 4-3-1-3 1-1 2h-4l-1-2-3-1-3 1-2-4 2-2v-3L1 9l2-4 3 1 3-1z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-engine" viewBox="0 0 24 24"><path d="M8 5h8M12 5v3M5 8h13l2 3h2v7h-3l-2 2H8l-3-4H2V9h3ZM2 12H1M1 9v7"/></symbol>
 <symbol id="i-drive" viewBox="0 0 24 24"><rect x="3" y="2" width="4" height="6" rx="1"/><rect x="17" y="2" width="4" height="6" rx="1"/><rect x="3" y="16" width="4" height="6" rx="1"/><rect x="17" y="16" width="4" height="6" rx="1"/><path d="M7 5h10M7 19h10M12 5v14"/><circle cx="12" cy="12" r="2"/></symbol>
@@ -859,7 +938,7 @@ body.keyboard-open #car[data-step="0"] #carForm .field{height:47px}
 <div id="garageWizard" hidden><div id="wizardBody"></div><button type="button" class="primary" id="wizardContinue" hidden>Продолжить</button></div></section>
 <section class="screen" id="settings" hidden><h1 class="page-title">Настройки</h1><button class="setting" data-go="car"><span data-icon="car"></span><span class="details">Мой Infiniti<br><small class="muted" id="settingsCar">Указать автомобиль</small></span>›</button><button class="setting" data-go="backup"><span data-icon="db"></span><span class="details">Резервная копия<br><small class="muted">Сохранение и восстановление</small></span>›</button><button class="setting" data-go="appearance"><span data-icon="palette"></span><span class="details">Оформление<br><small class="muted">Тёмная тема (фиолетовая)</small></span>›</button><button class="setting" data-go="about"><span data-icon="info"></span><span class="details">О приложении<br><small class="muted">Версия 0.1.0 · Build 7</small></span>›</button></section>
 <section class="screen" id="appearance" hidden><div class="setting"><span data-icon="palette"></span><span class="details">Premium Dark<br><small class="muted">Тёмная тема (фиолетовая)</small></span>✓</div><p class="info">Используется утверждённое оформление приложения.</p></section><section class="screen" id="backup" hidden><h1 class="page-title">Резервная копия</h1><p class="info">Записи хранятся на этом устройстве. Скачайте резервную копию перед очисткой браузера или переносом на другой телефон.</p><button class="primary" id="export">Скачать копию</button><button class="secondary" id="importBtn">Восстановить из файла</button><input class="hidden" id="importFile" type="file" accept=".json,application/json"><p class="notice" id="backupMsg" role="status"></p></section>
-<section class="screen" id="about" hidden><h1 class="page-title">О приложении</h1><h2>INFINITI Oil Journal</h2><p class="info">Версия 0.1.0 · Mobile Build 22. Независимый проект для владельцев Infiniti. Не является официальным приложением производителя. Журнал не отслеживает пробег, не подключается к автомобилю и не рассчитывает интервал обслуживания. Все значения вводятся владельцем вручную.</p><details class="artwork-credits"><summary>Иллюстрации автомобилей</summary><p class="info">Серебристые художественные изображения кузовов. Детали могут отличаться от заводских автомобилей.</p></details><details id="viewportDetails"><summary>Диагностика экрана</summary><pre id="viewportReport"></pre></details></section></main><nav class="nav" aria-label="Основная навигация"><button data-go="home"><span data-icon="home"></span>Главная</button><button data-go="history"><span data-icon="history"></span>История</button><button data-go="add"><span data-icon="add-circle"></span>Добавить</button><button data-go="car"><span data-icon="car"></span>Авто</button><button data-go="settings"><span data-icon="settings"></span>Настройки</button></nav></div><div class="splash" id="splash" aria-label="Загрузка приложения"><div class="splash-content"><img class="splash-brand" src="art/brand.webp" alt="INFINITI Oil Journal"><p class="splash-description">Учёт замены масла для владельцев Infiniti</p><img class="splash-car" src="art/car.webp" alt=""><div class="load-track"><span></span></div><small>Загрузка приложения...</small></div></div><div id="bottomInsetProbe" aria-hidden="true" style="position:absolute;visibility:hidden;pointer-events:none;width:0;height:env(safe-area-inset-bottom,0px)"></div><div id="toast" class="toast hidden" role="status"></div><div class="pwa-overlay" id="installGuide" hidden><div class="pwa-dialog" role="dialog" aria-modal="true" aria-labelledby="installTitle"><h2 id="installTitle">Установить приложение</h2><p id="installInstructions"></p><button class="primary" id="closeInstall">Понятно</button></div></div>
+<section class="screen" id="about" hidden><h1 class="page-title">О приложении</h1><h2>INFINITI Oil Journal</h2><p class="info">Версия 0.1.0 · Mobile Build 23. Независимый проект для владельцев Infiniti. Не является официальным приложением производителя. Журнал не отслеживает пробег, не подключается к автомобилю и не рассчитывает интервал обслуживания. Все значения вводятся владельцем вручную.</p><details class="artwork-credits"><summary>Иллюстрации автомобилей</summary><p class="info">Серебристые художественные изображения кузовов. Детали могут отличаться от заводских автомобилей.</p></details><details id="viewportDetails"><summary>Диагностика экрана</summary><pre id="viewportReport"></pre></details></section></main><nav class="nav" aria-label="Основная навигация"><button data-go="home"><span data-icon="home"></span>Главная</button><button data-go="history"><span data-icon="history"></span>История</button><button data-go="add"><span data-icon="add-circle"></span>Добавить</button><button data-go="car"><span data-icon="car"></span>Авто</button><button data-go="settings"><span data-icon="settings"></span>Настройки</button></nav></div><div class="splash" id="splash" aria-label="Загрузка приложения"><div class="splash-content"><img class="splash-brand" src="art/brand.webp" alt="INFINITI Oil Journal"><p class="splash-description">Учёт замены масла для владельцев Infiniti</p><img class="splash-car" src="art/car.webp" alt=""><div class="load-track"><span></span></div><small>Загрузка приложения...</small></div></div><div id="bottomInsetProbe" aria-hidden="true" style="position:absolute;visibility:hidden;pointer-events:none;width:0;height:env(safe-area-inset-bottom,0px)"></div><div id="toast" class="toast hidden" role="status"></div><div class="pwa-overlay" id="installGuide" hidden><div class="pwa-dialog" role="dialog" aria-modal="true" aria-labelledby="installTitle"><h2 id="installTitle">Установить приложение</h2><p id="installInstructions"></p><button class="primary" id="closeInstall">Понятно</button></div></div>
 <script src="catalog/models.js"></script>
 
 <script>
@@ -974,7 +1053,7 @@ $('carForm').onsubmit=e=>{e.preventDefault();const car={...state.car,model:$('mo
 $('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,...state},null,2)],{type:'application/json'}));a.download=`infiniti-oil-journal-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>5000000)throw Error('Размер файла превышает 5 МБ');const v=JSON.parse(await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('Не удалось прочитать файл'));reader.readAsText(f)}));if(v.version!==1||!validate(v))throw Error('Неверный формат резервной копии');if(confirm('Заменить текущий журнал данными из резервной копии?')&&save({entries:v.entries,car:v.car})){$('backupMsg').textContent='Данные восстановлены';render()}}catch(err){$('backupMsg').textContent='Ошибка: '+err.message}finally{e.target.value=''}};show('home');setTimeout(()=>$('splash').hidden=true,750);
 /* Build 6: PWA install, update and responsive viewport. */
 (function(){
-  const BUILD=22, install=$('installApp'), update=$('updateApp'), guide=$('installGuide'), row=$('pwaActions');
+  const BUILD=23, install=$('installApp'), update=$('updateApp'), guide=$('installGuide'), row=$('pwaActions');
   const media=window.matchMedia('(display-mode: standalone)'), vv=window.visualViewport;
   let promptEvent=null, installed=false, latest=BUILD, registration=null, updating=false, checking=false, updateTimer=null;
   const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
