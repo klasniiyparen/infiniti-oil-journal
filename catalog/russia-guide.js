@@ -5,6 +5,24 @@ const INFINITI_RU_GUIDE={
       "fx-s50-early",
       "FX35",
       "VQ35DE",
+      2005,
+      2005,
+      "AWD",
+      280,
+      366,
+      "5-ступ. АКПП",
+      3498,
+      "https://www.drom.ru/catalog/infiniti/fx35/169525/",
+      "США · выпуск 10.2004–12.2005",
+      {
+        "Бак": "90 л",
+        "Колёсная база": "2850 мм"
+      }
+    ],
+    [
+      "fx-s50-early",
+      "FX35",
+      "VQ35DE",
       2002,
       2003,
       "RWD",
@@ -124,14 +142,14 @@ const INFINITI_RU_GUIDE={
       "FX35",
       "VQ35DE",
       2002,
-      2005,
+      2004,
       "AWD",
       280,
       366,
       "5-ступ. АКПП",
       3498,
       "https://www.drom.ru/catalog/infiniti/fx35/169524/",
-      "Пример США 09.2002–09.2004; в 2005 сверить отдельную комплектацию",
+      "США · выпуск 09.2002–09.2004",
       {
         "Бак": "90 л",
         "Габариты": "4803 × 1925 × 1651 мм",
@@ -824,6 +842,26 @@ const INFINITI_RU_GUIDE={
     "fxWheel51": {
       "name": "Cardir · руководство FX37/FX50 2013, стр. 419",
       "url": "https://cardir.ru/istochnik/15242/"
+    },
+    "fxDtc03": {
+      "name": "Заводской индекс FX35/FX45 S50 2003 (англ., дополнительный источник)",
+      "url": "https://jdmfsm.info/Auto/Japan/Infiniti/FX/S50%20FX35%20FX45%20(2003-2008)/2003%20FX35%20FX45%20S50%20Service%20Manual/site/index.html"
+    },
+    "fxDtc08": {
+      "name": "Заводской индекс FX35/FX45 S50 2008 (англ., дополнительный источник)",
+      "url": "https://jdmfsm.info/Auto/Japan/Infiniti/FX/S50%20FX35%20FX45%20(2003-2008)/2008%20FX35%20FX45%20S50%20Service%20Manual%20USDM%20(SM8E-1S50U0)/site/index.html"
+    },
+    "fxDtc11": {
+      "name": "Заводской индекс S51 2011 (США; дополнительный источник)",
+      "url": "https://jdmfsm.info/Auto/Japan/Infiniti/FX/S51%20FX%20QX70%20(2009-2015)/2011%20FX%20S51%20Service%20Manual%20USDM%20(SM1E-1S51U2)/site/index.html"
+    },
+    "fxVettel": {
+      "name": "Дром · FX50 Vettel Edition 2012–2013",
+      "url": "https://www.drom.ru/catalog/infiniti/fx50/122925/"
+    },
+    "fx30to20": {
+      "name": "Infiniti Parts · ТО FX30d 20 000 км",
+      "url": "https://www.infinitiparts.ru/remont-infiniti/calculator/to-fx30d-20000"
     }
   }
 };

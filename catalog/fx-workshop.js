@@ -1,4 +1,4 @@
-/* FX workshop extension. Original summaries, sourced technical facts; not a substitute for VIN-specific factory manual. */
+/* FX workshop extension. Original summaries and sourced facts. */
 const INFINITI_FX_WORKSHOP={
   "oil": {
     "VQ35DE": {
@@ -7,28 +7,34 @@ const INFINITI_FX_WORKSHOP={
       "without": "4,4 л",
       "dry": "5,4 л",
       "torque": "34,3 Н·м",
-      "filter": "17,7 Н·м или 2/3 оборота после касания (штатный тип)"
+      "filter": "17,7 Н·м или 2/3 оборота после касания (штатный тип)",
+      "spark": "NGK PLFR5AN11 · 1,1 мм по русскому руководству; номер по VIN"
     },
     "VK45DE": {
       "source": "fxLu45",
-      "with": "6,4 л",
-      "without": "5,8 л",
-      "torque": "34,3 Н·м",
-      "filter": "17,7 Н·м или 2/3 оборота после касания (штатный тип)"
+      "with": "5,8 л по Монолит; 6,4 л по руководству FX45 2003 США",
+      "without": "5,2 л по Монолит; 5,8 л по руководству FX45 2003 США",
+      "dry": "7,0 л по Монолит",
+      "filter": "17,7 Н·м или 2/3 оборота после касания (штатный тип)",
+      "conflict": true
     },
     "VQ35HR": {
       "source": "fxLuHR",
       "with": "4,9 л",
       "without": "4,6 л",
       "dry": "5,7 л",
-      "torque": "34,3 Н·м"
+      "torque": "34,3 Н·м",
+      "filter": "14,7–20,5 Н·м или 2/3 оборота (штатный тип, по главе обслуживания S51)",
+      "filterSource": "fxService51"
     },
     "VQ37VHR": {
       "source": "fxLuHR",
       "with": "4,9 л",
       "without": "4,6 л",
       "dry": "5,7 л",
-      "torque": "34,3 Н·м"
+      "torque": "34,3 Н·м",
+      "filter": "14,7–20,5 Н·м или 2/3 оборота (штатный тип, по главе обслуживания S51)",
+      "filterSource": "fxService51"
     },
     "VK50VE": {
       "source": "fxLu50",
