@@ -6,7 +6,7 @@ const INFINITI_RU_GUIDE={
       "FX35",
       "VQ35DE",
       2003,
-      2003,
+      2004,
       "AWD",
       280,
       366,
@@ -41,6 +41,192 @@ const INFINITI_RU_GUIDE={
         "Бак": "90 л",
         "Колёсная база": "2850 мм",
         "Шины (пример)": "265/50 R20"
+      }
+    ],
+    [
+      "fx-s50-facelift",
+      "FX45",
+      "VK45DE",
+      2006,
+      2008,
+      "AWD",
+      320,
+      446,
+      "5-ступ. АКПП",
+      null,
+      "https://www.drom.ru/catalog/infiniti/fx45/196501/",
+      "Пример импортной комплектации, 2006–2009",
+      {
+        "Шины (пример)": "265/50 R20",
+        "Степень сжатия": "10,5:1",
+        "Диаметр / ход": "93 / 82,7 мм",
+        "Мощность при": "6400 об/мин",
+        "Момент при": "4000 об/мин"
+      }
+    ],
+    [
+      "fx-s51-early",
+      "FX35",
+      "VQ35HR",
+      2008,
+      2011,
+      "AWD",
+      307,
+      355,
+      "7-ступ. АКПП",
+      null,
+      "https://www.drom.ru/catalog/infiniti/fx35/224819/",
+      "РФ · Premium",
+      {
+        "Бак": "90 л",
+        "Колёсная база": "2885 мм",
+        "Мест": "5",
+        "Передняя подвеска": "Двухрычажная",
+        "Задняя подвеска": "Многорычажная",
+        "Габариты": "4865 × 1925 × 1650 мм",
+        "Масса (пример)": "1953 кг",
+        "Расход (смешанный)": "11,8 л/100 км",
+        "Мощность при": "6800 об/мин",
+        "Момент при": "4800 об/мин"
+      }
+    ],
+    [
+      "fx-s51-facelift",
+      "FX35",
+      "VQ35HR",
+      2011,
+      2012,
+      "AWD",
+      307,
+      355,
+      "7-ступ. АКПП",
+      null,
+      "https://www.drom.ru/catalog/infiniti/fx35/122969/",
+      "РФ · Premium + NAVI",
+      {
+        "Бак": "90 л",
+        "Колёсная база": "2885 мм",
+        "Мест": "5",
+        "Передняя подвеска": "Двухрычажная",
+        "Задняя подвеска": "Многорычажная",
+        "Габариты": "4865 × 1925 × 1650 мм",
+        "Масса (пример)": "1953 кг",
+        "Расход (смешанный)": "11,8 л/100 км",
+        "Мощность при": "6800 об/мин",
+        "Момент при": "4800 об/мин",
+        "Шины (пример)": "265/60 R18"
+      }
+    ],
+    [
+      "fx-s51-early",
+      "FX37",
+      "VQ37VHR",
+      2008,
+      2011,
+      "AWD",
+      333,
+      363,
+      "7-ступ. АКПП",
+      null,
+      "https://www.drom.ru/catalog/infiniti/fx37/61015/",
+      "РФ · Elegance",
+      {}
+    ],
+    [
+      "fx-s51-facelift",
+      "FX37",
+      "VQ37VHR",
+      2011,
+      2013,
+      "AWD",
+      333,
+      363,
+      "7-ступ. АКПП",
+      null,
+      "https://www.drom.ru/catalog/infiniti/fx37/103132/",
+      "РФ · Hi-tech",
+      {
+        "Клиренс": "184 мм",
+        "Шины (пример)": "265/45 R21",
+        "Расход (смешанный)": "12,2 л/100 км",
+        "Степень сжатия": "11:1",
+        "Диаметр / ход": "95,5 / 86 мм",
+        "Мощность при": "7000 об/мин",
+        "Момент при": "5200 об/мин"
+      }
+    ],
+    [
+      "fx-s51-early",
+      "FX50",
+      "VK50VE",
+      2008,
+      2011,
+      "AWD",
+      400,
+      500,
+      "7-ступ. АКПП",
+      null,
+      "https://www.drom.ru/catalog/infiniti/fx50/61022/",
+      "РФ · Hi-Tech",
+      {
+        "Клиренс": "184 мм",
+        "Шины (пример)": "265/45 R21",
+        "Расход (смешанный)": "13,1 л/100 км",
+        "Топливо": "АИ-95",
+        "Мощность при": "6500 об/мин",
+        "Момент при": "4400 об/мин"
+      }
+    ],
+    [
+      "fx-s51-facelift",
+      "FX50",
+      "VK50VE",
+      2011,
+      2013,
+      "AWD",
+      400,
+      500,
+      "7-ступ. АКПП",
+      null,
+      "https://www.drom.ru/catalog/infiniti/fx50/122924/",
+      "РФ · Hi-Tech (не Vettel Edition)",
+      {}
+    ],
+    [
+      "fx-s51-early",
+      "FX30d",
+      "V9X",
+      2010,
+      2011,
+      "AWD",
+      238,
+      550,
+      "7-ступ. АКПП",
+      null,
+      "https://www.drom.ru/catalog/infiniti/fx30d/189740/",
+      "Европа · S, пример",
+      {}
+    ],
+    [
+      "fx-s51-facelift",
+      "FX30d",
+      "V9X",
+      2011,
+      2013,
+      "AWD",
+      238,
+      550,
+      "7-ступ. АКПП",
+      null,
+      "https://www.drom.ru/catalog/infiniti/fx30d/66383/",
+      "РФ · Elegance + NAVI",
+      {
+        "Клиренс": "184 мм",
+        "Шины (пример)": "265/50 R20",
+        "Расход (смешанный)": "9,0 л/100 км",
+        "Топливо": "Дизель",
+        "Мощность при": "3750 об/мин",
+        "Момент при": "2500 об/мин"
       }
     ],
     [
@@ -96,36 +282,6 @@ const INFINITI_RU_GUIDE={
       null,
       "https://www.drom.ru/catalog/infiniti/q50/192164/",
       "2.0 Sport, рестайлинг",
-      {}
-    ],
-    [
-      "fx-s51-early",
-      "FX37",
-      "VQ37VHR",
-      2009,
-      2010,
-      "AWD",
-      333,
-      363,
-      "АКПП",
-      null,
-      "https://www.drom.ru/catalog/infiniti/fx37/61021/",
-      "3.7 AT AWD, европейская версия",
-      {}
-    ],
-    [
-      "fx-s51-facelift",
-      "FX37",
-      "VQ37VHR",
-      2012,
-      2012,
-      "AWD",
-      333,
-      363,
-      "АКПП",
-      null,
-      "https://www.drom.ru/catalog/infiniti/fx37/103132/",
-      "3.7 AT AWD",
       {}
     ],
     [
@@ -418,6 +574,38 @@ const INFINITI_RU_GUIDE={
     "ruS51": {
       "name": "Книга по авто · схемы FX / QX70 S51",
       "url": "https://knigaproavto.ru/shemy/infiniti/fx/1547-shema-predohraniteley-i-rele-infiniti-fx35-fx37-fx50-qx70-s51-20082017.html"
+    },
+    "fxS50": {
+      "name": "ТО-каталог · FX S50",
+      "url": "https://to-catalog.ru/magazin-2/folder/infiniti-fx-3545-s50"
+    },
+    "fxS51": {
+      "name": "ТО-каталог · FX S51",
+      "url": "https://to-catalog.ru/magazin-2/folder/infiniti-fx-353750-s51"
+    },
+    "fxManual": {
+      "name": "Руководства FX S50/S51 на русском",
+      "url": "https://infiniti.latauto.ru/infiniti-fx.html"
+    },
+    "fxFault": {
+      "name": "R1 · диагностика FX S50/S51",
+      "url": "https://r1.moscow/uslugi/infiniti/fx/"
+    },
+    "fxEngine": {
+      "name": "ST Motors · неисправности двигателей FX",
+      "url": "https://www.infiniti-stmotors.ru/infiniti-fx35-fx45-fx37-fx50-fx3/"
+    },
+    "fxDtc09": {
+      "name": "Infiniti Parts · список кодов FX35/FX50 2009",
+      "url": "https://www.infinitiparts.ru/blog/kody-oshibok/kody-oshibok-infiniti-fx50-fx35-2009/"
+    },
+    "fxFuse51": {
+      "name": "Книга по авто · S51 (бензиновые версии)",
+      "url": "https://knigaproavto.ru/shemy/infiniti/fx/1547-shema-predohraniteley-i-rele-infiniti-fx35-fx37-fx50-qx70-s51-20082017.html"
+    },
+    "fxFuse51b": {
+      "name": "GMKA · фото и схемы S51",
+      "url": "https://gmkaservice.ru/predohraniteli-i-rele-infiniti-fx-35-37-50-qx70-s51-2008-2017/"
     }
   }
 };

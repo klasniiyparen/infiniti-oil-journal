@@ -154,3 +154,8 @@
 ## Build 33
 
 Build 33: справочник РФ — 15 локальных карточек характеристик по конкретным сочетаниям модели, двигателя, года и привода; каталог Дром для уточнения остальных. Российские каталоги VIN и аналогов, инструкции, диагностика и схемы в начале разделов. Пять профилей российского ТО с явно обозначенными сервисными объёмами. Номера Maintenance Advantage США исключены из выдачи запчастей. Заводские сведения для импортных машин и открытая DTC-база сохранены как дополнительные, непроверенные значения не подставляются. Полное покрытие всех комплектаций и русских переводов DTC пока не достигнуто.
+
+
+## Build 34
+
+Build 34: FX S50/S51 focus. 71 additional sourced part references in five groups, 11 FX configuration examples, six engine fluid profiles, maintenance cards, 8 diagnostic/maintenance checklists and 9 scoped fault cards. S51 gasoline fuse index: 86 fuse/relay positions in six blocks, with searchable list, clickable labels and source diagram links (not a physical cell layout). FX35/FX50 2009 partial code list: 145 codes with Russian group meanings. Diesel fuse layout, full VIN fitment, exact factory repair procedures and all ECU indices remain incomplete. Other models unchanged except shared category filter.
