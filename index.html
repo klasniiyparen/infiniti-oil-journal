@@ -15,11 +15,12 @@
 <div class="stage"><div id="modelDisplay" aria-hidden="true"></div></div>
 <div class="identity"><h1 id="vehicleTitle"></h1><p id="vehicleMeta"></p></div>
 <div id="firstService" hidden>Интервал замены<strong id="firstGap"></strong></div>
-<div id="latest">
-<div class="surface upcoming"><span data-icon="drop"></span><div>Следующая замена<strong id="due"></strong></div></div>
-<div class="surface metric"><span data-icon="history"></span>Последняя замена<strong id="previous"></strong></div>
-<div class="surface metric"><span data-icon="refresh"></span>Интервал<strong id="gap"></strong></div>
-</div><button class="primary" data-go="add">Добавить замену <span aria-hidden="true">→</span></button></section>
+<div id="latest" hidden>
+<div class="upcoming">Следующая замена<strong id="due"></strong></div>
+<div class="metric">Последняя замена<strong id="previous"></strong></div>
+<div class="metric">Интервал<strong id="gap"></strong></div>
+<div class="service-note"><time id="serviceDate"></time><span id="serviceOil"></span></div>
+</div></section>
 <section class="screen" id="add" hidden><h1 class="page-title" id="formTitle">Новая замена</h1><form id="entryForm"><div class="surface editor"><label class="field"><span><svg class="ico"><use href="#i-calendar" xlink:href="#i-calendar"/></svg>Дата</span><div class="date-wrap"><span id="dateDisplay"></span><input id="date" type="date" required aria-label="Дата замены"></div></label><label class="field"><span><svg class="ico"><use href="#i-gauge" xlink:href="#i-gauge"/></svg>Пробег</span><div class="mileage-wrap"><input id="mileage" aria-label="Пробег при замене, км" type="number" min="0" max="99999999" step="1" inputmode="numeric" placeholder="Введите пробег" required><span class="unit" aria-hidden="true">км</span></div></label><div class="field compact-interval"><span><svg class="ico"><use href="#i-flag" xlink:href="#i-flag"/></svg>Интервал</span><div class="interval-side"><div class="interval-picker"><select id="intervalChoice" aria-label="Интервал следующей замены"><option value="5000">5 000 км</option><option value="6000" selected>6 000 км</option><option value="7000">7 000 км</option><option value="8000">8 000 км</option><option value="10000">10 000 км</option><option value="custom">Свой интервал</option></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="mileage-wrap" id="customWrap" hidden><input id="customInterval" type="number" min="1" max="99999999" step="1" inputmode="numeric" placeholder="Интервал" aria-label="Свой интервал, км" disabled><span class="unit">км</span></div><div class="next-preview"><svg class="ico" aria-hidden="true"><use href="#i-gauge" xlink:href="#i-gauge"/></svg><output id="nextDisplay" aria-live="polite"></output></div></div></div><label class="field oil-field"><span><svg class="ico" aria-hidden="true"><use href="#i-oil" xlink:href="#i-oil"/></svg>Масло</span><input id="oilName" type="text" maxlength="120" autocomplete="off" placeholder="Марка и вязкость" aria-label="Название масла (необязательно)"></label></div><p class="notice" id="formError" role="alert"></p><button class="primary" type="submit"><span data-icon="check"></span>Сохранить</button><button class="secondary" type="button" data-go="home">Отмена</button><button class="secondary danger hidden" type="button" id="deleteEntry">Удалить запись</button></form></section>
 <section class="screen" id="history" hidden><div id="records"></div><button class="primary" id="historyExport" data-go="backup"><span data-icon="install"></span>Экспорт</button></section>
 <section class="screen" id="car" hidden><h1 class="page-title">Мой Infiniti</h1>
@@ -46,7 +47,7 @@
 <button type="button" class="setting surface" data-go="car"><span class="settings-icon" data-icon="car"></span><span class="details"><strong >Мой Infiniti</strong><small class="muted" id="settingsCar">Указать автомобиль</small></span><span class="settings-chevron" aria-hidden="true">›</span></button>
 <button type="button" class="setting surface" data-go="interval"><span class="settings-icon" data-icon="oil"></span><span class="details"><strong >Интервал замены</strong><small class="muted" id="settingsIntervalLabel">По умолчанию: 6 000 км</small></span><span class="settings-chevron" aria-hidden="true">›</span></button>
 <button type="button" class="setting surface" data-go="backup"><span class="settings-icon" data-icon="db"></span><span class="details"><strong >Резервная копия</strong><small class="muted">Скачать или восстановить</small></span><span class="settings-chevron" aria-hidden="true">›</span></button>
-<button type="button" class="setting surface" id="settingsUpdate"><span class="settings-icon" data-icon="refresh"></span><span class="details"><strong id="settingsUpdateTitle">Проверить обновления</strong><small class="muted" id="settingsUpdateStatus">Сборка 41</small></span><span class="settings-chevron" aria-hidden="true">›</span></button>
+<button type="button" class="setting surface" id="settingsUpdate"><span class="settings-icon" data-icon="refresh"></span><span class="details"><strong id="settingsUpdateTitle">Проверить обновления</strong><small class="muted" id="settingsUpdateStatus">Сборка 42</small></span><span class="settings-chevron" aria-hidden="true">›</span></button>
 <button type="button" class="setting surface" data-go="about"><span class="settings-icon" data-icon="info"></span><span class="details"><strong >О приложении</strong><small class="muted" id="settingsVersion">Версия 0.1.0</small></span><span class="settings-chevron" aria-hidden="true">›</span></button>
 </section>
 <section class="screen" id="interval" hidden><h1 class="page-title">Интервал замены</h1><h2 class="interval-heading">Интервал по умолчанию</h2><p class="info">Выберите пробег между заменами масла. Значение будет подставляться в новые записи. Уже сохранённые замены не изменятся.</p>
@@ -54,7 +55,7 @@
 <section class="screen" id="backup" hidden><div class="document surface" data-icon="db"></div><h1 class="page-title">Резервная копия</h1><p class="info">Записи хранятся на этом устройстве. Скачайте резервную копию перед очисткой браузера или переносом на другой телефон.</p><button class="primary" id="export">Скачать копию</button><button class="secondary" id="importBtn">Восстановить из файла</button><input class="hidden" id="importFile" type="file" accept=".json,application/json"><p class="notice" id="backupMsg" role="status"></p></section>
 <section class="screen" id="about" hidden><h1 class="page-title">О приложении</h1><div class="about-cover">
 <h2>INFINITI Oil Journal</h2>
-<p>Версия 0.1.0 · Сборка 41</p>
+<p>Версия 0.1.0 · Сборка 42</p>
 </div>
 <div class="about-copy">
 <p>Журнал замены масла для владельцев Infiniti. Пробег и данные о замене вы вносите вручную.</p>
@@ -89,7 +90,7 @@
 const $=id=>document.getElementById(id), key='infiniti-oil-journal-v1';const icon=n=>`<svg class="ico" aria-hidden="true"><use href="#i-${n}" xlink:href="#i-${n}"/></svg>`;document.querySelectorAll('[data-icon]').forEach(x=>x.innerHTML=icon(x.dataset.icon));let state={entries:[],car:{model:'',year:''}}, editing=null,timer;const integer=n=>Number.isSafeInteger(n)&&n>=0&&n<=99999999;const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;function cleanLegacyCar(c){const next={...c};delete next.color;if(/^ESQ(?:\s|$)/i.test(next.model)||next.catalogId==='esq'){next.model='';delete next.catalogId;}return next;}function validCarExtras(c){return (c.catalogId===undefined||typeof c.catalogId==='string'&&c.catalogId.length<=80)&&(c.color===undefined||typeof c.color==='string'&&/^#[0-9a-f]{6}$/i.test(c.color))&&['engine','plate','vin','drive'].every(k=>c[k]===undefined||typeof c[k]==='string'&&c[k].length<=({engine:40,plate:20,vin:17,drive:3}[k]))&&(c.drive===undefined||['','AWD','RWD','FWD'].includes(c.drive))&&(c.photo===undefined||c.photo===''||typeof c.photo==='string'&&c.photo.length<=420000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(c.photo))}function validate(s){return s&&(s.defaultInterval===undefined||integer(s.defaultInterval)&&s.defaultInterval>0)&&Array.isArray(s.entries)&&s.entries.length<=10000&&s.car&&typeof s.car.model==='string'&&s.car.model.length<=60&&validCarExtras(s.car)&&(s.car.year===''||integer(s.car.year)&&s.car.year>=1989&&s.car.year<=2100)&&s.entries.every(e=>e&&typeof e.id==='string'&&e.id.length<=100&&validDate(e.date)&&integer(e.mileage)&&integer(e.next)&&e.next>=e.mileage&&(e.oilName===undefined||typeof e.oilName==='string'&&e.oilName.length<=120))&&new Set(s.entries.map(e=>e.id)).size===s.entries.length}try{const raw=localStorage.getItem(key);if(raw){const parsed=JSON.parse(raw);if(validate(parsed)){state={...parsed,car:cleanLegacyCar(parsed.car)};if(JSON.stringify(state.car)!==JSON.stringify(parsed.car)){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}}}else throw Error('Invalid')}}catch(e){setTimeout(()=>notify('Не удалось прочитать сохранённые данные'),100)}function save(candidate){candidate={...candidate,car:cleanLegacyCar(candidate.car)};if(!validate(candidate)){notify('Проверьте введённые данные.');return false}try{localStorage.setItem(key,JSON.stringify(candidate));state=candidate;return true}catch(e){notify('Не удалось сохранить данные. Проверьте настройки браузера.');return false}}function notify(t){$('toast').textContent=t;$('toast').classList.remove('hidden');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.add('hidden'),3500)}const km=n=>n.toLocaleString('ru-RU')+' км',fmt=d=>d.split('-').reverse().join('.'),today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};const ordered=()=>[...state.entries].reverse().sort((a,b)=>b.date.localeCompare(a.date)||b.mileage-a.mileage);function render(){const car=[state.car.model,state.car.year].filter(Boolean).join(' ');const profile=guideProfile();
  const label=profile.name||state.car.model||'Infiniti';
  $('vehicleTitle').textContent=label;
- $('vehicleMeta').textContent=[state.car.year,state.car.drive].filter(Boolean).join(' · ')||'Журнал замены масла';
+ $('vehicleMeta').textContent=[profile.m?.generation,state.car.year,state.car.drive].filter(Boolean).join(' · ')||'Журнал замены масла';
  $('modelDisplay').textContent=label.toUpperCase();
  $('modelDisplay').style.setProperty('--size',Math.min(35,143/Math.max(4,label.length)));
  const isFx=profile.m?.id==='fx-s50-early';
@@ -101,6 +102,9 @@ const $=id=>document.getElementById(id), key='infiniti-oil-journal-v1';const ico
  $('firstService').hidden=!!e;
  $('firstGap').textContent=km(getDefaultInterval());
  $('latest').hidden=!e;
+ $('serviceDate').textContent=e?fmt(e.date):'';
+ $('serviceDate').dateTime=e?.date||'';
+ $('serviceOil').textContent=e?.oilName||'';
  $('historyExport').hidden=!e;
  $('due').textContent=e?km(e.next):'— км';
  $('previous').textContent=e?km(e.mileage):'— км';
@@ -591,7 +595,7 @@ $('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createOb
 },750);
 /* Build 6: PWA install, update and responsive viewport. */
 (function(){
-  const BUILD=41, install=$('installApp'), update=$('updateApp'), guide=$('installGuide'), row=$('pwaActions');
+  const BUILD=42, install=$('installApp'), update=$('updateApp'), guide=$('installGuide'), row=$('pwaActions');
   const media=window.matchMedia('(display-mode: standalone)'), vv=window.visualViewport;
   let promptEvent=null, installed=false, latest=BUILD, registration=null, updating=false, checkPromise=null, updateTimer=null;
   const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
