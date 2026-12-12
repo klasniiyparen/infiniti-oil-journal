@@ -1324,6 +1324,8 @@ $('carForm').onsubmit=e=>{e.preventDefault();const code=$('engine').value;if(cod
 // Build 29: source-linked, model-aware offline reference.
 const guideData=INFINITI_GUIDE;
 Object.assign(guideData.sources,INFINITI_RU_GUIDE.sources);
+// Generic cards must use local-market research routes; exact factory references retain their original provenance.
+for(const [key,ru] of Object.entries({parts:'ruVin',manual:'ruRepair',repair:'ruRepair',obd:'ruDtc'}))guideData.sources[key]=guideData.sources[ru];
 function ruSpec(p){return INFINITI_RU_GUIDE.specs.find(r=>r[0]===p.m?.id&&r[1]===p.name&&r[2]===p.engine&&Number(p.c.year)>=r[3]&&Number(p.c.year)<=r[4]&&r[5]===p.c.drive)}
 function ruModelLink(root,p){const slug=p.name.toLowerCase();if(INFINITI_RU_GUIDE.modelSlugs.includes(slug))gLink(root,'Дром · выбрать год, рынок и комплектацию', 'https://www.drom.ru/catalog/infiniti/'+slug+'/');else root.append(gSource('ruDrom'))}
 function ruServiceMatch(p){const group=ruMatches(p).find(g=>INFINITI_RU_GUIDE.service[g.source]);return group?{...INFINITI_RU_GUIDE.service[group.source],source:'ru-'+group.source}:null}
@@ -1534,7 +1536,7 @@ function renderGuide(page){
  ruContext(root,p,id);
  if(id==='fuses'){renderFuses(root,p);return}
  if(id==='parts'){
-  const russian=ruMatches(p),banner=gEl('div','guide-interval-banner');
+  const russian=ruMatches(p).filter(g=>g.source!=='w67'),banner=gEl('div','guide-interval-banner');
   banner.append(gEl('small','','Каталог запчастей · Россия'),gEl('strong','',russian.reduce((n,g)=>n+g.rows.length,0)+' местных каталожных позиций'),gEl('small','','Российские каталоги и аналоги; поиск по VIN'));root.append(banner);
   gNote(root,'Артикулы — кандидаты для поиска в РФ, не гарантия наличия. Сверяйте VIN, месяц производства, привод и комплектацию, особенно тормоза и подвеску.');
   for(const g of russian)for(const [title,code,category] of g.rows){add(category||'Двигатель',title+' · '+(g.brand||'Nissan / Infiniti'),code,'engine','Источник: '+guideData.sources['ru-'+g.source].name+'. Для выбранной модели и двигателя; точная совместимость требует проверки по VIN.','ru-'+g.source);partActions(items.at(-1).el,code)}
@@ -1542,8 +1544,7 @@ function renderGuide(page){
   const stores=gEl('div','ru-stores');for(const [name,url] of [['Exist','https://www.exist.ru/'],['Emex','https://emex.ru/'],['Autodoc','https://www.autodoc.ru/'],['MANN каталог РФ','https://www.mann-filter.com/ru-ru/catalog.html']])gLink(stores,name,url);root.append(stores);
   for(const [title,cat,ico,body] of guideData.parts){
    if(p.diesel&&title==='Свечи зажигания')continue;
-   const known=false;
-   add(cat,title,known?'OEM: '+guideData.verified.fx35_2003.part:'Номер уточняется по VIN',ico,known?'Номер указан в оригинальном каталоге FX35 2003 для рынка США. Перед заказом сверить VIN и актуальную замену номера.':body,known?'fxParts':'parts');
+   add(cat,title,'Номер уточняется по VIN',ico,body,'ruVin');
   }
   for(const item of items){const code=item.el.querySelector('.guide-label small')?.textContent;if(code&&!item.el.querySelector('.ru-part-actions')&&/^[A-Z0-9][A-Z0-9 /-]{4,}$/i.test(code)&&/\d/.test(code)&&!/[А-Яа-яЁё]/.test(code))partActions(item.el,code.replace(/^OEM:\s*/i,''))}
   gSearch(root,items,'Поиск по названию или артикулу',['Основные','Двигатель','Ходовая','Тормоза']);root.append(gSource('ruVin'),gSource('ruAnalog'))
