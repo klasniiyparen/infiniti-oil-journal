@@ -60,6 +60,14 @@ const INFINITI_RU_PARTS={
     "fx30plus": [
       "ST Motors · QX70 V9X",
       "https://www.infiniti-stmotors.ru/to-infiniti/to-infiniti-fx35-fx37-fx50-fx30d-qx70-qx-70-3-0d-30d/to-infiniti-fx30d-qx70-fx-30d-3-0d-qx-70/"
+    ],
+    "fxV9X35": [
+      "Nismos · FX30d",
+      "https://nismos.ru/to-infiniti-fx30d/"
+    ],
+    "fxV9XIPDM": [
+      "Автодеталь · дизельный IPDM",
+      "https://infiniti-zapchasti.ru/catalog/zapchasti_infiniti/fx-35-37-50-s51/electrician/blok-predoxranitelej-ipdm-bu-infiniti-fx-30-s51-dizel/"
     ]
   },
   "groups": [
@@ -887,6 +895,47 @@ const INFINITI_RU_PARTS={
         [
           "Салонный фильтр",
           "B7277-1CA1A"
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "fx-s51-early",
+        "fx-s51-facelift"
+      ],
+      "names": [
+        "FX30d",
+        "QX70"
+      ],
+      "engine": "V9X",
+      "from": 2010,
+      "to": 2017,
+      "source": "fxV9X35",
+      "rows": [
+        [
+          "Топливный фильтр форсунки DPF",
+          "16400-JD51A"
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "fx-s51-early",
+        "fx-s51-facelift"
+      ],
+      "names": [
+        "FX30d",
+        "QX70"
+      ],
+      "engine": "V9X",
+      "from": 2010,
+      "to": 2017,
+      "source": "fxV9XIPDM",
+      "rows": [
+        [
+          "IPDM E/R (дизельный вариант)",
+          "284B7-1BY0A",
+          "Электрика"
         ]
       ]
     }

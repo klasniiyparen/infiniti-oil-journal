@@ -1,15 +1,16 @@
-name: Build 34 FX guide
+name: Build 35 FX guide
 on:
   push:
     branches: [main]
-    paths: ['index.html','catalog/fx-guide.js','catalog/russia-guide.js','catalog/russia-parts.js','sw.js','version.json']
+    paths: ['index.html','catalog/fx-workshop.js','catalog/fx-guide.js','catalog/russia-guide.js','catalog/russia-parts.js','sw.js','version.json']
 jobs:
   smoke:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - run: |
           node --check catalog/fx-guide.js
+          node --check catalog/fx-workshop.js
           node --check catalog/russia-guide.js
           node --check catalog/russia-parts.js
           node --check sw.js
@@ -33,6 +34,8 @@ jobs:
             await p.goto('http://127.0.0.1:8765');await p.locator('#splash').waitFor({state:'hidden'});await p.locator('.nav [data-go="guide"]').click();
             for(const [name,id] of [['Характеристики','specs'],['Запчасти','parts'],['Масла и жидкости','fluids'],['Регламент ТО','maintenance'],['Предохранители','fuses'],['Коды ошибок','obd'],['Ремонт','repair'],['Типичные неисправности','faults']]){
              await p.locator('#guideCategories button').filter({hasText:name}).click();assert.ok(await p.locator('#guide-'+id).isVisible());
+             if(id==='maintenance'){await p.locator('#guide-maintenance select').selectOption('60');assert.match(await p.locator('#guide-maintenance').textContent(),/Заменить по плану/);}
+             if(id==='fuses'&&engineCode==='V9X')assert.match(await p.locator('#guide-fuses').textContent(),/284B7-1BY0A/);
              if(id==='specs')assert.match(await p.locator('#guide-specs').textContent(),new RegExp(expect+' л.с.'));
              if(id==='fuses'&&catalogId.startsWith('fx-s51')&&engineCode!=='V9X'){await p.locator('#guide-fuses .guide-search').fill('прикуриватель');assert.match(await p.locator('#guide-fuses').textContent(),/Передняя розетка/);}
              await p.locator('#backBtn').click();

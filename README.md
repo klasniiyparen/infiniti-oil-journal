@@ -98,3 +98,6 @@ Build 33: справочник РФ — 15 локальных карточек �
 
 
 Build 34: FX S50/S51 focus. 71 additional sourced part references in five groups, 15 FX configuration examples, six engine fluid profiles, maintenance cards, 8 diagnostic/maintenance checklists and 9 scoped fault cards. S51 gasoline fuse index: 86 fuse/relay positions in six blocks, with searchable list, clickable labels and source diagram links (not a physical cell layout). FX35/FX50 2009 partial code list: 145 codes with Russian group meanings. Diesel fuse layout, full VIN fitment, exact factory repair procedures and all ECU indices remain incomplete. Other models unchanged except shared category filter.
+
+
+Build 35: FX workshop extension — 12 selectable service intervals (10–120 thousand km), 6 oil-service profiles with scoped torque facts, 11 repair/diagnostic checklists, 8 VIN catalog systems with Russian catalog links, 4 V9X case codes and diesel IPDM identification/photo source. No gasoline fuse values are used for diesel. Extra FX35 RWD profile, 2 V9X part references. Data are original summaries with source links; exact VIN catalog numbers, complete diesel wiring, all ECU codes and full repair specifications still require factory documentation. Fixed CI runner to Ubuntu 24.04.

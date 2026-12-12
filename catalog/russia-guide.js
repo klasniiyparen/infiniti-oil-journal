@@ -1,6 +1,25 @@
-/* Russia-first offline reference. Values describe sourced configurations, not VIN identification. */
+/* Russia-first offline reference. */
 const INFINITI_RU_GUIDE={
   "specs": [
+    [
+      "fx-s50-early",
+      "FX35",
+      "VQ35DE",
+      2002,
+      2003,
+      "RWD",
+      280,
+      366,
+      "5-ступ. АКПП",
+      3498,
+      "https://www.drom.ru/catalog/infiniti/fx35/2003/",
+      "США · задний привод; момент справочный для двигателя VQ35DE",
+      {
+        "Топливо": "Бензин",
+        "Колёсная база": "2850 мм",
+        "Бак": "90 л"
+      }
+    ],
     [
       "fx-s50-facelift",
       "FX35",
@@ -104,15 +123,15 @@ const INFINITI_RU_GUIDE={
       "fx-s50-early",
       "FX35",
       "VQ35DE",
-      2003,
-      2004,
+      2002,
+      2005,
       "AWD",
       280,
       366,
       "5-ступ. АКПП",
       3498,
       "https://www.drom.ru/catalog/infiniti/fx35/169524/",
-      "3.5 AT AWD, выпуск 09.2002–09.2004",
+      "Пример США 09.2002–09.2004; в 2005 сверить отдельную комплектацию",
       {
         "Бак": "90 л",
         "Габариты": "4803 × 1925 × 1651 мм",
@@ -713,6 +732,98 @@ const INFINITI_RU_GUIDE={
     "fxFuse51b": {
       "name": "GMKA · фото и схемы S51",
       "url": "https://gmkaservice.ru/predohraniteli-i-rele-infiniti-fx-35-37-50-qx70-s51-2008-2017/"
+    },
+    "fxLuDE": {
+      "name": "Монолит · VQ35DE, обслуживание",
+      "url": "https://krutilvertel.com/infiniti-fx-35-2002-glava3-tehnicheskoe-obsluzhivanie-dvigatelja-vq35de"
+    },
+    "fxLu45": {
+      "name": "Монолит · VK45DE, обслуживание",
+      "url": "https://krutilvertel.com/infiniti-fx-35-2002-glava3-tehnicheskoe-obsluzhivanie-dvigatelja-vk45de"
+    },
+    "fxLuHR": {
+      "name": "Монолит · VQ35HR / VQ37VHR, смазка",
+      "url": "https://krutilvertel.com/infiniti-fx35-2008-glava8-modifikacija-s-benzinovym-dvigatelem-obemom-3-5-l"
+    },
+    "fxLu50": {
+      "name": "Монолит · VK50VE, смазка",
+      "url": "https://krutilvertel.com/infiniti-fx35-2008-glava8-modifikacija-s-benzinovym-dvigatelem-obemom-5-0-l"
+    },
+    "fxLu9": {
+      "name": "Монолит · V9X, смазка",
+      "url": "https://krutilvertel.com/infiniti-fx35-2008-glava8-modifikacija-s-dizelnym-dvigatelem-obemom-3-0-l"
+    },
+    "fxChassis": {
+      "name": "Монолит · шасси и кузов S50",
+      "url": "https://krutilvertel.com/infiniti-fx-35-2002-glava3-tehnicheskoe-obsluzhivanie-shassi-i-kuzova"
+    },
+    "fxAt50": {
+      "name": "Монолит · диагностика АКПП S50",
+      "url": "https://krutilvertel.com/infiniti-fx-35-2002-glava10-korobka-peredach"
+    },
+    "fxService51": {
+      "name": "Монолит · обслуживание S51",
+      "url": "https://krutilvertel.com/infiniti-fx35-2008-glava3-tehnicheskoe-obsluzhivanie-avtomobilja"
+    },
+    "fxAxle": {
+      "name": "Nissan Всем · передний привод S51",
+      "url": "https://nissan-vsem-service.ru/cars/infiniti/fx/s51/articles/zamena-perednego-privoda-infiniti-fx-s51"
+    },
+    "fxHub": {
+      "name": "Nissan Всем · ступица S51",
+      "url": "https://nissan-vsem-service.ru/cars/infiniti/fx/s51/articles/zamena-stupicy-infiniti-fx-s51"
+    },
+    "fxEgr": {
+      "name": "ST Motors · ошибка P0488 V9X",
+      "url": "https://www.infiniti-stmotors.ru/p0488-egr-system-klapan-egr-ne-razvivaet-oboroti-net-moschnosti/"
+    },
+    "fxDiesel": {
+      "name": "ST Motors · диагностика FX30d / QX70d",
+      "url": "https://www.infiniti-stmotors.ru/infiniti-servis-moskva/infiniti-fx30d-qx70d/"
+    },
+    "fxDpf": {
+      "name": "Лаборатория скорости · диагностика P242F",
+      "url": "https://sochi.labofspeed.su/reports/dizelny-infiniti-fx-30d.html"
+    },
+    "fxIpdm9": {
+      "name": "Автодеталь · фото блока V9X 284B7-1BY0A",
+      "url": "https://infiniti-zapchasti.ru/catalog/zapchasti_infiniti/fx-35-37-50-s51/electrician/blok-predoxranitelej-ipdm-bu-infiniti-fx-30-s51-dizel/"
+    },
+    "fxEpc": {
+      "name": "APEX · каталог FX по поколениям и VIN",
+      "url": "https://apex.ru/catalog/zapchasti/infiniti/fx"
+    },
+    "fxUsed": {
+      "name": "FinnAutoParts · узлы и запчасти FX",
+      "url": "https://finnautoparts.ru/catalogue/infiniti/fx/"
+    },
+    "fxParts51": {
+      "name": "Nissan Всем · каталог S51",
+      "url": "https://www.nissan-vsem.ru/infiniti/INFINITI_FX_35_37_50_08/"
+    },
+    "fxPartsAll": {
+      "name": "Infiniti Parts · детали FX S50/S51",
+      "url": "https://www.infinitiparts.ru/zapchasti/zapchasti-infiniti-fx35_45_37_50/"
+    },
+    "fxDrom03": {
+      "name": "Дром · FX35 2003, AWD / RWD",
+      "url": "https://www.drom.ru/catalog/infiniti/fx35/2003/"
+    },
+    "fxReg35": {
+      "name": "ST Motors · ТО FX35/37 S51",
+      "url": "https://www.infiniti-stmotors.ru/reglament-to-fx35-fx37/"
+    },
+    "fxReg9": {
+      "name": "Nismos · ТО FX30d",
+      "url": "https://nismos.ru/to-infiniti-fx30d/"
+    },
+    "fxWheel50": {
+      "name": "Zinref · заводское руководство S50 2008, MA-30",
+      "url": "https://www.zinref.ru/avtomobili/Infiniti/015_010_00_Infiniti_FX35_FX45_S50_2008_year_ENGLISH_manual/837.htm"
+    },
+    "fxWheel51": {
+      "name": "Cardir · руководство FX37/FX50 2013, стр. 419",
+      "url": "https://cardir.ru/istochnik/15242/"
     }
   }
 };
