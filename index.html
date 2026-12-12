@@ -1,1235 +1,26 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0b0910"><title>INFINITI Oil Journal</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><style>
-*{box-sizing:border-box} :root{color-scheme:dark;--muted:#b0aebb;--line:#3c3747}body{margin:0;background:#08070c;color:#f8f6ff;font:16px/1.35 Arial,Helvetica,sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible{outline:2px solid #c391ff;outline-offset:2px}.shell{max-width:430px;min-height:100dvh;margin:auto;background:#08070c;display:flex;flex-direction:column;position:relative;overflow:hidden}header{height:calc(var(--u) * 26);padding:0 calc(var(--u) * 3);display:grid;grid-template-columns:calc(var(--u) * 12) 1fr calc(var(--u) * 12);align-items:center;text-align:center;background:#09080d}header img{width:calc(var(--u) * 48.4);height:calc(var(--u) * 24.7);object-fit:contain;display:block;margin:auto}header .iconbtn{background:transparent;border:0;padding:0;min-height:40px;font-size:calc(var(--u) * 7);display:grid;place-items:center}header .iconbtn .ico{width:calc(var(--u) * 7);height:calc(var(--u) * 7)}header #headerTitle{font-size:calc(var(--u) * 5.7);font-weight:600;white-space:nowrap}header:not(.home-header){height:calc(var(--u) * 18)}header:not(.home-header) #brand{display:none}header.home-header #headerTitle{display:none}header #rightSpacer{visibility:hidden}main{flex:1;padding:0 calc(var(--u) * 2.5) calc(var(--u) * 5);display:flex;flex-direction:column}.screen{position:relative;flex:1}#home{display:flex;flex-direction:column}#home .hero{position:relative;height:calc(var(--u) * 29.1);margin:0 calc(var(--u) * -2.5);background:url('headlight.png') top center/100% 100% no-repeat}#home .hero:after{content:'';position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(transparent,#08070c)}.heading{display:flex;gap:calc(var(--u) * 4.7);align-items:center;min-height:calc(var(--u) * 18);padding:0 calc(var(--u) * 4);margin:0 calc(var(--u) * -2.5) calc(var(--u) * 2.4);background:transparent}.symbol{color:#fff}.symbol .ico{width:calc(var(--u) * 12);height:calc(var(--u) * 14);stroke-width:1.6}h1,h2,p{margin:0}h1{font-size:calc(var(--u) * 6.25);font-weight:500;line-height:1.18;letter-spacing:calc(var(--u) * -.045)}h2{font-size:calc(var(--u) * 6.3);font-weight:600}.muted{color:var(--muted);font-size:calc(var(--u) * 4.55)}.panel,.record,.setting,.tile{border:1px solid #555065;border-radius:calc(var(--u) * 4);background:linear-gradient(155deg,#20202d 0%,#14131e 48%,#0b0a11 100%);box-shadow:inset 0 0 0 1px #ffffff08}.panel{padding:0 calc(var(--u) * 3.9);border-color:#87739d;overflow:hidden}.data{display:flex;align-items:center;gap:calc(var(--u) * 4);min-height:calc(var(--u) * 16.5);border-bottom:1px solid #393540;font-size:calc(var(--u) * 4.35);white-space:nowrap}.data .ico{width:calc(var(--u) * 7.8);height:calc(var(--u) * 7.8)}.data strong{margin-left:auto;text-align:right;font-size:calc(var(--u) * 6);font-weight:500;white-space:nowrap;letter-spacing:calc(var(--u) * -.15);font-variant-numeric:tabular-nums}.data:last-child{border:0}.data.accent{margin:0 calc(var(--u) * -3.9);padding:0 calc(var(--u) * 3.9);min-height:calc(var(--u) * 15.7);border:1px solid #634584;border-radius:calc(var(--u) * 4);background:radial-gradient(ellipse at 85% 130%,#6327ad 0,transparent 65%),linear-gradient(150deg,#282138,#15121f);box-shadow:inset 0 -2px 6px #b24bfb60,0 0 10px #9740ec55}.data.accent strong{background:linear-gradient(180deg,#713eb2,#421d7c);padding:calc(var(--u) * 2.1) calc(var(--u) * 2.2);border-radius:calc(var(--u) * 4);box-shadow:inset 0 0 4px #aa7ad9,0 0 12px #9b42ee50;font-size:calc(var(--u) * 5.7)}.primary,.secondary{width:100%;border-radius:calc(var(--u) * 8);min-height:calc(var(--u) * 15);display:flex;align-items:center;justify-content:center;gap:calc(var(--u) * 3);font-weight:500;font-size:calc(var(--u) * 5.3);margin-top:calc(var(--u) * 5);padding:calc(var(--u) * 2)}.primary{background:linear-gradient(180deg,#8150c4 0%,#60319c 45%,#38135f 100%);border:1px solid #a477d9;box-shadow:inset 0 1px 3px #ffffff38,inset 0 -2px 4px #8f4bc45e,0 3px 14px #7f30bb20}.primary .ico{width:calc(var(--u) * 9);height:calc(var(--u) * 9)}.secondary{background:linear-gradient(#1b1826,#101018);border:1px solid #746186}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u) * 2.5);margin-top:calc(var(--u) * 4.5)}.tile{min-height:calc(var(--u) * 28);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:calc(var(--u) * 3.3) calc(var(--u) * 1);gap:calc(var(--u) * 2);font-size:calc(var(--u) * 4.65);line-height:1.2;text-align:center}.tile .ico{width:calc(var(--u) * 12);height:calc(var(--u) * 10)}.nav{position:sticky;bottom:0;background:#0a090ff7;border-top:1px solid #36323d;padding:calc(var(--u) * 1.5) calc(var(--u) * 1.2) calc(calc(var(--u) * 1.7) + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);z-index:5;backdrop-filter:blur(15px);min-height:calc(var(--u) * 18)}.nav button{background:transparent;border:0;border-radius:calc(var(--u) * 3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u) * 1.3);padding:calc(var(--u) * 1) 0;font-size:calc(var(--u) * 3.6);color:#e3e1e9;white-space:nowrap}.nav button.active{background:radial-gradient(ellipse at 50% 35%,#4c2181 0%,#211039 45%,#110b1b 100%);color:#e9d8ff}.nav button.active .ico{filter:drop-shadow(0 0 4px #ad60ff)}.nav .ico{width:calc(var(--u) * 7);height:calc(var(--u) * 7)}.page-title{display:none}.oilmark{text-align:center;color:#c69aff;filter:drop-shadow(0 0 15px #9344e3);margin:calc(var(--u) * 7) 0 calc(var(--u) * 4)}.oilmark .ico{display:none}.oilmark{height:calc(var(--u) * 25);background:url('oilmark.png') center/contain no-repeat;filter:none}.field{display:flex;align-items:center;gap:calc(var(--u) * 1.8);margin:calc(var(--u) * 2.4) 0;border:1px solid #595365;border-radius:calc(var(--u) * 5);background:linear-gradient(#1c1926,#101018);padding:calc(var(--u) * 3);min-height:calc(var(--u) * 17)}.field span{font-size:calc(var(--u) * 3.85);color:#e5e2e9;flex:1;display:flex;align-items:center;gap:calc(var(--u) * 2)}.field .ico{width:calc(var(--u) * 7.5);height:calc(var(--u) * 7.5)}.field input{width:45%;min-width:0;border:1px solid #413b50;border-radius:calc(var(--u) * 4);background:linear-gradient(#15131c,#0c0b10);padding:calc(var(--u) * 2);color:#fff;text-align:center;min-height:calc(var(--u) * 10);font-size:calc(var(--u) * 5);outline-offset:0}#add h2{margin-bottom:calc(var(--u) * 8)}#add .field{min-height:calc(var(--u) * 17)}#add .field input[type=date]{font-size:calc(var(--u) * 4.5);opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}#add .date-wrap{width:45%;position:relative;display:flex;align-items:center;justify-content:center;min-height:calc(var(--u) * 10);border:1px solid #413b50;border-radius:calc(var(--u) * 4);background:#111018;flex:none}#add .date-wrap span{font-size:calc(var(--u) * 4.8);justify-content:center;white-space:nowrap;gap:calc(var(--u) * 1)}#add .date-wrap .ico{width:calc(var(--u) * 5);height:calc(var(--u) * 5)}#add .primary{margin-top:calc(var(--u) * 11)}#add .secondary{margin-top:calc(var(--u) * 4)}#add{background: url('form-footer.png') bottom center/100% auto no-repeat;padding-bottom:calc(var(--u) * 33)}#history,#settings{padding:calc(var(--u) * 5) calc(var(--u) * 2.5) 0}.record,.setting{display:flex;align-items:center;gap:calc(var(--u) * 3.5);width:100%;text-align:left;padding:calc(var(--u) * 4) calc(var(--u) * 3.6);margin:0 0 calc(var(--u) * 4);min-height:calc(var(--u) * 25.5);font-size:calc(var(--u) * 5.2)}.record:first-child{border-color:#a66bdb;background:linear-gradient(155deg,#4a266c,#251436 65%,#1a1025);box-shadow:inset 0 1px 6px #ca88ff3c,0 0 14px #7132bc33}.record>.ico{padding:calc(var(--u) * 3);width:calc(var(--u) * 16);height:calc(var(--u) * 16);border-radius:calc(var(--u) * 4);background:linear-gradient(#292638,#18141f);box-shadow:inset 0 1px 3px #ffffff12}.record .muted{color:#e1dbe9;font-size:calc(var(--u) * 4.4);line-height:1.45}.details{flex:1;min-width:0}.record .top{display:flex;justify-content:space-between;font-size:calc(var(--u) * 5);gap:calc(var(--u) * 1);margin-bottom:calc(var(--u) * 1)}.record .top strong{font-weight:500}.setting{min-height:calc(var(--u) * 23)}.setting>.ico,.setting>span>.ico{width:calc(var(--u) * 12);height:calc(var(--u) * 12)}.setting .muted{font-size:calc(var(--u) * 4.2)}#settings{background:url('settings-footer.png') bottom center/100% auto no-repeat;padding-bottom:calc(var(--u) * 51)}.empty{padding:calc(var(--u) * 5) 0;text-align:center;color:var(--muted);font-size:calc(var(--u) * 4.5)}.danger{color:#ffb1b8;border-color:#78434b}.foot{text-align:center;margin-top:calc(var(--u) * 6);font-size:calc(var(--u) * 4);color:#938ba1}.notice{font-size:calc(var(--u) * 4.1);color:#dfc4ff;padding:calc(var(--u) * 1) 0}.notice:empty{display:none}.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#302044;border:1px solid #ae7ce7;padding:10px 18px;border-radius:12px;z-index:8;max-width:90%;text-align:center;box-shadow:0 6px 30px #0008}.hidden,[hidden]{display:none!important}.info{font-size:calc(var(--u) * 4.5);color:#c2b9cf;line-height:1.7}.ico{width:calc(var(--u) * 8);height:calc(var(--u) * 8);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex-shrink:0}#car,#backup,#about,#appearance{padding:calc(var(--u) * 5) calc(var(--u) * 2)}.splash{position:fixed;inset:0;z-index:20;background:#08070c;display:flex;justify-content:center;align-items:center}.splash-content{width:min(100%,430px);text-align:center}.splash-content img{width:100%;max-height:76dvh;object-fit:contain;display:block}.load-track{width:60%;height:8px;margin:10px auto 12px;border:1px solid #a98ac6;border-radius:10px;overflow:hidden}.load-track span{display:block;height:100%;background:linear-gradient(90deg,#4a237d,#c27bff);animation:load .7s ease-out forwards}.splash-content small{color:#ccc3d9}@keyframes load{from{width:0}to{width:100%}}@media(prefers-reduced-motion:reduce){.load-track span{animation:none;width:100%}}@media(min-width:700px){body{background:radial-gradient(ellipse at 50% 30%,#272037,#09080d 70%)}.shell{min-height:min(100dvh,880px);margin:12px auto;border:1px solid #41394d;border-radius:26px;box-shadow:0 20px 70px #000}}@media(max-width:350px){.data{gap:calc(var(--u) * 2.6)}.data strong{font-size:calc(var(--u) * 5.7)}.data.accent strong{font-size:calc(var(--u) * 5.4)}} 
-
-/* PREMIUM DARK · Mobile Build 5: one consistent scale, original artwork. */
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
-.shell{min-height:100vh;min-height:100dvh;padding-top:env(safe-area-inset-top);background:#09080e}
-header{flex-shrink:0;height:calc(var(--u) * 26);padding:0 calc(var(--u) * 3.8);position:relative;background:linear-gradient(180deg,#0b0910,#09080e)}
-header .iconbtn .ico{width:calc(var(--u) * 7.7);height:calc(var(--u) * 7.7);stroke-width:1.75}
-header:not(.home-header){height:calc(var(--u) * 18);grid-template-columns:calc(var(--u) * 12) minmax(0,1fr) calc(var(--u) * 12)}
-header #headerTitle{font-size:calc(var(--u) * 5.7);font-weight:550;letter-spacing:calc(var(--u) * -.12)}
-main{min-width:0;padding:0 calc(var(--u) * 2.5) calc(var(--u) * 5.2);position:relative}
-#home .hero{height:calc(var(--u) * 30);flex-shrink:0;background-size:100% auto}
-#home .hero:after{height:30%;background:linear-gradient(transparent,#09080e)}
-.heading{min-height:calc(var(--u) * 17.5);gap:calc(var(--u) * 4.2);margin-bottom:calc(var(--u) * 3.1)}
-.heading h1{font-size:calc(var(--u) * 6.25);font-weight:550;letter-spacing:calc(var(--u) * -.12)}
-.heading .muted{margin-top:calc(var(--u) * .7);font-size:calc(var(--u) * 4.45);color:#b9b5c3}
-.panel,.record,.setting,.tile{background:linear-gradient(155deg,#23212f 0%,#15131f 48%,#100e17 100%);box-shadow:inset 0 1px 2px #ffffff12,0 3px 8px #0005;border-color:#51485e;border-radius:calc(var(--u) * 4)}
-.panel{border-color:#8b739f;padding:0 calc(var(--u) * 3.7)}
-.data{gap:calc(var(--u) * 3.6);min-height:calc(var(--u) * 16.5);font-size:calc(var(--u) * 4.2);border-bottom-color:#44404d}
-.data .ico{stroke-width:1.65;width:calc(var(--u) * 7.5);height:calc(var(--u) * 7.5)}
-.data strong{font-size:calc(var(--u) * 5.85);font-weight:550;letter-spacing:calc(var(--u) * -.18)}
-.data.accent{margin:0 calc(var(--u) * -3.7);padding:0 calc(var(--u) * 3.7);border-color:#765091;min-height:calc(var(--u) * 15.9);background:radial-gradient(ellipse at 75% 145%,#7732c5 0,transparent 65%),linear-gradient(150deg,#2c253a,#1a1524);box-shadow:inset 0 -2px 6px #b24bfb75,0 0 10px #9740ec55}
-.data.accent strong{background:linear-gradient(180deg,#8551c5,#4d2384);border:1px solid #a173d044;box-shadow:inset 0 1px 4px #d5afff45,0 0 10px #a84eff44;padding:calc(var(--u) * 1.75) calc(var(--u) * 2);font-size:calc(var(--u) * 5.5)}
-.primary,.secondary{min-height:calc(var(--u) * 15.5);line-height:1.2;font-size:calc(var(--u) * 5.3);font-weight:500;gap:calc(var(--u) * 2.5)}
-.primary{background:linear-gradient(180deg,#935ad4 0%,#7034b2 32%,#4c1b86 75%,#3f176c 100%);border-color:#ae7ce4;box-shadow:inset 0 1px 3px #ffffff48,inset 0 -2px 5px #a04de56a,0 3px 12px #7f30bb26}
-.secondary{background:linear-gradient(180deg,#211b2c,#100e18);border-color:#79618f}
-#home .primary{margin-top:calc(var(--u) * 6.6)}
-.tiles{gap:calc(var(--u) * 2.5);margin-top:calc(var(--u) * 4.5)}
-.tile{min-height:calc(var(--u) * 28.2);padding:calc(var(--u) * 3.5) calc(var(--u) * 1) calc(var(--u) * 2);gap:calc(var(--u) * 2.2);font-weight:500;font-size:calc(var(--u) * 4.55)}
-.tile .ico{stroke-width:1.65;width:calc(var(--u) * 11);height:calc(var(--u) * 10)}
-.nav{flex-shrink:0;min-height:calc(var(--u) * 18);background:linear-gradient(180deg,#100d17,#09080e);border-top-color:#43394e;padding:calc(var(--u) * 1.5) calc(var(--u) * 1.2) calc(calc(var(--u) * 1.7) + env(safe-area-inset-bottom))}
-.nav button{font-size:calc(var(--u) * 3.45);font-weight:500;gap:calc(var(--u) * 1.1);border-radius:calc(var(--u) * 3);min-height:calc(var(--u) * 13.6)}
-.nav button.active{background:radial-gradient(ellipse at 50% 20%,#59228a,#261139 55%,#130c1b 100%);box-shadow:inset 0 1px 1px #a875ff36}
-.nav .ico{width:calc(var(--u) * 7.1);height:calc(var(--u) * 7.1);stroke-width:1.65}
-.oilmark{margin:calc(var(--u) * 5.7) 0 calc(var(--u) * 3.3);height:calc(var(--u) * 25)}
-#add h2{font-size:calc(var(--u) * 6.1);font-weight:550;margin-bottom:calc(var(--u) * 7.8)}
-#add .field{min-height:calc(var(--u) * 17);margin:calc(var(--u) * 2.2) 0;padding:calc(var(--u) * 2.7);border-radius:calc(var(--u) * 4.5)}
-.field{background:linear-gradient(165deg,#24202e,#100e17);border-color:#51465d;box-shadow:inset 0 1px 2px #ffffff0f}
-.field>span{min-width:0;font-size:calc(var(--u) * 3.8);line-height:1.25;gap:calc(var(--u) * 2)}
-.field input{font-variant-numeric:tabular-nums;font-size:max(16px,calc(var(--u) * 4.8));font-weight:500}
-#add .date-wrap,.mileage-wrap{width:45%;flex:none;min-height:calc(var(--u) * 10.4);border:1px solid #484054;border-radius:calc(var(--u) * 4);background:linear-gradient(#191620,#0e0c13);box-shadow:inset 0 1px 3px #ffffff08}
-#add .date-wrap span{font-size:calc(var(--u) * 4.5);white-space:nowrap;min-width:0}
-.mileage-wrap{display:flex;align-items:center;padding:0 calc(var(--u) * 2) 0 calc(var(--u) * 1);gap:calc(var(--u) * 1)}
-#add .mileage-wrap input{min-width:0;width:100%;flex:1;background:none;border:0;padding:calc(var(--u) * 2) calc(var(--u) * .5);text-align:right;appearance:textfield;-moz-appearance:textfield}
-.mileage-wrap input::-webkit-inner-spin-button,.mileage-wrap input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-#add .mileage-wrap .unit{flex:none;font-size:calc(var(--u) * 3.5);color:#e5e2e9}
-#add .primary{margin-top:calc(var(--u) * 10)}
-#add .secondary{margin-top:calc(var(--u) * 4)}
-#add{background-position:bottom center;padding-bottom:calc(var(--u) * 32)}
-#history,#settings{padding-top:calc(var(--u) * 4.3)}
-.record,.setting{border-radius:calc(var(--u) * 4.4);gap:calc(var(--u) * 3.6);margin-bottom:calc(var(--u) * 3.8);padding:calc(var(--u) * 3.5);line-height:1.35}
-.record:first-child{background:radial-gradient(ellipse at 30% 0,#56317e,transparent 85%),linear-gradient(150deg,#39204f,#1c1229);border-color:#b477e8;box-shadow:inset 0 1px 5px #d9a1ff35,0 0 12px #8033d42a}
-.record .top{font-size:calc(var(--u) * 4.95);font-variant-numeric:tabular-nums}
-.setting .details{font-size:calc(var(--u) * 5.15);overflow-wrap:anywhere}
-.setting .muted{display:inline-block;font-size:calc(var(--u) * 4.2);line-height:1.25;margin-top:calc(var(--u) * .7)}
-.setting>.ico,.setting>span>.ico{stroke-width:1.6}
-#settings{padding-bottom:calc(var(--u) * 53)}
-#settings .setting:last-child{margin-bottom:calc(var(--u) * 3.5)}
-#history>.secondary{font-size:calc(var(--u) * 4.7);min-height:calc(var(--u) * 15);margin-top:calc(var(--u) * 6)}
-#car .field input{width:55%;font-size:max(16px,calc(var(--u) * 4.8))}
-button{touch-action:manipulation;transition:filter .12s,transform .12s}
-button:active{filter:brightness(.91);transform:scale(.987)}
-button:disabled{opacity:.55}
-@media (min-height:780px) and (max-width:699px){#home .tiles{margin-bottom:calc(var(--u) * 2)}#home{justify-content:space-between}#home .hero{margin-bottom:0}#home .heading{margin-top:0}}
-@media(max-width:350px){.data{gap:calc(var(--u) * 2.3)}.data strong{font-size:calc(var(--u) * 5.65)}.data.accent strong{font-size:calc(var(--u) * 5.2)}.field>span{font-size:calc(var(--u) * 3.65)}.mileage-wrap{padding-right:calc(var(--u) * 1.3)}}
-@media(prefers-reduced-motion:reduce){button{transition:none}}
-header img,.oilmark{mix-blend-mode:lighten}
-
-/* Build 4: responsive mobile layout, including older browsers without cqw. */
-:root{--u:1vw;--safe-bottom:0px;--safe-bottom:env(safe-area-inset-bottom,0px)}
-html{min-height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#09080e}
-body{min-width:0;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);overscroll-behavior-x:none}
-.shell{width:100%;max-width:480px;overflow:visible;min-height:100vh;min-height:100dvh;padding-top:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:0;container-type:normal}
-main{flex:1 0 auto;min-width:0;scroll-margin-top:12px}.screen{min-width:0}
-header .iconbtn{min-width:44px;min-height:44px}header #headerTitle{white-space:normal;line-height:1.15;overflow-wrap:break-word}
-.nav{position:sticky;bottom:0;padding-bottom:calc(calc(var(--u) * 1.7) + var(--safe-bottom));min-height:58px;flex-shrink:0;z-index:5}
-.nav button{min-height:44px;min-width:0;font-size:clamp(10px,calc(var(--u) * 3.45),16px);white-space:normal;line-height:1.1}
-.primary,.secondary,.setting,.record,.tile{overflow-wrap:break-word}.primary,.secondary{min-height:max(48px,calc(var(--u) * 15.5))}.setting{min-height:max(48px,calc(var(--u) * 23))}.record{min-height:max(48px,calc(var(--u) * 25.5))}.tile{min-height:max(48px,calc(var(--u) * 28.2))}.primary,.secondary{padding-left:12px;padding-right:12px}
-.data{white-space:normal;gap:calc(var(--u) * 3);min-width:0}.data .data-label{flex:1;min-width:0;line-height:1.2}.data strong{flex:none;margin-left:0;max-width:60%;font-size:calc(var(--u) * 5.7);letter-spacing:calc(var(--u) * -.12)}.data.accent strong{font-size:calc(var(--u) * 5.35)}
-.field>span{font-size:calc(var(--u) * 4);overflow-wrap:break-word}.field input,#car .field input,#add .field input[type=date]{font-size:16px;min-height:44px}.field input,#car .field input{font-size:max(16px,calc(var(--u) * 4.8))}
-#add .date-wrap,.mileage-wrap{min-height:44px}#add .date-wrap{width:47%}#add .date-wrap span{font-size:calc(var(--u) * 4.25)}#add .date-wrap .ico{width:calc(var(--u) * 4);height:calc(var(--u) * 4)}#add .date-wrap input{min-height:44px}
-#add .mileage-wrap{width:47%;padding-right:calc(var(--u) * 1.8)}#add .mileage-wrap input{min-height:44px;font-size:16px;font-size:max(16px,calc(var(--u) * 4.8))}
-#add .date-wrap:focus-within,.mileage-wrap:focus-within{outline:2px solid #c391ff;outline-offset:1px}
-#car .field input{min-width:0;max-width:60%}.record .top{flex-wrap:wrap}.record .muted{overflow-wrap:break-word}.toast{bottom:calc(82px + var(--safe-bottom));width:max-content;max-width:90vw;overflow-wrap:break-word}
-.splash{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}.splash-content{width:100%;max-width:430px}.splash-content img{max-height:76vh;max-height:76dvh}
-body.keyboard-open .nav{position:static}body.keyboard-open .toast{bottom:16px}input{scroll-margin-bottom:24px}
-@media (max-width:360px){.data{gap:calc(var(--u) * 2)}.data strong{font-size:calc(var(--u) * 5.55)}.data.accent strong{font-size:calc(var(--u) * 5.1)}.data .ico{width:calc(var(--u) * 6.8);height:calc(var(--u) * 6.8)}.nav button{font-size:10px}.field>span{font-size:calc(var(--u) * 4)}#add .date-wrap .ico{display:none}.record .top{gap:2px}}
-@media (max-height:700px) and (orientation:portrait){#home .hero{height:calc(var(--u) * 25)}header.home-header{height:calc(var(--u) * 23)}.heading{min-height:calc(var(--u) * 15);margin-bottom:calc(var(--u) * 2)}.data{min-height:calc(var(--u) * 15)}.data.accent{min-height:calc(var(--u) * 15)}#home .primary{margin-top:calc(var(--u) * 4.5)}.tiles{margin-top:calc(var(--u) * 3.3)}.tile{min-height:calc(var(--u) * 24)}main{padding-bottom:calc(var(--u) * 3)}#add .oilmark{height:calc(var(--u) * 20);margin:calc(var(--u) * 3) 0}#add h2{margin-bottom:calc(var(--u) * 4)}#add .primary{margin-top:calc(var(--u) * 5)}#add{padding-bottom:calc(var(--u) * 24)}}
-@media (orientation:landscape) and (max-height:600px){.shell{max-width:480px;margin:0 auto;border:0;border-radius:0;min-height:100vh;min-height:100dvh}header.home-header{height:calc(var(--u) * 21)}header:not(.home-header){height:calc(var(--u) * 13)}header img{height:calc(var(--u) * 20)}#home .hero{height:calc(var(--u) * 23)}.nav{position:static}.splash-content img{max-height:65vh;max-height:65dvh}#add{padding-bottom:calc(var(--u) * 24)}}
-@media(min-width:700px) and (min-height:601px){.shell{max-width:430px;min-height:calc(100vh - 24px);min-height:calc(100dvh - 24px);margin:12px auto;border:1px solid #41394d;border-radius:26px}.nav{border-radius:0 0 25px 25px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.01ms!important;transition:none!important}}
-/* Build 5: optional oil name, full-width input and wrapping text. */
-#add .oil-field{display:block;padding:calc(var(--u) * 2.7);}
-#add .oil-field>span{display:flex;align-items:center;margin-bottom:calc(var(--u) * 1.8)}
-#add .oil-field input{display:block;width:100%;text-align:left;padding:10px 12px;font-size:16px;min-height:44px;}
-#add .oil-field input::placeholder{color:#aaa4b5;opacity:1}
-.data.oil-data{padding:calc(var(--u) * 2) 0;white-space:normal;align-items:center}
-.oil-data .oil-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.data.oil-data strong{display:block;max-width:none;text-align:left;white-space:pre-wrap;overflow-wrap:break-word;overflow-wrap:anywhere;font-size:calc(var(--u) * 4.65);letter-spacing:0;line-height:1.3}
-.record .oil-history{display:block;white-space:pre-wrap;overflow-wrap:break-word;overflow-wrap:anywhere;margin-top:3px;color:#e3c9ff;font-size:calc(var(--u) * 4.4);line-height:1.35}
-.oil-data .ico,.oil-field .ico,.record>.ico{flex-shrink:0}
-
-/* Build 6: viewport-bound home; other screens retain normal scrolling. */
-html.home-locked,body.home-locked{height:100%;overflow:hidden;overscroll-behavior:none}
-body.home-locked .shell{height:var(--home-vh,100vh);min-height:0;max-height:var(--home-vh,100vh);overflow:hidden}
-body.home-locked main{flex:1 1 0;min-height:0;padding-bottom:6px;overflow:hidden}
-body.home-locked #home{flex:1 1 0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto auto auto auto auto;gap:clamp(4px,1.1vh,10px);justify-content:normal;align-content:stretch;overflow:hidden}
-body.home-locked header.home-header{height:clamp(48px,10vh,calc(var(--u)*26))}
-body.home-locked header img{max-height:100%;width:calc(var(--u)*48.4);height:clamp(44px,9.5vh,calc(var(--u)*24.7))}
-body.home-locked #home .hero{height:auto;min-height:0;max-height:calc(var(--u)*32);margin:0;background-size:cover;background-position:center}
-body.home-locked .heading{min-height:0;margin:0;padding:0 6px;gap:8px}
-body.home-locked .heading h1{font-size:clamp(17px,5.4vw,27px);line-height:1.15}
-body.home-locked .heading .muted{font-size:clamp(11px,3.8vw,16px);margin-top:2px}
-body.home-locked .heading .ico{width:clamp(25px,9vw,44px);height:clamp(30px,10vw,48px)}
-body.home-locked #latest{min-width:0;padding:0 10px}
-body.home-locked #latest .data{min-height:clamp(38px,6.6vh,62px);gap:clamp(4px,2vw,10px);padding-top:4px;padding-bottom:4px;font-size:clamp(12px,3.7vw,17px)}
-body.home-locked #latest .data .ico{width:clamp(20px,6vw,29px);height:clamp(20px,6vw,29px)}
-body.home-locked #latest .data strong{font-size:clamp(15px,4.9vw,23px)}
-body.home-locked #latest .data.accent{margin:0 -10px;padding-left:10px;padding-right:10px}
-body.home-locked #latest .data.accent strong{padding:5px 7px;font-size:clamp(14px,4.6vw,21px)}
-body.home-locked #latest .oil-text{gap:1px}
-body.home-locked #latest .oil-text strong{font-size:clamp(12px,3.9vw,18px);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-body.home-locked #home .primary{margin:0;min-height:44px;height:clamp(44px,6.4vh,61px);font-size:clamp(15px,4.7vw,21px)}
-body.home-locked #home .primary .ico{width:25px;height:25px}
-body.home-locked .tiles{margin:0!important;gap:6px}
-body.home-locked .tile{min-height:0;height:clamp(54px,11vh,106px);padding:4px 2px;gap:3px;justify-content:center;font-size:clamp(11px,3.5vw,17px)}
-body.home-locked .tile .ico{width:clamp(22px,6.8vw,36px);height:clamp(20px,6.3vw,34px)}
-body.home-locked.home-no-actions #home{grid-template-rows:minmax(0,1fr) auto auto auto auto}
-body.home-locked.home-compact.home-no-actions #home{grid-template-rows:auto auto auto auto}
-body.home-locked.home-short.home-no-actions #home{grid-template-rows:auto auto auto}
-body.home-locked.home-landscape.home-no-actions #home{grid-template-rows:auto auto auto}
-body.home-locked .nav{position:static;min-height:0;padding:3px 4px calc(4px + var(--safe-bottom))}
-body.home-locked .nav button{min-height:44px;gap:2px;font-size:clamp(10px,3.1vw,14px)}
-body.home-locked .nav .ico{width:23px;height:23px}
-.pwa-actions{display:flex;gap:6px;min-width:0}
-.pwa-actions:empty{display:none}
-.pwa-action{flex:1;min-width:0;min-height:44px;padding:5px 7px;border:1px solid #79618f;border-radius:12px;background:linear-gradient(180deg,#211b2c,#100e18);font-size:clamp(11px,3.5vw,15px);line-height:1.15;color:#f2e7ff;display:flex;align-items:center;justify-content:center;gap:5px}
-.pwa-action .ico{width:18px;height:18px}
-.pwa-action.update{background:linear-gradient(180deg,#8150c4,#421d7c);border-color:#ae7ce4}
-.pwa-overlay{position:fixed;inset:0;z-index:30;background:#000b;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
-.pwa-dialog{max-width:390px;width:100%;max-height:100%;overflow:auto;background:linear-gradient(155deg,#23212f,#100e17);border:1px solid #87739d;border-radius:20px;padding:20px;box-shadow:0 8px 40px #000b}
-.pwa-dialog h2{font-size:21px;margin:0 0 12px}.pwa-dialog p{font-size:15px;line-height:1.5;color:#e3dce9}.pwa-dialog .primary{font-size:16px;min-height:44px;margin-top:16px}
-body.home-locked.home-compact #home .hero{display:none}
-body.home-locked.home-compact #home{grid-template-rows:auto auto auto auto auto;align-content:space-between}
-body.home-locked.home-short #home .tiles{display:none}
-body.home-locked.home-short #home{grid-template-rows:auto auto auto auto;align-content:space-evenly}
-body.home-locked.home-short header.home-header{height:46px}
-body.home-locked.home-short header img{height:42px}
-body.home-locked.home-short #latest .data{min-height:36px}
-body.home-locked.home-short #latest .oil-text strong{-webkit-line-clamp:1}
-body.home-locked.home-landscape .shell{max-width:900px;margin:0 auto;border:0;border-radius:0}
-body.home-locked.home-landscape header.home-header{height:44px}
-body.home-locked.home-landscape header img{height:42px;width:160px}
-body.home-locked.home-landscape #home{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;align-items:center;gap:6px 12px}
-body.home-locked.home-landscape #home .hero,body.home-locked.home-landscape #home .tiles{display:none}
-body.home-locked.home-landscape #latest{grid-column:1;grid-row:1/4;align-self:center}
-body.home-locked.home-landscape .heading{grid-column:2;grid-row:1}
-body.home-locked.home-landscape #home .primary{grid-column:2;grid-row:2}
-body.home-locked.home-landscape .pwa-actions{grid-column:2;grid-row:3}
-body.home-locked.home-landscape #latest .data{min-height:35px;font-size:12px}
-body.home-locked.home-landscape #latest .data strong{font-size:15px}
-body.home-locked.home-landscape .heading h1{font-size:18px}
-body.home-locked.home-landscape .heading .muted{font-size:12px}
-body.home-locked.home-landscape #home .primary{font-size:15px}
-body.home-locked.home-landscape .pwa-action{font-size:12px}
-@media(min-width:700px) and (min-height:601px){body.home-locked .shell{height:calc(var(--home-vh,100vh) - 24px);max-height:calc(var(--home-vh,100vh) - 24px)}}
-
-/* PREMIUM DARK · Build 7. High resolution artwork is separate from all real UI elements. */
-:root{--surface:#0a0811;--violet:#ba80f9;--muted:#bcb3cb;--ink:#faf7ff}
-html{background:#09080e}
-body{background:radial-gradient(ellipse at 50% 0,#22112e 0,#09080e 60%);color:var(--ink)}
-.shell{background:radial-gradient(ellipse at 82% 1%,#24112f 0,transparent 35%),radial-gradient(ellipse at 0 70%,#1b1027 0,transparent 35%),#09080e}
-header{background:linear-gradient(180deg,#100b18f0,#0a0810 85%,transparent);position:relative}
-header:not(.home-header){height:clamp(54px,8.5vh,80px)}
-header #headerTitle{font-size:clamp(20px,5vw,25px);font-weight:620;letter-spacing:-.4px}
-header img{object-fit:contain;mix-blend-mode:lighten;filter:contrast(1.05);width:min(60%,240px)}
-header.home-header #brand{width:100%;height:100%;min-height:0;display:flex;justify-content:center;align-items:center}
-header.home-header #brand img{width:clamp(145px,49vw,215px);max-width:100%;height:auto;max-height:100%}
-main{padding-left:clamp(10px,4vw,17px);padding-right:clamp(10px,4vw,17px)}
-#home .hero{background-image:url('art/headlight.webp');background-repeat:no-repeat;background-position:center;background-size:cover;position:relative}
-#home .hero:after,.car-art:after,.history-art:after{content:'';position:absolute;inset:0;height:auto;pointer-events:none;background:linear-gradient(180deg,#09080e 0%,transparent 13%,transparent 70%,#09080e 100%)}
-body.home-locked #home{gap:clamp(5px,1.12vh,12px)}
-body.home-locked #home .hero{margin:0;height:100%;max-height:none;border-radius:16px;background-size:cover;background-position:center 42%;min-height:0}
-body.home-locked .heading{padding:0 3px;gap:10px}
-.heading .symbol{filter:drop-shadow(0 0 9px #a547ff80)}
-.heading h1{font-weight:650!important;letter-spacing:-.4px!important}
-.panel,.record,.setting,.tile,.field{border:1px solid #736082;background:radial-gradient(ellipse at 70% -30%,#8150ad42,transparent 62%),linear-gradient(148deg,#252033,#12101c 62%,#15101e);box-shadow:inset 0 1px 0 #e7d0ff20,inset 0 -1px 0 #9c58d82c,0 5px 16px #0005;border-radius:18px}
-.panel{border-color:#9574b2;box-shadow:inset 0 1px 1px #e3c3ff40,0 6px 24px #15092280}
-.data{border-bottom-color:#b3a0c12b}
-.data.accent{background:radial-gradient(ellipse at 55% 115%,#8936cd90,transparent 65%),linear-gradient(150deg,#30233d,#21132d);border-color:#9c65cd;box-shadow:inset 0 1px 1px #f0d7ff32,inset 0 -2px 6px #b75aff50}
-.data.accent strong{background:linear-gradient(160deg,#a878d2,#6531a5 50%,#48206f);border-color:#c292ed65;box-shadow:inset 0 1px 0 #e9c8ff6b,0 0 14px #b857ff38}
-.primary{border:1px solid #bb8af2;background:radial-gradient(ellipse at 50% -45%,#e0adff 0,transparent 67%),linear-gradient(155deg,#9553d0,#6525a5 48%,#42156f 100%);box-shadow:inset 0 1px 2px #f5dfff91,inset 0 -2px 5px #c46aff80,0 4px 18px #a63eff34;color:#fff;font-weight:600;letter-spacing:-.15px}
-.primary:active{filter:brightness(.92)}
-.secondary,.pwa-action{background:radial-gradient(ellipse at 80% 0,#56317442,transparent 60%),linear-gradient(145deg,#241a32,#13101b);border-color:#8868a5;box-shadow:inset 0 1px 0 #e2caff22}
-.pwa-action.update{background:linear-gradient(160deg,#8551c5,#4c2382);border-color:#bc8aec}
-body.home-locked .tile{position:relative;isolation:isolate;overflow:hidden;text-align:center;border-radius:16px}
-.tile:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,#15101fe8 5%,#1b132bd0 48%,#1b132b39),var(--tile-art) center/cover no-repeat;opacity:.82}
-.tile[data-go="history"]{--tile-art:url('art/road.webp')}
-.tile[data-go="car"]{--tile-art:url('art/car.webp')}
-.tile[data-go="settings"]{--tile-art:url('art/headlight.webp')}
-.tile .ico{filter:drop-shadow(0 0 5px #b575ff75)}
-.nav,body.home-locked .nav{background:linear-gradient(180deg,#1c1328f8,#0b0913);border-top:1px solid #8463a75c;box-shadow:0 -4px 24px #0006;backdrop-filter:blur(16px);padding-top:5px;padding-bottom:calc(5px + var(--safe-bottom))}
-.nav button.active{background:radial-gradient(ellipse at 50% 10%,#a14ee05e,#4c227066 60%,#1c1028);box-shadow:inset 0 1px 0 #c997ff5e,inset 0 -1px 0 #b34affb3,0 0 15px #923de626}
-.nav button.active .ico{filter:drop-shadow(0 0 5px #dca4ff)}
-.nav button{font-weight:500;min-height:44px}
-body.home-locked .nav{border-radius:16px 16px 0 0}
-#history,#settings,#car,#backup,#about,#appearance{padding:12px 0 14px}
-#history{background:radial-gradient(ellipse at 70% 40%,#32174b30,transparent 65%)}
-.history-art{height:clamp(150px,34vh,300px);width:100%;position:relative;border-radius:18px;background:url('art/history.webp') center/contain no-repeat;overflow:hidden;margin:5px 0}
-#records:has(.empty){text-align:center}
-.empty{font-size:clamp(16px,4.7vw,21px);font-weight:500;padding:10px 0 6px;color:#ded6e9}
-#history>.secondary{font-size:clamp(14px,4.1vw,18px);margin-top:20px;min-height:50px}
-.record,.setting{border-radius:17px;padding:13px 12px;gap:12px;margin-bottom:12px}
-.record .top,.setting .details{font-size:clamp(16px,4.6vw,21px);font-weight:550}
-.record .muted,.setting .muted,.record .oil-history{font-size:clamp(13px,3.8vw,16px);font-weight:400}
-.record>.ico,.setting>span:first-child{width:48px;height:48px;display:grid;place-items:center;flex:none;border:1px solid #8a64ad66;border-radius:13px;background:radial-gradient(ellipse at 50% 110%,#8548cc70,transparent 70%),linear-gradient(#2c223c,#161021);box-shadow:inset 0 1px 0 #f0c4ff24}
-.setting>span:first-child>.ico{width:28px;height:28px;filter:drop-shadow(0 0 4px #a75aff60)}
-.setting .details{line-height:1.35}
-.setting{min-height:76px;position:relative;isolation:isolate;overflow:hidden}
-#settings .setting:after{content:'';position:absolute;z-index:-1;inset:0 0 0 40%;opacity:.35;background:linear-gradient(90deg,#181021,transparent),var(--setting-art) center/cover no-repeat}
-#settings [data-go="car"]{--setting-art:url('art/car.webp')}
-#settings [data-go="backup"]{--setting-art:url('art/history.webp')}
-#settings [data-go="appearance"]{--setting-art:url('art/road.webp')}
-#settings [data-go="about"]{--setting-art:url('art/headlight.webp')}
-#settings{background:none;display:flex;flex-direction:column;min-height:0}
-#settings:after{content:'';display:block;flex:1 0 auto;min-height:clamp(130px,26vh,230px);margin-top:4px;border-radius:16px;background:linear-gradient(180deg,#09080e 0%,transparent 20%,transparent 83%,#09080e 100%),url('art/settings.webp') center/cover no-repeat}
-#add{background:none;padding-bottom:12px}
-#add .oilmark{height:clamp(80px,18vh,172px);margin:0 0 8px;mix-blend-mode:normal;background-image:linear-gradient(180deg,#09080e 0%,transparent 12%,transparent 82%,#09080e 100%),url('art/oilmark.webp');background-size:cover;background-position:center;border-radius:16px}
-#add h2{font-size:clamp(20px,5.5vw,25px);margin:0 0 13px;font-weight:650}
-#add .field,#car .field{min-height:59px;margin:9px 0;padding:8px 10px;border-radius:16px}
-#add .field>span,#car .field>span{font-size:clamp(13px,3.7vw,17px);line-height:1.25}
-#add .field .ico,#car .field .ico{width:24px;height:24px}
-#add .date-wrap,#add .mileage-wrap{width:46%;min-height:44px;border-radius:12px;border-color:#785e906b;background:#100d18}
-#add .date-wrap span{font-size:clamp(13px,3.8vw,16px)}
-#add .date-wrap .ico{width:17px;height:17px}
-#add .mileage-wrap .unit{font-size:12px}
-.field input,#car .field input,#add .field input[type=date]{font-size:16px;min-height:44px}
-#add .oil-field{padding:10px}
-#add .oil-field>span{margin-bottom:6px}
-#add .oil-field input,#car .field input{background:#100d18;border:1px solid #785e906b;border-radius:12px;font-size:16px}
-#add .primary,#car .primary{min-height:50px;margin-top:16px;font-size:clamp(17px,4.8vw,21px)}
-#add .secondary{min-height:46px;margin-top:10px;font-size:clamp(16px,4.5vw,20px)}
-.car-art{height:clamp(100px,24vh,220px);position:relative;background:url('art/car.webp') center/cover no-repeat;border-radius:16px;overflow:hidden;margin:0 0 12px}
-#car .car-field-icon{flex:0 0 25px;display:grid;place-items:center}
-#car .field input{width:55%;max-width:55%;text-align:left;padding:9px}
-#car #year{text-align:center}
-#car .foot{font-size:14px;margin-top:14px}
-#car:after{content:'';display:block;min-height:clamp(85px,18vh,170px);margin-top:16px;background:linear-gradient(180deg,#09080e,transparent 20%,transparent 72%,#09080e),url('art/road.webp') center/cover no-repeat;border-radius:16px}
-.splash-content .splash-brand{width:65%;margin:auto;max-height:22vh;object-fit:contain}
-.splash-description{color:#dcd3e8;font-size:16px;margin:12px 20px}
-.splash-content .splash-car{width:100%;max-height:42vh;object-fit:contain;mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
-.splash-content .load-track{margin-top:22px}
-@media(max-height:690px){#add .oilmark{height:clamp(65px,15vh,105px)}#add .field,#car .field{min-height:55px;margin:7px 0}#add .primary{margin-top:12px}#add h2{margin-bottom:9px}}
-@media(max-width:350px){.setting{gap:8px;padding:10px 9px}.setting>span:first-child{width:40px;height:40px}.setting>span:first-child>.ico{width:24px;height:24px}#add .field .ico,#car .field .ico{width:20px;height:20px}#add .date-wrap .ico{display:none}}
-@media(orientation:landscape) and (max-height:540px){#settings:after{min-height:110px}.history-art{height:120px}.car-art{height:100px}#car:after{min-height:80px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-/* Build 8: one viewport-pinned application frame, independent scrolling content. */
-html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
-.shell,body.home-locked .shell,body.home-locked.home-landscape .shell{
-  position:fixed;inset:0;top:0;right:env(safe-area-inset-right,0px);bottom:0;left:env(safe-area-inset-left,0px);
-  width:auto;height:auto;min-height:0;max-height:none;margin:0 auto;
-  display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;
-}
-.shell>header{flex:0 0 auto}
-.shell>main,body.home-locked .shell>main{
-  flex:1 1 0%;min-height:0;min-width:0;overflow-x:hidden;overflow-y:auto;
-  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-margin:0;
-}
-.shell>main>.screen{flex:1 0 auto;min-width:0}
-body.home-locked .shell>main{overflow:hidden;padding-bottom:6px}
-body.home-locked .shell>main>#home{flex:1 1 0%;min-height:0}
-.shell>.nav,body.home-locked .shell>.nav,body.keyboard-open .shell>.nav{
-  position:relative;inset:auto;flex:0 0 auto;min-height:0;margin:0;z-index:10;
-  padding:5px 4px calc(5px + env(safe-area-inset-bottom,0px));
-  border-radius:16px 16px 0 0;
-}
-.shell>.nav button,body.home-locked .shell>.nav button{
-  height:50px;min-height:44px;min-width:0;padding:2px 0;gap:3px;
-  font-size:clamp(10px,3.1vw,14px);line-height:1.1;white-space:normal;
-}
-.shell>.nav .ico,body.home-locked .shell>.nav .ico{width:24px;height:24px}
-@media(orientation:landscape) and (max-height:540px){
- .shell,body.home-locked .shell{max-width:900px}
- .shell>.nav button,body.home-locked .shell>.nav button{height:44px}
-}
-body.keyboard-open .shell{top:var(--keyboard-top,0px);bottom:auto;height:var(--keyboard-vh,100%);max-height:none}
-body.keyboard-open .shell>.nav{display:none!important}
-#add{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
-@media(min-width:700px) and (min-height:601px){
- .shell,body.home-locked .shell{top:12px;bottom:12px;border-radius:26px}
- body.keyboard-open .shell{top:var(--keyboard-top,0px);bottom:auto}
- .shell>.nav,body.home-locked .shell>.nav{border-radius:16px 16px 25px 25px}
-}
-@media(max-height:560px){
- body.home-locked #home{gap:4px}
- body.home-locked #latest .data{min-height:34px}
-}
-
-/* Build 9: physical-screen dock in iOS home-screen mode; no doubled bottom inset. */
-:root{--dock-safe-top:env(safe-area-inset-top,0px);--dock-safe-bottom:env(safe-area-inset-bottom,0px)}
-.shell,body.home-locked .shell,body.home-locked.home-landscape .shell{
-  position:fixed;top:0;bottom:auto;height:100vh;height:100dvh;height:var(--app-frame-height,100dvh);
-  padding-top:var(--dock-safe-top);padding-bottom:0;
-}
-.shell>.nav,body.home-locked .shell>.nav{
-  flex:0 0 auto;position:absolute;left:0;right:0;bottom:0;top:auto;
-  padding:4px 4px calc(4px + var(--dock-safe-bottom));
-  align-items:end;grid-template-rows:50px;min-height:0;
-  background:linear-gradient(180deg,#1c1328,#0b0913);
-}
-.shell>.nav button,body.home-locked .shell>.nav button{height:50px;min-height:50px;align-self:end;justify-content:center}
-.shell>main,body.home-locked .shell>main{margin-bottom:var(--dock-height,60px)}
-body.nav-hidden .shell>main,body.keyboard-open .shell>main{margin-bottom:0}
-body.ios-fullscreen{--dock-safe-bottom:var(--effective-dock-inset,env(safe-area-inset-bottom,0px));background:#0b0913}
-html.ios-fullscreen{background:#0b0913}
-body.ios-fullscreen .shell,body.ios-fullscreen.home-locked .shell,body.ios-fullscreen.home-locked.home-landscape .shell{
-  position:relative;inset:auto;top:auto;bottom:auto;
-  height:var(--app-frame-height,100dvh);max-height:none;min-height:0;
-  margin:0 auto;width:100%;
-}
-body.ios-fullscreen.keyboard-open .shell{height:var(--keyboard-vh,100%);top:auto}
-body.ios-fullscreen .shell>.nav{background:#0b0913}
-#viewportDetails{margin-top:20px;color:var(--muted);font-size:13px}
-#viewportDetails summary{cursor:pointer;padding:12px 0}
-#viewportReport{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font:12px/1.5 monospace}
-body.keyboard-open .shell,body.keyboard-open.home-locked .shell{top:var(--keyboard-top,0px);height:var(--keyboard-vh,100%);bottom:auto}
-body.keyboard-open .shell>.nav{display:none!important}
-@media(min-width:700px) and (min-height:601px){
- .shell,body.home-locked .shell{top:12px;bottom:auto;height:calc(var(--app-frame-height,100dvh) - 24px)}
- body.keyboard-open .shell{top:var(--keyboard-top,0px);height:var(--keyboard-vh,100%)}
-}
-@media(orientation:landscape) and (max-height:540px){
- .shell>.nav,body.home-locked .shell>.nav{grid-template-rows:44px}
- .shell>.nav button,body.home-locked .shell>.nav button{height:44px;min-height:44px}
-}
-
-/* Build 10: continuous rounded artwork edges, including Safari compositing. */
-:root{--art-radius:24px;--art-small-radius:18px;--art-outline:#a47ac44d;--art-shadow:0 6px 18px #0005,0 0 12px #9d5bd71a}
-#home .hero,body.home-locked #home .hero,#add .oilmark,.history-art,.car-art{
-  position:relative;isolation:isolate;
-  border-radius:var(--art-radius);
-  overflow:hidden;
-  -webkit-clip-path:inset(0 round var(--art-radius));
-  clip-path:inset(0 round var(--art-radius));
-  background-clip:padding-box;
-}
-#home .hero:after,.car-art:after,.history-art:after,#add .oilmark:after{
-  content:'';position:absolute;inset:0;pointer-events:none;
-  border-radius:inherit;
-  background:linear-gradient(180deg,#100b1840,transparent 18%,transparent 73%,#09080e75),
-             linear-gradient(90deg,#09080e38,transparent 10%,transparent 90%,#09080e38);
-  box-shadow:inset 0 0 0 1px var(--art-outline),inset 0 0 18px #09080e44;
-}
-#home .hero:before,.car-art:before,.history-art:before,#add .oilmark:before{
-  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:radial-gradient(ellipse at 50% 50%,transparent 68%,#09080e40 100%);
-}
-#home .hero,#add .oilmark,.history-art,.car-art{
-  box-shadow:var(--art-shadow);
-}
-#settings:after,#car:after{
-  border-radius:var(--art-radius);
-  overflow:hidden;
-  -webkit-clip-path:inset(0 round var(--art-radius));
-  clip-path:inset(0 round var(--art-radius));
-  background-clip:padding-box;
-  box-shadow:inset 0 0 0 1px var(--art-outline),inset 0 0 16px #09080e55,var(--art-shadow);
-}
-body.home-locked .tile,#settings .setting{
-  border-radius:var(--art-small-radius);
-  overflow:hidden;isolation:isolate;
-  -webkit-clip-path:inset(0 round var(--art-small-radius));
-  clip-path:inset(0 round var(--art-small-radius));
-}
-.tile:before,#settings .setting:after{border-radius:inherit;background-clip:padding-box}
-.tile:after{
-  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  box-shadow:inset 0 0 0 1px #bd9ae526,inset 0 -12px 20px #0b081540;
-}
-header.home-header #brand img,.splash-content .splash-brand{
-  border-radius:18px;
-  -webkit-clip-path:inset(0 round 18px);
-  clip-path:inset(0 round 18px);
-  -webkit-mask-image:radial-gradient(ellipse 75% 74% at center,#000 65%,transparent 100%);
-  mask-image:radial-gradient(ellipse 75% 74% at center,#000 65%,transparent 100%);
-}
-.splash-content .splash-car{
-  border-radius:var(--art-radius);
-  -webkit-clip-path:inset(0 round var(--art-radius));
-  clip-path:inset(0 round var(--art-radius));
-  -webkit-mask-image:radial-gradient(ellipse 73% 72% at center,#000 62%,transparent 100%);
-  mask-image:radial-gradient(ellipse 73% 72% at center,#000 62%,transparent 100%);
-}
-@media(max-width:350px){:root{--art-radius:20px;--art-small-radius:15px}}
-
-
-/* Build 11: feathered alpha edges, not framed rectangular illustrations. */
-:root{
- --art-fade-x:linear-gradient(to right,transparent 0%,rgba(0,0,0,.25) 3%,rgba(0,0,0,.8) 8%,#000 14%,#000 86%,rgba(0,0,0,.8) 92%,rgba(0,0,0,.25) 97%,transparent 100%);
- --art-fade-y:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.45) 5%,#000 16%,#000 72%,rgba(0,0,0,.85) 82%,rgba(0,0,0,.35) 94%,transparent 100%);
- --art-fade-fallback:radial-gradient(ellipse 72% 72% at center,#000 52%,rgba(0,0,0,.92) 68%,rgba(0,0,0,.35) 85%,transparent 100%);
-}
-#home .hero,body.home-locked #home .hero,#add .oilmark,.history-art,.car-art,#settings:after,#car:after,.splash-content .splash-car{
- border:none;box-shadow:none;
- border-radius:0;
- -webkit-clip-path:none;clip-path:none;
- -webkit-mask-image:var(--art-fade-fallback);
- mask-image:var(--art-fade-fallback);
- -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
-}
-#home .hero:before,#home .hero:after,.car-art:before,.car-art:after,.history-art:before,.history-art:after,#add .oilmark:before,#add .oilmark:after{
- content:none;box-shadow:none;
-}
-#add .oilmark{background-image:url('art/oilmark.webp')}
-#settings:after{background-image:url('art/settings.webp')}
-#car:after{background-image:url('art/road.webp')}
-@supports ((mask-composite:intersect) or (-webkit-mask-composite:source-in)){
- #home .hero,body.home-locked #home .hero,#add .oilmark,.history-art,.car-art,#settings:after,#car:after,.splash-content .splash-car{
-  -webkit-mask-image:var(--art-fade-x),var(--art-fade-y);
-  -webkit-mask-composite:source-in;
-  mask-image:var(--art-fade-x),var(--art-fade-y);
-  mask-composite:intersect;
-  -webkit-mask-size:100% 100%,100% 100%;mask-size:100% 100%,100% 100%;
- }
-}
-header.home-header #brand img,.splash-content .splash-brand{
- border-radius:0;-webkit-clip-path:none;clip-path:none;
- -webkit-mask-image:radial-gradient(ellipse 72% 76% at center,#000 73%,rgba(0,0,0,.7) 84%,transparent 100%);
- mask-image:radial-gradient(ellipse 72% 76% at center,#000 73%,rgba(0,0,0,.7) 84%,transparent 100%);
-}
-.tile:before,#settings .setting:after{
- -webkit-mask-image:radial-gradient(ellipse 75% 85% at 63% 50%,#000 25%,rgba(0,0,0,.85) 55%,rgba(0,0,0,.25) 83%,transparent 100%);
- mask-image:radial-gradient(ellipse 75% 85% at 63% 50%,#000 25%,rgba(0,0,0,.85) 55%,rgba(0,0,0,.25) 83%,transparent 100%);
-}
-.tile:after{content:none}
-
-
-/* Build 12: approved compact replacement interval inside the original field. */
-#add .compact-interval{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:59px}
-#add .compact-interval>span{flex:1;min-width:0}
-.interval-side{width:46%;flex:none;display:flex;flex-direction:column;gap:3px;align-items:stretch}
-.interval-picker{position:relative;display:flex;align-items:center;min-height:32px;background:#100d18;border:1px solid #785e906b;border-radius:12px}
-.interval-picker select{width:100%;height:34px;background:transparent;border:0;color:#f5edff;font:500 clamp(12px,3.55vw,16px)/1.2 system-ui,sans-serif;appearance:none;-webkit-appearance:none;padding:0 20px 0 8px;outline:none;border-radius:12px}
-.interval-picker svg{position:absolute;right:5px;width:13px;height:13px;pointer-events:none;color:#cda8f6}
-.interval-picker option{background:#171120;color:#fff}
-.interval-picker:focus-within{outline:2px solid #b98af0}
-#nextDisplay{font:500 11px/1.2 system-ui,sans-serif;text-align:right;color:#cbb6e6;white-space:nowrap;padding-right:3px;font-variant-numeric:tabular-nums}
-#add .compact-interval #customWrap{width:100%;margin:0}
-#add .compact-interval #customWrap[hidden]{display:none}
-
-/* Build 13: one keyboard controller; frame tracks the panned visual viewport. */
-html.keyboard-open,body.keyboard-open{overflow:hidden;overscroll-behavior:none}
-body.keyboard-open .shell,body.ios-fullscreen.keyboard-open .shell,body.keyboard-open.home-locked .shell,body.ios-fullscreen.keyboard-open.home-locked .shell{
- position:absolute;inset:auto;top:var(--keyboard-page-top,0px);left:0;right:0;
- height:var(--keyboard-vh,100%);min-height:0;max-height:none;
- padding-top:max(0px,calc(var(--dock-safe-top) - var(--keyboard-top,0px)));
- margin:0 auto;
-}
-body.keyboard-open .shell>header{height:44px;min-height:44px;flex:0 0 44px}
-body.keyboard-open .shell>main,body.ios-fullscreen.keyboard-open .shell>main{
- flex:1 1 0%;min-height:0;margin-bottom:0;
- overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
- scroll-padding:12px 0 20px;scroll-behavior:auto;
-}
-body.keyboard-open #add{padding-bottom:20px}
-body.keyboard-open #add .oilmark{height:64px;min-height:0}
-body.keyboard-open #add h2{margin-bottom:8px}
-#add input,#car input,#add .interval-picker select{font-size:16px}
-#add .compact-interval input:focus-visible,#add .mileage-wrap input:focus-visible{outline:none}
-#add .mileage-wrap:focus-within{outline:2px solid #c391ff;outline-offset:1px}
-
-/* Build 14: one navigation surface, clean home composition. */
-header.home-header #brand{grid-column:2;grid-row:1}
-header.home-header #backBtn{display:none!important}
-header.home-header #rightSpacer{grid-column:3;grid-row:1}
-body.home-locked #home{
- grid-template-columns:minmax(0,1fr);
- grid-template-rows:minmax(0,1fr) auto auto auto auto;
- gap:clamp(8px,1.6vh,16px);
- align-content:stretch;
-}
-body.home-locked.home-no-actions #home{
- grid-template-rows:minmax(0,1fr) auto auto auto;
-}
-body.home-locked #home .hero{
- height:100%;max-height:none;min-height:0;
- background-size:cover;background-position:center 42%;
-}
-body.home-locked #home .primary{
- height:clamp(48px,7vh,65px);
-}
-body.home-locked .heading{padding:0 3px}
-body.home-locked #latest .data{min-height:clamp(38px,7.1vh,68px)}
-body.home-locked .shell>main{padding-bottom:clamp(8px,1.8vh,18px)}
-body.home-locked.home-compact #home{
- grid-template-rows:minmax(0,1fr) auto auto auto auto;
- align-content:stretch;gap:6px;
-}
-body.home-locked.home-compact.home-no-actions #home{
- grid-template-rows:minmax(0,1fr) auto auto auto;
-}
-body.home-locked.home-compact #home .hero{display:block}
-body.home-locked.home-short #home{grid-template-rows:auto auto auto auto;align-content:space-evenly;gap:4px}
-body.home-locked.home-short.home-no-actions #home{grid-template-rows:auto auto auto}
-body.home-locked.home-short #home .hero{display:none}
-body.home-locked.home-short #latest .data{min-height:34px}
-body.home-locked.home-short #home .primary{height:44px;min-height:44px}
-body.home-locked.home-short .shell>main{padding-bottom:4px}
-body.home-locked.home-landscape #home,body.home-locked.home-landscape.home-no-actions #home{
- grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
- grid-template-rows:auto auto auto;align-content:center;align-items:center;gap:6px 12px;
-}
-body.home-locked.home-landscape #home .hero{display:none}
-body.home-locked.home-landscape #latest .data{min-height:35px}
-
-/* Build 15: aligned glass value capsules, faithful to the approved card mockup. */
-body.home-locked #latest .value-row{
- display:grid;grid-template-columns:clamp(20px,6vw,29px) minmax(0,1fr) minmax(0,43%);
- align-items:center;gap:clamp(5px,1.8vw,9px);
-}
-body.home-locked #latest .value-row .data-label{min-width:0;white-space:normal;line-height:1.15}
-body.home-locked #latest .value-row .value-capsule{
- display:flex;align-items:center;justify-content:center;gap:5px;width:100%;max-width:none;min-width:0;
- margin:0;padding:7px 5px;min-height:clamp(29px,4.7vh,46px);
- border:1px solid #9470b4;border-radius:clamp(12px,4vw,18px);
- background:radial-gradient(ellipse at 42% -50%,#8657b04d,transparent 70%),linear-gradient(155deg,#292034,#100d18 65%,#21152e);
- box-shadow:inset 0 1px 2px #e2c1ff25,inset 0 -1px 4px #a367da2e,0 2px 6px #0005;
- font-size:clamp(12px,3.8vw,18px);font-weight:600;letter-spacing:-.3px;line-height:1.15;
- text-align:center;color:#faf7ff;white-space:nowrap;font-variant-numeric:tabular-nums;
-}
-body.home-locked #latest .value-row .value-capsule .ico{width:clamp(13px,4vw,19px);height:clamp(13px,4vw,19px);flex:none;color:#d4b8ed;stroke-width:1.55}
-body.home-locked #latest .value-row .value-content{min-width:0;white-space:nowrap}
-body.home-locked #latest .value-row .value-capsule small{font-size:.77em;font-weight:500;opacity:.8}
-body.home-locked #latest .value-row.accent .value-capsule{
- border-color:#c58af8;background:radial-gradient(ellipse at 35% -65%,#e0adff 0,transparent 74%),linear-gradient(155deg,#9352cf,#682ba4 55%,#451b70);
- box-shadow:inset 0 1px 2px #f1d8ff80,inset 0 -1px 5px #c46aff75,0 0 12px #a052e048;
-}
-body.home-locked #latest .value-row.accent .value-capsule .ico{color:#f3e5ff}
-body.home-locked #latest .value-row .value-empty{font-size:clamp(11px,3.2vw,15px);font-weight:500;color:#c5b7d4}
-body.home-locked #latest .value-row.accent .value-empty{color:#ead9fb}
-@media(max-width:370px){
- body.home-locked #latest .value-row{gap:4px;grid-template-columns:20px minmax(0,1fr) minmax(0,43%)}
- body.home-locked #latest .value-row .value-capsule{gap:3px;padding:5px 3px;font-size:clamp(11px,3.55vw,14px)}
- body.home-locked #latest .value-row .value-capsule .ico{width:12px;height:12px}
- body.home-locked #latest .value-row .value-empty{font-size:11px}
-}
-body.home-locked.home-short #latest .value-row .value-capsule,body.home-locked.home-landscape #latest .value-row .value-capsule{min-height:26px;padding:4px 3px;font-size:12px}
-body.home-locked.home-short #latest .value-row .value-capsule .ico,body.home-locked.home-landscape #latest .value-row .value-capsule .ico{width:13px;height:13px}
-
-/* Build 16: approved premium form controls, matching the home value capsules. */
-#add .field{gap:8px;align-items:center}
-#add .field>span{min-width:0;line-height:1.2}
-#add .date-wrap,#add .mileage-wrap,#add .interval-picker,#add .oil-field input{
- border:1px solid #9470b4;
- background:radial-gradient(ellipse at 42% -50%,#8657b04d,transparent 70%),linear-gradient(155deg,#292034,#100d18 65%,#21152e);
- box-shadow:inset 0 1px 2px #e2c1ff40,inset 0 -2px 6px #a367da45,0 2px 6px #0005;
- border-radius:clamp(12px,4vw,18px);
-}
-#add .date-wrap,#add .mileage-wrap{width:46%;min-height:44px}
-#add .date-wrap span{justify-content:center;text-align:center;padding:0 4px;font-size:clamp(14px,4vw,18px);font-weight:600;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
-#add .date-wrap input{border-radius:inherit}
-#add .mileage-wrap{justify-content:center;padding:0 8px;gap:4px}
-#add .mileage-wrap input{flex:0 1 auto;width:calc(100% - 24px);text-align:center;padding:5px 0;font-weight:600;font-size:16px;box-shadow:none;background:transparent}
-#add .mileage-wrap .unit{font-size:13px;font-weight:600;opacity:.85}
-#add .mileage-wrap input::placeholder{color:#d8d0e4;opacity:1}
-#add .interval-side{gap:5px}
-#add .interval-picker{
- min-height:44px;border-color:#c58af8;
- background:radial-gradient(ellipse at 35% -65%,#e0adff 0,transparent 74%),linear-gradient(155deg,#9352cf,#682ba4 55%,#451b70);
- box-shadow:inset 0 1px 2px #f1d8ff80,inset 0 -2px 5px #c46aff75,0 0 12px #a052e048;
-}
-#add .interval-picker select{height:42px;width:100%;font-size:16px;font-weight:600;letter-spacing:-.55px;padding:0 19px 0 7px;text-align:center;text-align-last:center}
-#add .interval-picker svg{right:6px;width:12px;height:12px;color:#fff}
-#add .next-preview{
- display:flex;align-items:center;justify-content:center;gap:5px;min-height:25px;padding:3px 4px;
- border:1px solid #83689b;background:linear-gradient(155deg,#30253e,#1b1525);border-radius:999px;
- box-shadow:inset 0 1px 2px #d4b8f022;
-}
-#add .next-preview .ico{width:15px;height:15px;color:#cbb6e6}
-#add #nextDisplay{font:500 clamp(11px,3.4vw,15px)/1.2 system-ui,sans-serif;letter-spacing:-.15px;padding:0;text-align:center;color:#e4d8f3}
-#add .oil-field input{padding:10px 12px;min-height:44px;font-weight:400;font-size:16px}
-#add .oil-field input::placeholder{color:#b9aecb;opacity:1}
-#add .oil-field>span .ico{width:28px;height:25px;flex-shrink:0}
-#add .oil-field input:focus-visible{outline:2px solid #c391ff;outline-offset:1px}
-#add .compact-interval #customWrap{width:100%}
-@media(max-width:370px){
- #add .field{gap:5px}
- #add .interval-side,#add .date-wrap,#add .mileage-wrap{width:48%}
- #add .interval-picker select{font-size:16px;letter-spacing:-.75px;padding-left:4px;padding-right:15px}
- #add .interval-picker svg{width:10px;height:10px;right:4px}
- #add .compact-interval #customWrap{width:100%}
- #add .next-preview{gap:3px}
- #add .oil-field input{padding-left:9px;padding-right:9px}
-}
-
-/* Build 17: first approved garage form, local personal photo. */
-body:has(#car:not([hidden])) header #headerTitle{font-size:clamp(16px,4.7vw,22px);white-space:normal;line-height:1.15}
-#car{padding:0 0 16px}
-#car:after{display:none}
-#car .garage-brand{height:clamp(38px,6vh,60px);display:flex;justify-content:center;align-items:center;margin-bottom:7px}
-#car .garage-brand img{max-height:100%;width:44%;object-fit:contain;mix-blend-mode:lighten;mask-image:radial-gradient(ellipse 75% 85% at center,#000 67%,transparent 100%)}
-#car .garage-photo{position:relative;margin:0 0 10px}
-#car .car-art{height:clamp(120px,24vh,240px);margin:0;border-radius:20px;overflow:hidden;background-position:center}
-#car .car-art:has(img:not([hidden])){background-image:none;mask-image:none;-webkit-mask-image:none;border:1px solid #81669a}
-#carPhoto{display:block;width:100%;height:100%;object-fit:cover}
-#car .garage-camera{position:absolute;bottom:10px;right:10px;width:44px;height:44px;border-radius:14px;background:linear-gradient(155deg,#4a2965,#1a1127);border:1px solid #a172d3;box-shadow:0 3px 12px #0008;display:grid;place-items:center}
-#car .garage-camera .ico{width:24px;height:24px}
-#car .field{min-height:54px;margin:6px 0;padding:5px 9px;gap:6px;justify-content:space-between}
-#car .field>span{min-width:0;font-size:clamp(13px,3.8vw,17px);gap:8px}
-#car .car-field-icon{flex:0 0 24px}
-#car .field input,#car .garage-select{width:49%;max-width:49%;flex:none;min-height:44px;border:1px solid #9470b4;border-radius:16px;background:radial-gradient(ellipse at 42% -50%,#8657b04d,transparent 70%),linear-gradient(155deg,#292034,#100d18 65%,#21152e);box-shadow:inset 0 1px 2px #e2c1ff25,inset 0 -1px 4px #a367da2e;color:#faf7ff;font-size:16px;font-weight:550;min-width:0}
-#car .field input{padding:6px 9px;text-align:left}
-#car .field input::placeholder{color:#b9aecb;opacity:1;font-weight:400}
-#car #year{text-align:left}
-#car .garage-select{position:relative;display:flex;align-items:center}
-#car .garage-select select{appearance:none;-webkit-appearance:none;color:inherit;background:transparent;border:0;width:100%;min-width:0;height:42px;padding:0 17px 0 7px;font:inherit;font-size:16px;border-radius:inherit}
-#car .garage-select>span{position:absolute;right:6px;pointer-events:none;color:#dfc4ff}
-#car .garage-select option{background:#191221}
-#car .garage-select:focus-within{outline:2px solid #c391ff;outline-offset:1px}
-#car .garage-upload{width:100%;min-height:70px;margin-top:12px;border:1px dashed #9875b8;border-radius:16px;background:linear-gradient(155deg,#22182d,#100d18);display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;text-align:left}
-#car .garage-upload .ico{width:33px;height:33px;color:#bf8cf5}
-#car .garage-upload strong,#car .garage-upload small{display:block}
-#car .garage-upload strong{font-size:15px}
-#car .garage-upload small{font-size:12px;color:#c3b4d2;margin-top:3px}
-#car .garage-remove{display:block;margin:6px auto 0;border:0;background:none;color:#d9b8ee;padding:8px;font-size:13px}
-#car .primary{margin-top:13px;font-size:clamp(16px,4.5vw,20px)}
-#car .primary:disabled{opacity:.55;cursor:wait}
-body.keyboard-open #car .garage-brand,body.keyboard-open #car .garage-photo{display:none}
-
-/* Build 18: offline Infiniti Collection wizard and garage. */
-#car .garage-identity{text-align:center;margin:3px 0 12px}
-#car .garage-identity h2{font-size:clamp(20px,5.5vw,25px);letter-spacing:.3px}
-#car .garage-identity p{font-size:14px;color:#c0afcf;margin:4px 0 8px}
-#car .garage-badges{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
-#car .garage-badges span{font-size:12px;padding:5px 10px;border:1px solid #8764a1;border-radius:20px;background:#23172e}
-#car .car-art.has-model{background:radial-gradient(ellipse at 50% 70%,#62327e60,transparent 72%);height:clamp(140px,26vh,250px);mask-image:none;-webkit-mask-image:none}
-#car .car-art svg{width:100%;height:100%;display:block}
-#car .garage-model{width:49%;min-height:44px;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:4px;border:1px solid #9470b4;border-radius:16px;background:linear-gradient(155deg,#292034,#100d18 65%,#21152e);font-size:14px;font-weight:550;padding:6px 9px;text-align:left}
-#car .garage-model span:first-child{min-width:0;overflow-wrap:anywhere;display:block}
-#car .garage-model span:last-child{flex:none;color:#d4a9fa}
-#car #changeCar{margin-top:14px;min-height:46px;font-size:16px}
-#car #changeCar .ico{width:23px;height:23px}
-#car .wizard-heading{text-align:center;font-size:19px;margin:6px 0 15px}
-#car .catalog-card{width:100%;display:flex;align-items:center;gap:10px;padding:8px 10px;min-height:79px;border:1px solid #76578d;border-radius:17px;background:radial-gradient(ellipse at 0% 60%,#6a359e40,transparent 60%),linear-gradient(155deg,#2c2138,#14101c);margin:0 0 10px;text-align:left}
-#car .catalog-card.selected{border-color:#d29cff;box-shadow:inset 0 0 12px #a84ff05c,0 0 8px #b15dff66}
-#car .catalog-thumb{width:42%;min-width:0;flex:none}
-#car .catalog-thumb svg{width:100%;display:block}
-#car .catalog-label{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-#car .catalog-label strong{font-size:18px;line-height:1.15}
-#car .catalog-label small{font-size:12px;color:#ccbcd9;overflow-wrap:anywhere}
-#car .catalog-chevron{font-size:23px;color:#dfbaff;flex:none}
-#car #wizardContinue{margin-top:20px}
-body.keyboard-open #car .garage-identity{display:none}
-
-/* Build 19: match the approved six-screen Collection reference. */
-#car[hidden],#car [hidden]{display:none!important}
-#car:not([hidden]){display:flex;flex-direction:column;min-height:100%;padding:0 2px 12px}
-body:has(#car:not([hidden])) header:not(.home-header){height:52px;min-height:52px}
-body:has(#car:not([hidden])) header #backBtn{width:37px;height:37px;min-width:37px;min-height:37px;border:1px solid #8254a5;border-radius:11px;background:linear-gradient(160deg,#352044,#130d20);box-shadow:inset 0 1px 3px #be87ef30}
-body:has(#car:not([hidden])) header #backBtn .ico{width:22px;height:22px}
-body:has(#car:not([hidden])) header #headerTitle{font-size:clamp(18px,5vw,23px);font-weight:650}
-#car .garage-brand{height:clamp(38px,6.6vh,60px);min-height:38px;margin:0 0 7px;display:grid;place-items:center}
-#car .garage-brand img{width:100%;height:100%;max-height:100%;object-fit:contain;mix-blend-mode:screen;mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent)}
-#car .garage-photo{margin:0}
-#car .car-art{height:clamp(125px,25vh,220px);margin:0;border:0;border-radius:0}
-#car .car-art.has-model{background:radial-gradient(ellipse at 50% 62%,#7d39bd47,transparent 71%);mask-image:none;-webkit-mask-image:none}
-#car .car-art.has-raster{background:none;border:0;height:clamp(135px,26vh,230px)}
-#car .vehicle-raster,#car .vehicle-sketch{width:100%;height:100%;position:relative;display:grid;place-items:center;overflow:hidden}
-#car .vehicle-raster{aspect-ratio:1.55;background:radial-gradient(ellipse at 50% 62%,#6935a13b,transparent 72%);mask-image:linear-gradient(to right,transparent 0%,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 85%,transparent);mask-composite:intersect;-webkit-mask-composite:source-in}
-#car .vehicle-raster.wide{aspect-ratio:1.92}
-#car .vehicle-render{display:block;width:100%;height:100%;max-height:100%;object-fit:contain;opacity:0;transition:opacity .15s ease}
-#car .vehicle-render.ready{opacity:1}
-#car .vehicle-sketch svg{width:100%;height:100%}
-#car .art-caption{position:absolute;right:4px;bottom:2px;color:#b9a7cc;font-size:9px}
-#car .garage-identity{margin:0 0 10px;text-align:center}
-#car .garage-identity h2{font-size:clamp(22px,6vw,27px);line-height:1.08;letter-spacing:.1px;font-weight:750;margin:0}
-#car .garage-identity p{font-size:clamp(12px,3.8vw,15px);margin:5px 0 9px;color:#ded0e9}
-#car .garage-badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-#car .garage-badges span{min-height:47px;min-width:0;padding:5px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid #73548d;border-radius:13px;background:linear-gradient(160deg,#2c2138,#130f1b 65%);box-shadow:inset 0 1px 2px #bf8ee928;color:#f7f0ff}
-#car .garage-badges span .ico{width:21px;height:21px;color:#f4e4ff}
-#car .garage-badges b{font-size:clamp(10px,3.3vw,13px);line-height:1.1;max-width:100%;overflow-wrap:anywhere;font-weight:600}
-#car .field{min-height:43px;margin:5px 0;padding:3px 8px;gap:5px;border-radius:12px;background:linear-gradient(150deg,#2e2539,#17111f 85%);border:1px solid #715687}
-#car .field>span{font-size:clamp(12px,3.6vw,15px);gap:7px}
-#car .field .ico{width:20px;height:20px}
-#car .car-field-icon{flex:0 0 20px}
-#car .field input:not([type=hidden]),#car .garage-select,#car .garage-model{width:49%;max-width:49%;min-height:36px;border-radius:13px;background:linear-gradient(145deg,#231a30,#100d17 70%);border:1px solid #725789;box-shadow:inset 0 1px 3px #b58add22;font-size:16px;line-height:1.15;padding:6px 9px}
-#car .garage-model{font-size:clamp(12px,3.7vw,15px);font-weight:650}
-#car .garage-select{padding:0}
-#car .garage-select select{height:35px;font-size:16px;letter-spacing:-.3px}
-#car .field input:focus-visible,#car .garage-select:focus-within{outline:2px solid #b98af0;outline-offset:1px}
-#car #changeCar,#car #carSave,#car #wizardContinue{width:100%;min-height:46px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:clamp(15px,4.4vw,19px);margin-top:12px;background:radial-gradient(ellipse at 36% -45%,#e0adff 0,transparent 70%),linear-gradient(160deg,#9a5bd6,#6528a1 58%,#40116b);border:1px solid #ce8bff;box-shadow:inset 0 1px 4px #f4d8ff75,inset 0 -2px 8px #d16cff65,0 0 14px #b758ef3a}
-#car #changeCar .garage-arrow{margin-left:auto;font-size:24px}
-#car #changeCar .ico{width:23px;height:23px}
-#car #garageWizard:not([hidden]){display:flex;flex-direction:column;flex:1;min-height:0}
-#car #wizardBody{flex:1;min-width:0}
-#car[data-step="1"] .garage-brand,#car[data-step="2"] .garage-brand{margin-bottom:17px}
-#car .wizard-heading{margin:10px 0 18px;font-size:clamp(17px,4.6vw,21px)}
-#car .catalog-card{position:relative;min-height:0;gap:10px;padding:0;overflow:hidden;border:1px solid #775b90;border-radius:15px;background:radial-gradient(ellipse at 80% -20%,#74508b45,transparent 80%),linear-gradient(155deg,#2d2238,#15101d 82%);box-shadow:inset 0 1px 3px #c19aee1f;margin:0 0 10px}
-#car .catalog-card.selected{border-color:#e4a4ff;box-shadow:inset 0 0 12px #b84dff66,0 0 9px #b95aff80}
-#car .catalog-thumb{flex:none;min-width:0;display:grid;place-items:center;overflow:hidden}
-#car .catalog-series{height:clamp(63px,9.5vh,84px)}
-#car .catalog-series .catalog-thumb{width:36%;height:100%;align-self:stretch}
-#car .series-art{width:100%;height:100%;object-fit:cover;object-position:30% center;mask-image:linear-gradient(90deg,#000 68%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 68%,transparent)}
-#car .catalog-model{height:clamp(80px,11vh,99px)}
-#car .catalog-model .catalog-thumb{width:48%;height:100%;padding:2px}
-#car .catalog-label{padding:5px 0;gap:4px}
-#car .catalog-label strong{font-size:clamp(18px,5.1vw,22px);font-weight:750;line-height:1.1}
-#car .catalog-label small{font-size:clamp(11px,3.4vw,14px);color:#e0d1ee;white-space:pre-line;line-height:1.22}
-#car .catalog-chevron{margin-right:12px;font-size:25px;color:#fff}
-#car .generation-group{border:1px solid #735787;border-radius:16px;background:linear-gradient(150deg,#2b1d38,#14101c 80%);margin-bottom:13px;overflow:hidden}
-#car .generation-group.selected{border-color:#e09bff;box-shadow:inset 0 0 14px #ba57ff55,0 0 10px #d269ff70}
-#car .catalog-generation{height:auto;min-height:0;flex-direction:column;align-items:stretch;gap:0;padding:0;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none}
-#car .catalog-generation.selected{border:0;box-shadow:none}
-#car .catalog-generation .catalog-thumb{width:100%;height:clamp(128px,20vh,188px);padding:4px 8px 0}
-#car .catalog-generation .catalog-label{padding:0 13px 10px;gap:4px}
-#car .catalog-generation .catalog-label strong{font-size:22px}
-#car .catalog-generation .catalog-chevron{position:absolute;right:9px;top:10px;margin:0;width:29px;height:29px;display:grid;place-items:center;border:1px solid #f5e9ff;border-radius:50%;font-size:17px}
-#car .catalog-generation.selected .catalog-chevron{background:linear-gradient(#c15aef,#7430b2);box-shadow:0 0 8px #db82ff}
-#car .generation-variants{display:flex;gap:6px;padding:0 10px 10px}
-#car .generation-variants button{flex:1;min-height:36px;padding:4px;font-size:12px;line-height:1.1;border:1px solid #795994;border-radius:10px;background:#1a1225;color:#dbcbea}
-#car .generation-variants button.selected{border-color:#d397ff;background:linear-gradient(160deg,#7543a7,#35194f);color:#fff}
-#car .generation-note{display:block;text-align:center;font-size:10px;color:#c1a8d1;margin:0 0 8px}
-#car #wizardContinue{margin-top:14px;min-height:49px;flex-shrink:0}
-body.garage-wizard-open #car{padding-bottom:calc(16px + var(--dock-safe-bottom,0px))}
-body.garage-wizard-open .shell>.nav{display:none!important}
-@media(max-height:760px) and (orientation:portrait){
- #car .garage-brand{height:39px}
- #car .car-art.has-raster{height:clamp(115px,21vh,175px)}
- #car .garage-badges span{min-height:43px}
- #car .catalog-series{height:64px}
- #car .catalog-model{height:80px}
- #car .catalog-generation .catalog-thumb{height:clamp(112px,17vh,155px)}
-}
-body.keyboard-open #car .garage-brand,body.keyboard-open #car .garage-photo,body.keyboard-open #car .garage-identity{display:none}
-/* Build 20: all catalogue body groups have local raster artwork. */
-#about .about-cover{
-  border-radius:var(--art-radius);overflow:hidden;background:#1a0e25;
-  box-shadow:inset 0 0 0 1px #b881ed33;padding:0 6% 5%;
-}
-#about .about-cover::before{
-  content:"";display:block;margin:0 -6.82%;aspect-ratio:2.35;
-  background:linear-gradient(transparent 46%,#1a0e25),url("art/settings.webp") right bottom/180% auto no-repeat;
-}
-#about .about-cover h2{color:#fff;font-size:clamp(21px,6.1vw,29px);line-height:1.2;margin:0;text-transform:none;letter-spacing:normal}
-#about .about-cover p{margin:5px 0 0;color:#e4d8ee;font-size:15px}
-#about .about-copy{font-size:16px;line-height:1.5;margin:20px 4px 26px}
-#about .about-copy p{margin:0 0 14px}
-#about details,#about #viewportDetails{margin:0;border-top:1px solid #76578d}
-#about details:last-of-type{border-bottom:1px solid #76578d}
-#about details summary{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  list-style:none;cursor:pointer;padding:16px 6px;font-size:16px;font-weight:600;color:var(--ink);
-}
-#about summary::-webkit-details-marker{display:none}
-#about summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--violet);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
-#about details[open] summary::after{transform:translateY(3px) rotate(225deg)}
-#about .about-note{margin:32px 4px 12px;color:var(--muted);font-size:14px;line-height:1.5}
-#about .artwork-credits a{color:#d7adff;text-decoration:underline;text-underline-offset:2px}
-#about .artwork-credits .info{font-size:13px;line-height:1.55}
-
-/* Build 21: silver collection, 2-column series cards, three selection steps. */
-#car[data-step="1"] #wizardBody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:10px}
-#car .catalog-series{height:clamp(112px,17vh,153px);display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:0;margin:0;padding:0 6px 5px}
-#car .catalog-series .catalog-thumb{width:100%;height:65%;order:2;padding:0}
-#car .catalog-series .catalog-label{order:1;padding:3px 4px 0;align-items:center;text-align:center;gap:1px}
-#car .catalog-series .catalog-label strong{font-size:clamp(23px,7vw,34px);font-style:italic;letter-spacing:1px;color:#ddd9e8;text-shadow:0 2px 6px #000}
-#car .catalog-series .catalog-label small{font-size:11px}
-#car .catalog-series .catalog-chevron{display:none}
-#car .vehicle-render{object-fit:contain;opacity:1}
-#car .vehicle-raster{background:none;aspect-ratio:auto}
-#car[data-step="3"] .catalog-generation .catalog-thumb{height:clamp(135px,23vh,210px)}
-#car .generation-variants button{min-height:40px}
-#car #wizardContinue{margin-top:16px}
-#car #changeCar{margin:5px 0 12px;min-height:46px}
-#car .garage-identity{margin-bottom:5px}
-
-
-/* Build 23: approved variant C. A full-height, unframed cinematic profile,
-   horizontal spec capsules and five single-surface editable rows.
-   Main remains scrollable only when keyboard or exceptionally short viewport requires it. */
-body:has(#car[data-step="0"]:not([hidden])) .shell>header:not(.home-header){
- height:clamp(72px,10.5vh,96px);min-height:0;
- grid-template-columns:42px minmax(0,1fr) 42px;grid-template-rows:minmax(0,1fr) 30px;
- padding:3px 17px 0;background:transparent;
-}
-body:has(#car[data-step="0"]:not([hidden])) header #backBtn{
- grid-column:1;grid-row:1;align-self:start;margin-top:8px;
-}
-body:has(#car[data-step="0"]:not([hidden])) header #brand{
- display:grid;place-items:center;grid-column:2;grid-row:1;min-height:0;height:100%;width:100%;
-}
-body:has(#car[data-step="0"]:not([hidden])) header #brand img{
- height:100%;max-height:58px;width:100%;max-width:245px;object-fit:contain;mix-blend-mode:screen;
- -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
- mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
-}
-body:has(#car[data-step="0"]:not([hidden])) header #headerTitle{
- grid-row:2;grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:12px;
- font-size:clamp(17px,4.6vw,22px);font-weight:550;letter-spacing:0;
-}
-body:has(#car[data-step="0"]:not([hidden])) header #headerTitle:before,
-body:has(#car[data-step="0"]:not([hidden])) header #headerTitle:after{
- content:"";width:20%;height:1px;background:linear-gradient(90deg,transparent,#a77ecb);
-}
-body:has(#car[data-step="0"]:not([hidden])) header #headerTitle:after{transform:scaleX(-1)}
-body:has(#car[data-step="0"]:not([hidden])) header #rightSpacer{grid-row:1;grid-column:3}
-#car[data-step="0"]>.garage-brand{display:none}
-body:has(#car[data-step="0"]:not([hidden])) .shell{
- background:radial-gradient(ellipse at 2% 26%,#30153d80,transparent 39%),radial-gradient(ellipse at 97% 76%,#2d163b66,transparent 29%),#09080e;
-}
-body:has(#car[data-step="0"]:not([hidden])) .shell>main{
- min-height:0;min-width:0;padding:0 clamp(12px,5.3vw,24px) 15px;container-type:size;
-}
-body:not(.keyboard-open):has(#car[data-step="0"]:not([hidden])) .shell>main{overflow:hidden}
-body:not(.keyboard-open) .shell>main>#car[data-step="0"]:not([hidden]){
- display:flex;flex:1 1 0%;min-height:0;min-width:0;padding:0;overflow:hidden;
-}
-#car[data-step="0"] #garageProfile{
- position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto auto auto auto;
- flex:1 1 0%;min-height:0;min-width:0;gap:clamp(7px,1.9cqh,15px);
- padding:0 0 clamp(8px,2.4cqh,22px);
-}
-#car[data-step="0"] #garageProfile:after{
- content:"";position:absolute;pointer-events:none;bottom:0;right:-10px;width:64%;height:12px;
- background:radial-gradient(ellipse,#ad45ed80,transparent 70%);filter:blur(4px);transform:rotate(-5deg);
-}
-#car[data-step="0"] .garage-photo{position:relative;min-height:0;min-width:0;margin:0 -12px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-#car[data-step="0"] .car-art,#car[data-step="0"] .car-art.has-raster{
- position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;margin:0;
- border:0!important;outline:0!important;border-radius:0;box-shadow:none!important;
- background-color:transparent;clip-path:none;-webkit-clip-path:none;
-}
-#car[data-step="0"] .car-art.has-raster{background:none;mask-image:none;-webkit-mask-image:none}
-#car[data-step="0"] .vehicle-raster{
- position:absolute;inset:0;aspect-ratio:auto!important;background:none;display:block;
- -webkit-mask-image:radial-gradient(ellipse 75% 73% at 50% 46%,#000 48%,#000e 64%,#0005 85%,transparent 100%);
- mask-image:radial-gradient(ellipse 75% 73% at 50% 46%,#000 48%,#000e 64%,#0005 85%,transparent 100%);
- -webkit-mask-composite:source-over;mask-composite:add;
-}
-#car[data-step="0"] .garage-photo:before{
- content:"";position:absolute;pointer-events:none;inset:9% -17% 5%;
- background:radial-gradient(ellipse at 50% 49%,transparent 50%,#71329730 53%,#b168eb75 54%,#5f2d7940 55%,transparent 58%);
- transform:rotate(-13deg);filter:blur(1px);
-}
-#car[data-step="0"] .vehicle-raster{display:flex;align-items:center;justify-content:center}
-#car[data-step="0"] .vehicle-render{
- position:relative;inset:auto;display:block;width:auto;height:auto;max-width:100%;max-height:100%;
- object-fit:contain;object-position:center;border:0;outline:0;
- -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 79%,transparent);
- mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 79%,transparent);
- -webkit-mask-composite:source-in;mask-composite:intersect;
-}
-#car[data-step="0"] .garage-identity{margin:0;text-align:center;min-width:0}
-#car[data-step="0"] .garage-identity h2{
- font-size:clamp(22px,6.1vw,30px);line-height:1.08;letter-spacing:.1px;font-weight:750;overflow-wrap:anywhere;
-}
-#car[data-step="0"] .garage-identity p{font-size:clamp(12px,3.8vw,15px);line-height:1.25;color:#c5bbd1;margin:5px 0 0}
-#car[data-step="0"] .garage-badges{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr) minmax(0,1.22fr);gap:clamp(5px,2vw,10px);margin:0}
-#car[data-step="0"] .garage-badges>span{
- min-height:0;height:clamp(31px,5.4cqh,41px);display:flex;flex-direction:row;align-items:center;justify-content:center;
- gap:5px;padding:3px 4px;border-radius:999px;border:1px solid #916cab;
- background:linear-gradient(160deg,#49355b,#1b1426 61%,#100c18);box-shadow:inset 0 1px 3px #cfb3ea38;
-}
-#car[data-step="0"] .garage-badges>span .ico{width:clamp(15px,4.7vw,22px);height:clamp(15px,4.7vw,22px);flex:none;color:#ead8ff}
-#car[data-step="0"] .garage-badges b{font-size:clamp(10px,3.2cqw,14px);font-weight:550;line-height:1.12;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
-#car[data-step="0"] .garage-badges>span:last-child b{font-size:clamp(9px,3cqw,13px)}
-#car[data-step="0"] .garage-actions{min-width:0;margin:0 clamp(0px,3vw,16px)}
-#car[data-step="0"] #changeCar,#car[data-step="0"] #carSave{
- position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
- height:clamp(42px,6.6cqh,49px);min-height:0;margin:0;padding:0 24px;
- font-size:clamp(14px,4.1vw,19px);font-weight:550;border-radius:999px;border:1px solid #d59ff7;
- background:radial-gradient(ellipse at 10% 0%,#e0b0ff99,transparent 60%),linear-gradient(165deg,#9870c3,#593481 48%,#39204e 78%,#8452b5);
- box-shadow:inset 0 1px 3px #f4d8ff80,inset 0 -2px 6px #d483ff80,0 5px 20px #a84fe84f;
-}
-#car[data-step="0"] #changeCar .garage-arrow{position:absolute;right:13px;font-size:23px;margin:0}
-#car[data-step="0"] #changeCar .ico,#car[data-step="0"] #carSave .ico{width:22px;height:22px}
-#car[data-step="0"] #carForm{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(5px,1.3cqh,10px);margin:0;min-width:0}
-#car[data-step="0"] #carForm .field{
- display:grid;grid-template-columns:46% minmax(0,1fr);align-items:center;gap:0;position:relative;
- min-height:0;height:clamp(39px,6.9cqh,52px);margin:0;padding:5px clamp(8px,2.7vw,13px);
- border:1px solid #725787;border-radius:12px;background:linear-gradient(150deg,#37283f,#1c1625 58%,#120f1b);
- box-shadow:inset 0 1px 5px #bda2d52b;
-}
-#car[data-step="0"] #carForm .field>span{display:flex;align-items:center;min-width:0;gap:clamp(5px,2vw,12px);font-size:clamp(12px,3.65vw,16px);font-weight:400}
-#car[data-step="0"] #carForm .car-field-icon{flex:0 0 22px}
-#car[data-step="0"] #carForm .field .ico{width:22px;height:22px;color:#e3c9f8}
-#car[data-step="0"] #carForm .field input:not([type=hidden]),#car[data-step="0"] #carForm .garage-select{
- width:100%;max-width:100%;min-width:0;height:100%;min-height:0;margin:0;
- border:0;border-left:1px solid #80679766;border-radius:0;background:transparent;box-shadow:none;
- padding:0 17px 0 11px;font-size:16px;font-weight:400;color:#f8f6ff;
-}
-#car[data-step="0"] #carForm .field input::placeholder{font-size:clamp(13px,3.7vw,16px);color:#aaa0b7}
-#car[data-step="0"] #carForm .field input[type=number]{appearance:textfield;-moz-appearance:textfield}
-#car[data-step="0"] #carForm .field input::-webkit-inner-spin-button,#car[data-step="0"] #carForm .field input::-webkit-outer-spin-button{appearance:none;-webkit-appearance:none;margin:0}
-#car[data-step="0"] #carForm .garage-select{padding:0 0 0 11px}
-#car[data-step="0"] #carForm .garage-select select{height:100%;min-height:0;padding:0 17px 0 0;font-size:16px}
-#car[data-step="0"] #carForm .garage-select>span{display:none}
-#car[data-step="0"] #carForm .field:after{
- content:"";position:absolute;right:12px;top:50%;width:6px;height:6px;border-top:1.5px solid #e1c8fb;border-right:1.5px solid #e1c8fb;
- transform:translateY(-50%) rotate(45deg);pointer-events:none;
-}
-#car[data-step="0"] #carForm .field:focus-within{border-color:#c995ff;box-shadow:0 0 8px #ad60f444}
-#car[data-step="0"] #carForm .field input:focus-visible,#car[data-step="0"] #carForm .garage-select:focus-within{outline:0}
-@container(max-height:570px){
- #car[data-step="0"] #garageProfile{gap:7px;padding-bottom:8px}
- #car[data-step="0"] .garage-identity h2{font-size:22px}
- #car[data-step="0"] .garage-identity p{font-size:12px;margin-top:3px}
- #car[data-step="0"] .garage-badges>span{height:30px}
- #car[data-step="0"] #changeCar,#car[data-step="0"] #carSave{height:42px}
- #car[data-step="0"] #carForm{gap:5px}
- #car[data-step="0"] #carForm .field{height:39px}
-}
-@container(max-height:450px){
- #car[data-step="0"] #garageProfile{gap:4px;padding-bottom:3px}
- #car[data-step="0"] .garage-identity h2{font-size:19px}
- #car[data-step="0"] .garage-identity p{font-size:11px}
- #car[data-step="0"] .garage-badges>span{height:26px}
- #car[data-step="0"] #changeCar,#car[data-step="0"] #carSave{height:35px;font-size:14px}
- #car[data-step="0"] #carForm{gap:3px}
- #car[data-step="0"] #carForm .field{height:33px;padding:2px 6px}
- #car[data-step="0"] #carForm .field>span{font-size:12px}
- #car[data-step="0"] #carForm .field .ico{width:18px;height:18px}
-}
-@media(max-width:370px){
- #car[data-step="0"] .garage-badges b{font-size:10px}
- #car[data-step="0"] .garage-badges>span{gap:3px;padding:2px}
- #car[data-step="0"] #carForm .field>span{gap:4px}
- #car[data-step="0"] #carForm .field input:not([type=hidden]),#car[data-step="0"] #carForm .garage-select{padding-left:6px}
-}
-@media(max-height:540px){
- body:has(#car[data-step="0"]:not([hidden])) .shell>header:not(.home-header){height:62px;grid-template-rows:minmax(0,1fr) 24px}
-}
-@media(max-height:440px){
- body:not(.keyboard-open):has(#car[data-step="0"]:not([hidden])) .shell>main{overflow-y:auto;container-type:normal}
- body:not(.keyboard-open) .shell>main>#car[data-step="0"]:not([hidden]){flex:1 0 auto;overflow:visible}
- #car[data-step="0"] #garageProfile{grid-template-rows:145px auto auto auto auto;gap:7px}
-}
-body.keyboard-open:has(#car[data-step="0"]:not([hidden])) .shell>header:not(.home-header){height:44px;grid-template-rows:1fr}
-body.keyboard-open:has(#car[data-step="0"]:not([hidden])) header #brand{display:none}
-body.keyboard-open:has(#car[data-step="0"]:not([hidden])) header #headerTitle{grid-row:1;grid-column:2}
-body.keyboard-open:has(#car[data-step="0"]:not([hidden])) header #headerTitle:before,
-body.keyboard-open:has(#car[data-step="0"]:not([hidden])) header #headerTitle:after{display:none}
-body.keyboard-open:has(#car[data-step="0"]:not([hidden])) header #backBtn{margin:0;align-self:center}
-body.keyboard-open:has(#car[data-step="0"]:not([hidden])) .shell>main{container-type:normal;overflow-y:auto}
-body.keyboard-open #car[data-step="0"] .garage-badges{display:none}
-body.keyboard-open #car[data-step="0"] #garageProfile{display:flex;flex-direction:column;flex:0 0 auto;gap:10px}
-body.keyboard-open #car[data-step="0"] #carForm .field{height:47px}
-
-/* Build 24 — unified gallery composition, only the upper Auto profile.
-   Existing vehicle assets stay model-specific, silver and fully local. */
-body:has(#car[data-step="0"]:not([hidden])) .shell{
- background:radial-gradient(ellipse at 50% 26%,#22122f 0%,#120c1b 34%,transparent 61%),#09080e;
-}
-body:has(#car[data-step="0"]:not([hidden])) .shell>header:not(.home-header){
- height:clamp(74px,10.5vh,92px);grid-template-rows:minmax(0,1fr) 27px;
- padding:7px 17px 0;background:transparent;
-}
-body:has(#car[data-step="0"]:not([hidden])) header #brand img{
- max-width:220px;max-height:62px;width:100%;height:100%;object-fit:contain;
- mix-blend-mode:screen;
- -webkit-mask-image:radial-gradient(ellipse 76% 75% at center,#000 61%,transparent 100%);
- mask-image:radial-gradient(ellipse 76% 75% at center,#000 61%,transparent 100%);
-}
-body:has(#car[data-step="0"]:not([hidden])) header #headerTitle{
- font-size:clamp(15px,4.2vw,19px);font-weight:500;letter-spacing:.25px;color:#e3d8ef;
-}
-body:has(#car[data-step="0"]:not([hidden])) header #headerTitle:before,
-body:has(#car[data-step="0"]:not([hidden])) header #headerTitle:after{display:none}
-#car[data-step="0"] .garage-photo{
- margin:0 -8px;isolation:isolate;overflow:visible;
- -webkit-mask-image:none;mask-image:none;
-}
-#car[data-step="0"] .garage-photo:before{
- inset:0 -2% 0;transform:none;filter:none;
- background:radial-gradient(ellipse at 50% 52%,#6f2ba74a 0%,#411b6326 38%,transparent 72%);
-}
-#car[data-step="0"] .car-art,#car[data-step="0"] .car-art.has-raster{overflow:visible}
-#car[data-step="0"] .vehicle-raster{
- align-items:flex-end;justify-content:center;overflow:visible;
- -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 7%,#000 100%);
- mask-image:linear-gradient(180deg,transparent 0%,#000 7%,#000 100%);
-}
-#car[data-step="0"] .vehicle-render{
- max-width:94%;max-height:100%;width:auto;height:auto;
- mix-blend-mode:lighten;
- -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 79%,transparent 100%);
- mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 79%,transparent 100%);
- -webkit-mask-composite:source-in;mask-composite:intersect;
-}
-#car[data-step="0"] .garage-identity{position:relative;margin-top:-3px}
-#car[data-step="0"] .garage-identity h2{font-size:clamp(22px,6.1vw,30px);letter-spacing:.45px}
-#car[data-step="0"] .garage-identity p{color:#c6bbd3;margin-top:4px}
-@container(max-height:570px){
- #car[data-step="0"] .garage-identity h2{font-size:22px;letter-spacing:.2px}
-}
-@container(max-height:450px){
- #car[data-step="0"] .garage-identity h2{font-size:19px}
-}
-@media(max-height:540px){
- body:has(#car[data-step="0"]:not([hidden])) .shell>header:not(.home-header){height:62px;grid-template-rows:minmax(0,1fr) 24px;padding-top:2px}
-}
-body.keyboard-open:has(#car[data-step="0"]:not([hidden])) .shell>header:not(.home-header){height:44px;grid-template-rows:1fr;padding-top:0}
-
-/* Build 25: simplified Auto gallery. Keep all existing fields and dock intact. */
-body:has(#car[data-step="0"]:not([hidden])) .shell>header:not(.home-header){
- height:54px;min-height:54px;grid-template-columns:42px minmax(0,1fr) 42px;
- grid-template-rows:minmax(0,1fr);padding:4px 17px 0;background:transparent;
-}
-body:has(#car[data-step="0"]:not([hidden])) header #brand{display:none!important}
-body:has(#car[data-step="0"]:not([hidden])) header #headerTitle{
- grid-row:1;grid-column:2;align-self:center;justify-self:center;white-space:nowrap;
- font-size:clamp(18px,5vw,23px);font-weight:600;letter-spacing:-.25px;color:#f8f6ff;
-}
-body:has(#car[data-step="0"]:not([hidden])) header #backBtn{grid-row:1;align-self:center;margin:0}
-body:has(#car[data-step="0"]:not([hidden])) .shell{
- background:radial-gradient(ellipse at 50% 31%,#241333 0%,#120c1b 35%,transparent 65%),#09080e;
-}
-#car[data-step="0"] .garage-photo{margin:0 -10px;isolation:auto;overflow:hidden}
-#car[data-step="0"] .garage-photo:before{
- inset:0;transform:none;filter:none;background:radial-gradient(ellipse at 50% 55%,#672b9b30,transparent 67%);
-}
-#car[data-step="0"] .vehicle-raster{
- align-items:flex-end;justify-content:center;overflow:hidden;
- mask-image:none;-webkit-mask-image:none;
-}
-#car[data-step="0"] .vehicle-render{
- max-width:100%;max-height:100%;width:auto;height:auto;mix-blend-mode:lighten;
- -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 8%,#000 92%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 13%,#000 74%,transparent 100%);
- mask-image:linear-gradient(90deg,transparent 0%,#000 8%,#000 92%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 13%,#000 74%,transparent 100%);
- -webkit-mask-composite:source-in;mask-composite:intersect;
-}
-#car[data-step="0"] .garage-identity{margin-top:-7px}
-body.keyboard-open:has(#car[data-step="0"]:not([hidden])) .shell>header:not(.home-header){height:44px;min-height:44px;padding-top:0}
-
-
-/* Build 26 — native engine dropdown, identical to the existing drive field. */
-#car[data-step="0"] #carForm .garage-select select#engine{width:100%;text-overflow:ellipsis;white-space:nowrap;letter-spacing:0}
-#car[data-step="0"] #carForm .garage-select select#engine:disabled{opacity:.65;color:#b9aecb;cursor:default}
-
-/* Build 27 — approved five cinematic settings cards. */
-#settings[hidden],#interval[hidden],#interval [hidden]{display:none!important}
-#settings:not([hidden]){display:flex;flex-direction:column;gap:clamp(9px,1.55vh,15px);padding:clamp(7px,1.7vh,16px) 0 0;min-height:100%}
-#settings .setting{width:100%;flex:0 0 auto;min-height:clamp(65px,10.4vh,89px);margin:0;padding:clamp(8px,1.1vh,12px) clamp(9px,3vw,15px);gap:clamp(8px,3vw,15px);display:grid;grid-template-columns:clamp(40px,12vw,53px) minmax(0,1fr) 12px;align-items:center;text-align:left;border-radius:clamp(15px,4.1vw,21px);border:1px solid #9277ac;background:linear-gradient(145deg,#2c233a 0%,#1e162b 55%,#130e1d);box-shadow:inset 0 1px 3px #d5b3f53a,inset 0 -1px 2px #c085ef35;clip-path:none;-webkit-clip-path:none}
-#settings .setting:after{inset:0 0 0 35%;opacity:.78;background:linear-gradient(90deg,#21182e 0%,#21182eaa 19%,transparent 55%,#100c1866 100%),var(--setting-art) center right/cover no-repeat;mask-image:none;-webkit-mask-image:none;pointer-events:none}
-#settings .setting .settings-icon{width:100%;height:auto;aspect-ratio:1;border:1px solid #8456aa9c;border-radius:14px;background:radial-gradient(ellipse at 50% 100%,#7834ba99,transparent 70%),linear-gradient(145deg,#30233e,#15101e);box-shadow:inset 0 1px 3px #e1b4ff38,inset 0 -1px 3px #ae65e866}
-#settings .settings-icon .ico{width:clamp(25px,7vw,32px);height:clamp(25px,7vw,32px)}
-#settings .setting .details{display:flex;flex-direction:column;justify-content:center;min-width:0;gap:4px;line-height:1.13;text-shadow:0 1px 4px #0e0a16}
-#settings .details strong{font-size:clamp(16px,4.2vw,21px);font-weight:600;letter-spacing:-.3px;overflow-wrap:normal}
-#settings .details small{font-size:clamp(12px,3.55vw,16px);line-height:1.15;color:#c7bdd6;margin:0;font-weight:400;overflow-wrap:normal}
-#settings .settings-chevron{font-size:27px;font-weight:400;line-height:1;justify-self:center;color:#fff}
-#settings [data-go="interval"]{--setting-art:url('art/oilmark.webp')}
-#settings #settingsUpdate{--setting-art:url('art/road.webp')}
-#settings #settingsUpdate:disabled{opacity:.82}
-#settings:after{display:none!important}
-#interval{padding:10px 0 16px}
-#interval .interval-art{height:clamp(90px,18vh,160px);background:url('art/oilmark.webp') center/contain no-repeat;mask-image:radial-gradient(ellipse 75% 75% at center,#000 58%,transparent 100%)}
-#interval .interval-heading{text-align:center;font-size:21px;margin:4px 0 10px}
-#interval .info{margin:0 0 13px;line-height:1.45}
-#interval .interval-options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 13px}
-#interval .interval-option{position:relative;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:12px 10px;min-height:48px;border:1px solid #76578d;border-radius:14px;background:linear-gradient(145deg,#30253e,#15111e);font-size:15px;cursor:pointer}
-#interval .interval-option:has(input:checked){border-color:#ce9aff;background:linear-gradient(145deg,#573777,#251735);box-shadow:inset 0 1px 4px #d5a9ff50,0 0 9px #b15dff44}
-#interval .interval-option input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
-#interval .interval-option:focus-within{outline:2px solid #d5a7ff;outline-offset:2px}
-#interval .interval-radio-mark{width:17px;height:17px;flex:none;border:1px solid #cbb0e6;border-radius:50%}
-#interval input:checked~.interval-radio-mark{background:#a46bdf;box-shadow:inset 0 0 0 3px #291b39}
-#interval #defaultCustomWrap{margin:0 0 12px;min-height:52px}
-#interval #defaultCustomInterval{font-size:16px;width:42%;min-width:0}
-#interval .primary,#interval .secondary{margin-top:10px}
-@media(max-height:700px){#settings:not([hidden]){gap:9px;padding-top:8px}#settings .setting{min-height:60px;padding:7px 10px}}
-@media(max-height:540px){#settings .setting{min-height:54px}#settings .setting .settings-icon{max-width:38px}}
-/* Build 28: clean settings background, no decorative bottom artwork. */
-#settings:not([hidden]){background:none;padding-bottom:12px}
-#settings:before,#settings:after{content:none!important;display:none!important}
-
-/* Build 29 — approved Service Guide. All styling scoped to the new screens. */
-.guide-screen[hidden],.guide-screen [hidden]{display:none!important}
-.guide-screen{padding:7px 0 15px;min-width:0}
-#guide:not([hidden]){display:flex;flex-direction:column;gap:8px;min-height:0}
-.guide-vehicle{position:relative;min-height:clamp(94px,15vh,135px);border:1px solid #9770b7;border-radius:17px;overflow:hidden;isolation:isolate;display:flex;align-items:center;padding:12px;background:radial-gradient(ellipse at 70% 65%,#66349a77,transparent 68%),linear-gradient(145deg,#39234c,#170e25);box-shadow:inset 0 1px 3px #d5b3f53a}
-.guide-vehicle-info{position:relative;z-index:1;max-width:65%;text-shadow:0 2px 6px #100a19}
-.guide-vehicle-info small{color:#d6c1ed;font-size:12px}
-.guide-vehicle-info h2{font-size:clamp(17px,5vw,25px);line-height:1.15;margin:5px 0}
-.guide-vehicle-info p{font-size:clamp(11px,3vw,13px);color:#e2d5ee}
-.guide-car-art{position:absolute;right:-3%;bottom:0;width:58%;height:100%;object-fit:contain;mix-blend-mode:lighten;mask-image:radial-gradient(ellipse 75% 75% at center,#000 52%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 75% 75% at center,#000 52%,transparent 100%)}
-.guide-setup{display:block;background:#51316d;border:1px solid #ac7cce;border-radius:10px;padding:7px 10px;margin-top:8px;font-size:12px}
-.guide-categories{display:flex;flex-direction:column;gap:7px}
-.guide-category,.guide-card{border:1px solid #806197;border-radius:13px;background:linear-gradient(145deg,#2c2138,#15101f);box-shadow:inset 0 1px 2px #c7a6eb22;overflow:hidden}
-.guide-category{position:relative;isolation:isolate;display:flex;align-items:center;text-align:left;width:100%;padding:7px 10px;gap:10px;min-height:clamp(51px,7.3vh,70px)}
-.guide-category:after{content:"";position:absolute;inset:0 0 0 56%;z-index:-1;background:linear-gradient(90deg,#211729,transparent),var(--guide-art) center/cover no-repeat;opacity:.35}
-.guide-icon{width:37px;height:37px;display:grid;place-items:center;flex:none;border:1px solid #9265b288;border-radius:11px;background:radial-gradient(ellipse at 50% 105%,#773ac18c,transparent 75%),#241932;color:#ead8ff}
-.guide-icon .ico{width:24px;height:24px}
-.guide-label{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
-.guide-label strong{font-size:clamp(13px,3.8vw,16px);font-weight:600;line-height:1.15}
-.guide-label small{font-size:clamp(10px,2.95vw,12px);color:#c8bbd7;line-height:1.25}
-.guide-chevron{font-size:22px;line-height:1;color:#e4cef6;flex:none}
-.guide-note{display:flex;gap:7px;align-items:center;padding:9px 10px;border:1px solid #6c507e;border-radius:11px;background:#1d1628;color:#cfc1df;font-size:12px;line-height:1.4;margin:0 0 8px}
-.guide-note .ico{width:17px;height:17px}
-.guide-context{font-size:12px;color:#c4b5d5;text-align:center;margin:0 0 12px}
-.guide-content{display:flex;flex-direction:column;gap:9px;min-width:0}
-.guide-content .guide-note{margin:0}
-.guide-row{display:flex;align-items:center;gap:10px;padding:10px;min-height:58px;cursor:pointer;list-style:none}
-.guide-row::-webkit-details-marker{display:none}
-.guide-card[open] .guide-chevron{transform:rotate(90deg)}
-.guide-expanded{border-top:1px solid #6b537d55;padding:12px;font-size:14px;line-height:1.5;color:#e0d7e9}
-.guide-expanded p{margin:0 0 8px}
-.guide-steps{padding-left:20px;margin:0 0 10px}
-.guide-steps li{padding:3px 0}
-.guide-source{font-size:12px;color:#d5b2ff;display:block;padding:7px 2px;overflow-wrap:anywhere;text-underline-offset:3px}
-.guide-search{width:100%;min-height:41px;border:1px solid #806197;border-radius:13px;background:#1e1729;color:#fff;padding:9px 12px;font-size:16px}
-.guide-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
-.guide-tab{flex:none;padding:8px 10px;border:1px solid #6d527f;border-radius:10px;background:#1c1526;font-size:12px;color:#e2d4f1}
-.guide-tab.selected{background:linear-gradient(145deg,#7547a1,#3a2057);border-color:#bf8cf1}
-.guide-list{display:flex;flex-direction:column;gap:8px}
-.guide-empty{padding:20px;text-align:center;color:#c7bad6}
-.guide-detail-hero{height:clamp(95px,17vh,155px);background-position:center;background-size:cover;border-radius:15px;display:flex;flex-direction:column;justify-content:end;padding:12px;overflow:hidden;text-shadow:0 2px 7px #000;background-color:#1b1128}
-.guide-detail-hero strong{font-size:23px}
-.guide-detail-hero small{font-size:13px;color:#e8daff}
-.guide-spec-art{padding:0;align-items:center;justify-content:center}
-.guide-spec-art img{height:100%;max-width:100%;object-fit:contain;mix-blend-mode:lighten}
-.guide-spec-table,.guide-interval-banner{border:1px solid #8463a0;border-radius:14px;background:linear-gradient(140deg,#2a2039,#17111e);overflow:hidden}
-.guide-spec-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:11px;border-bottom:1px solid #79618a44;font-size:13px}
-.guide-spec-row:last-child{border-bottom:0}
-.guide-spec-row strong{font-weight:550;overflow-wrap:anywhere}
-.guide-spec-row span{color:#c6bbd4}
-.guide-interval-banner{padding:14px;display:flex;flex-direction:column;gap:5px}
-.guide-interval-banner strong{font-size:23px}
-.guide-interval-banner small{color:#d4c3e4;font-size:12px}
-.shell>.nav button[data-go="guide"]{font-size:clamp(8px,2.6vw,12px);letter-spacing:-.3px;white-space:nowrap}
-@media(max-height:700px){.guide-category{min-height:49px;gap:8px;padding:5px 9px}.guide-icon{width:33px;height:33px}.guide-icon .ico{width:21px;height:21px}.guide-categories{gap:5px}#guide:not([hidden]){gap:6px}.guide-vehicle{min-height:91px}}
-/* Build 30: interactive fuse reference */
-.fuse-location,.fuse-panel{padding:12px}
-.fuse-location h3,.fuse-panel h3{margin:0 0 8px;font-size:17px}
-.fuse-location p,.fuse-panel p{font-size:12px;line-height:1.4;margin:6px 0}
-.fuse-map{width:100%;height:auto;max-height:210px}
-.fuse-grid{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:2px;background:#110d18;border:1px solid #6b517d;border-radius:9px;padding:5px;margin:10px 0}
-.fuse-cell{border:1px solid #bba8c755;border-radius:4px;background:var(--fuse-color);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:42px;padding:2px 0;color:#fff;line-height:1.1}
-.fuse-cell strong{font-size:11px}.fuse-cell small{font-size:9px}.fuse-cell.selected{outline:2px solid #e4c3ff;z-index:1}
-.fuse-selected{min-height:38px;padding:8px;background:#31213e;border-radius:8px}
-.fuse-table-row{display:grid;grid-template-columns:30px 45px minmax(0,1fr);gap:7px;padding:10px;border-bottom:1px solid #72578755;font-size:12px}
-.fuse-link{padding:14px;border:1px solid #8e68b0;border-radius:12px;background:#261a34}
-.ipdm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,60px));justify-content:center;gap:4px;padding:8px;background:#100c17;border-radius:10px}.ipdm-grid .fuse-cell{min-height:34px}
-/* Build 31: searchable diagnostic library and larger fuse block maps */
-.guide-dtc-count{font-size:12px;color:#cbb6df;padding:2px 4px;line-height:1.45}
-.guide-dtc-scope{font-weight:600;color:#d9b8ff}
-.fuse-block2{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;padding:7px;background:#120d1b;border:1px solid #6f5784;border-radius:10px;margin:9px 0}
-.fuse-block2 .fuse-cell{min-height:44px}
-.fuse-grid .fuse-cell{min-height:44px}
-/* Build 35: Russia-first reference cards. */
-.ru-part-actions{display:grid;gap:8px;margin-top:8px}
-.ru-part-actions .secondary{font-size:13px;min-height:40px;margin:0;padding:7px;overflow-wrap:anywhere}
-.ru-stores{display:flex;flex-wrap:wrap;gap:6px}
-.ru-stores .guide-source{display:inline-flex;align-items:center;padding:8px 11px;background:#281a38;border:1px solid #795797;border-radius:9px;text-decoration:none}
-</style><style id="liquid">
-:root{--pane:linear-gradient(145deg,#f3eaff38,#c9bcff14 36%,#afa0ef1c 68%,#d7adff46);--rim:inset 0 1px 1px #fff9,inset 0 -1px 2px #c493ff77,inset 0 0 14px #ebddff15,0 6px 16px #08032045;--violet:#debfff}
-body .shell{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif,sans-serif;background:
- url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 880' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='a' x='-60%25' y='-60%25' width='220%25' height='220%25'%3E%3CfeGaussianBlur stdDeviation='17'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='4'/%3E%3C/filter%3E%3Cpath id='p' d='M-50 810 Q80 670 170 654 T465 343 M-45 337 C295 302 173 98 447 -55 M40 939 C227 740 374 847 450 707'/%3E%3C/defs%3E%3Cg fill='none'%3E%3Cuse href='%23p' stroke='%238250ef' stroke-width='48' opacity='.6' filter='url(%23a)'/%3E%3Cuse href='%23p' stroke='%23dfadff' stroke-width='6' opacity='.65' filter='url(%23b)'/%3E%3Cuse href='%23p' stroke='%23fff' opacity='.35'/%3E%3C/g%3E%3C/svg%3E") center/100% 100%,radial-gradient(ellipse at 98% 22%,#392860,transparent 58%),linear-gradient(160deg,#080611,#16122b 64%,#27184c)!important}
-body .shell>main{background:transparent!important;overflow-y:auto!important;scroll-padding-bottom:16px}
-body:not(.nav-hidden):not(.keyboard-open) .shell>main{margin-bottom:calc(var(--dock-height,60px) + 18px + var(--dock-safe-bottom))!important}
-body .shell>.nav,.shell :is(.record,.setting,.catalog-card,.guide-card,.guide-category,.guide-vehicle,.interval-option,.guide-search,.field,.secondary,.about-cover),#home #latest>.data,#glassPrompt{
- background:var(--pane)!important;border:1px solid #e8ddff50!important;box-shadow:var(--rim)!important;border-radius:22px!important;color:white;-webkit-backdrop-filter:blur(19px);backdrop-filter:blur(19px)}
-body .shell>.nav{left:4%!important;right:4%!important;bottom:calc(8px + var(--dock-safe-bottom))!important;width:auto!important;padding:4px!important;border-radius:40px!important;grid-template-columns:repeat(5,1fr)!important;grid-template-rows:48px!important}
-body .shell>.nav button{font-size:0!important;gap:0!important;height:48px!important;min-height:44px!important;padding:0!important;background:none!important;color:white!important}
-body .shell>.nav button span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
-body .shell>.nav button.active span{background:#e8cfff38;box-shadow:var(--rim)}
-body .shell>.nav button[data-go=add] span,.shell button.primary,#glassPrompt .accept{background:linear-gradient(158deg,#e4caff,#b17aff 65%,#c2aaff)!important;box-shadow:var(--rim)!important;color:#15082a!important;border-radius:40px!important;border:0!important}
-body .shell>.nav button::before,body .shell>.nav button::after,#settings:after,#settings .setting:after,#settings .setting:before,.guide-category:after,.guide-category:before,#add .oilmark,#add>h2,.interval-art,#home .heading,#home>.primary{display:none!important}
-.shell>header{background:transparent!important;border:0!important;box-shadow:none!important}
-body .shell header #headerTitle{font:bold clamp(18px,5.6vw,26px)/1.1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;white-space:normal}
-body.home-locked .shell>header.home-header{height:60px!important;flex:0 0 60px!important;display:block!important;padding:12px 5%!important}
-#brand img{display:none}
-#brand:after{content:"INFINITI Oil Journal";font:500 17px -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:white}
-body.home-locked .shell main #home{display:flex!important;flex-direction:column;gap:10px;height:auto!important;flex:none!important;overflow:visible;padding:0 0 12px}
-body.home-locked #home .hero{display:flex!important;align-items:end;position:relative;flex:none;width:100%;height:clamp(170px,35dvh,350px)!important;max-height:none!important;margin:0;background:linear-gradient(transparent 65%,#080419ed),var(--vehicle,url(art/settings.webp)) center/contain no-repeat,#070510!important;padding:16px;border-radius:26px;box-shadow:var(--rim)}
-#home .hero strong{z-index:1;font-size:clamp(18px,5vw,25px)}
-body.home-locked #home #latest{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:none;border:none;padding:0;margin:0;box-shadow:none}
-body.home-locked #home #latest .data{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;height:auto;gap:4px;padding:14px 10px;margin:0;min-width:0}
-#latest .data>.ico,#latest .value-capsule .ico{display:none}
-body.home-locked #home #latest .data .data-label{font:500 13px -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#eee9ff}
-body.home-locked #home #latest .value-row .value-capsule{width:auto;min-height:0;padding:0;background:none;border:none;box-shadow:none;font:bold clamp(15px,4.2vw,21px) -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:white;max-width:100%;white-space:normal}
-body.home-locked #home #latest .data.accent{order:-1;grid-column:1/-1;padding:16px 18px;background:linear-gradient(145deg,#dabaff6b,#e0cdff12,#ba8aff66)!important}
-body.home-locked #home #latest .accent .value-capsule{font-size:clamp(26px,8vw,40px)}
-#latest .oil-data{grid-column:1/-1;overflow-wrap:anywhere}
-#home .hero:before{content:"Главная";font:bold 30px -apple-system,BlinkMacSystemFont,Arial,sans-serif;padding:12px;background:linear-gradient(#080419a8,transparent 38%)}
-#guideCategories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-#guideCategories .guide-category{padding:9px;min-height:70px;gap:7px;overflow-wrap:anywhere;hyphens:auto}
-#guideCategories .guide-icon{width:24px;height:26px;background:none;border:none}
-#guideCategories .guide-icon svg{width:23px}
-#guideCategories .guide-label strong{font-size:clamp(12px,3.3vw,16px)}
-#guideCategories :is(small,.guide-chevron){display:none}
-@media(max-width:365px){#guideCategories .guide-category{flex-direction:column;text-align:center}}
-.shell .guide-card{background:linear-gradient(135deg,#312745ef,#19172ddd)!important;backdrop-filter:none;-webkit-backdrop-filter:none}
-#settings .setting{margin-bottom:12px;min-height:74px}
-#entryForm .field{padding:14px;min-height:76px;margin:12px 0}
-#records{border-left:1px solid #e0c5ff88;margin-left:6px;padding-left:14px}
-#records .record{margin-bottom:14px}
-.shell .interval-option:has(:checked),.shell .catalog-card.selected{outline:2px solid #debfff;box-shadow:0 0 18px #aa67ffd9,var(--rim)!important}
-#glassPrompt{background:linear-gradient(150deg,#463a63ef,#19142beb)!important;width:min(94%,450px);padding:24px;margin:auto auto max(16px,env(safe-area-inset-bottom));overflow-wrap:anywhere}
-#glassPrompt::backdrop{background:#08051880;backdrop-filter:blur(8px)}
-#glassPrompt button{width:100%;padding:14px;border:0;border-radius:32px;margin-top:10px;background:#ffffff20;color:white}
-#glassPrompt button.remove{background:#b91c3c}
-#glassPrompt h2{margin-top:0;font-size:24px}
-@media(prefers-reduced-motion:no-preference){.screen:not([hidden]),#glassPrompt[open]{animation:glassIn .22s ease-out}button:active{scale:.98}@keyframes glassIn{from{opacity:.5;translate:0 5px}}}
-
-body.home-locked #home .hero{mask-image:none;-webkit-mask-image:none}
-body.home-locked #home .hero:after{display:none}
-body.home-locked #home .hero:before{color:white;opacity:1}
-body.home-locked #home>.primary{display:flex!important}
-body.home-locked #home #latest .value-content{white-space:normal;overflow-wrap:anywhere}
-body.home-locked #home #latest .data.accent{flex-direction:row;align-items:center;justify-content:flex-start;gap:15px}
-body.home-locked #home #latest .accent>.ico{display:block;width:34px;height:40px;flex:none;color:white}
-#home .next-block{min-width:0;display:grid;gap:5px}
-#entryForm .field{height:auto;max-height:none;gap:8px}
-.shell .guide-expanded,.shell .guide-note{background:#100d20b0}
-#backup:before{content:"";display:block;width:92px;height:108px;border-radius:20px;margin:26px auto;background:linear-gradient(140deg,#d9bcff88,#7851b672),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 108'%3E%3Cpath d='M20 38H70M20 54H70M20 70H50' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E");box-shadow:var(--rim)}
-#backup .info{text-align:center}
-</style></head><body><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="display:none"><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5c-3-3-7-3-10-2v16c4-1 7-1 10 2 3-3 6-3 10-2V3c-3-1-7-1-10 2Zm0 0v16"/></symbol>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0b0910"><title>INFINITI Oil Journal</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="glass.css"></head><body><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="display:none"><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5c-3-3-7-3-10-2v16c4-1 7-1 10 2 3-3 6-3 10-2V3c-3-1-7-1-10 2Zm0 0v16"/></symbol>
 <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14 4a6 6 0 0 0-7 8L2.8 17a3 3 0 0 0 4.2 4.2L12 16a6 6 0 0 0 8-7l-4 4-4-4 4-4Z"/></symbol>
 <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3Zm0 6v5m0 3v1"/></symbol>
 <symbol id="i-specs" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h10M7 12h10M7 16h6"/></symbol>
-<symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 14-2l1 6M19 16a8 8 0 0 1-14 2l-1-6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></symbol><symbol id="i-add-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7h.01"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 0-4h-1a2 2 0 0 1 0-4h5a3 3 0 0 0 3-3c0-4-4-7-9-7Z M7 9h.01M11 6h.01M16 8h.01M6 14h.01"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3z"/></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="m4 10 2-5h12l2 5M3 11l1-1h16l1 1v7H3zM5 18v2M19 18v2M6 14h2M16 14h2"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="m10 2 4 0 1 3 3 1 3-1 2 4-2 2v3l2 2-2 4-3-1-3 1-1 2h-4l-1-2-3-1-3 1-2-4 2-2v-3L1 9l2-4 3 1 3-1z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-engine" viewBox="0 0 24 24"><path d="M8 5h8M12 5v3M5 8h13l2 3h2v7h-3l-2 2H8l-3-4H2V9h3ZM2 12H1M1 9v7"/></symbol>
+<symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 14-2l1 6M19 16a8 8 0 0 1-14 2l-1-6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></symbol><symbol id="i-add-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7h.01"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 0-4h-1a2 2 0 0 1 0-4h5a3 3 0 0 0 3-3c0-4-4-7-9-7Z M7 9h.01M11 6h.01M16 8h.01M6 14h.01"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3z"/></symbol><symbol id="i-history" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 5v7l5 3"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="m4 10 2-5h12l2 5M3 11l1-1h16l1 1v7H3zM5 18v2M19 18v2M6 14h2M16 14h2"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="m10 2 4 0 1 3 3 1 3-1 2 4-2 2v3l2 2-2 4-3-1-3 1-1 2h-4l-1-2-3-1-3 1-2-4 2-2v-3L1 9l2-4 3 1 3-1z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-engine" viewBox="0 0 24 24"><path d="M8 5h8M12 5v3M5 8h13l2 3h2v7h-3l-2 2H8l-3-4H2V9h3ZM2 12H1M1 9v7"/></symbol>
 <symbol id="i-drive" viewBox="0 0 24 24"><rect x="3" y="2" width="4" height="6" rx="1"/><rect x="17" y="2" width="4" height="6" rx="1"/><rect x="3" y="16" width="4" height="6" rx="1"/><rect x="17" y="16" width="4" height="6" rx="1"/><path d="M7 5h10M7 19h10M12 5v14"/><circle cx="12" cy="12" r="2"/></symbol>
 <symbol id="i-plate" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 14l2-4 2 4M7 12.5h2M13 10h2v4M18 10h2l-2 4"/></symbol>
 <symbol id="i-vin" viewBox="0 0 24 24"><path d="M3 4v16h18V4M6 5v12M9 5v12M13 5v12M15 5v12M19 5v12"/></symbol>
 <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4a1 1 0 0 1 1 1v11H2V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></symbol>
 <symbol id="i-photo" viewBox="0 0 24 24"><rect x="2" y="2" width="18" height="18" rx="3"/><circle cx="7" cy="7" r="1.5"/><path d="m3 16 6-6 4 4 3-3M18 15v8m-4-4h8"/></symbol>
-<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2C8 8 4 12 4 16a8 8 0 0 0 16 0c0-4-4-8-8-14Z M8 16a4 4 0 0 0 4 4"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M7 14h2M12 14h2M7 17h2"/></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3 19a10 10 0 1 1 18 0M12 5v3M5 10l2 2M19 10l-2 2M12 16l5-6"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V3h15l-3 5 3 5H4"/></symbol><symbol id="i-oil" viewBox="0 0 28 24"><path d="M7 9h11l6-3 3 2-7 9H8l-1-8ZM7 9 2 6 1 7v5l6 3M10 9V5h5v4M9 5h7M25 14c-1.6 2-2.2 3-2.2 4.1a2.2 2.2 0 0 0 4.4 0c0-1.1-.6-2.1-2.2-4.1Z"/></symbol><symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/></symbol></svg><div class="shell"><header class="home-header"><button class="iconbtn" id="backBtn" aria-label="Назад" hidden></button><div id="brand"><img src="art/brand.webp" alt="INFINITI Oil Journal"></div><div id="headerTitle"></div><div id="rightSpacer"></div></header><main>
-<section class="screen" id="home"><div class="hero"><strong id="vehicleTitle"></strong></div><div class="heading"><span class="symbol" data-icon="drop"></span><div><h1>Замена масла (ДВС)</h1><p class="muted" id="carLabel">Текущая запись</p></div></div><div class="panel" id="latest"></div><button class="primary" data-go="add"><span data-icon="plus"></span>Добавить замену</button><div class="pwa-actions" id="pwaActions"><button class="pwa-action" id="installApp" hidden><span data-icon="install"></span>Установить приложение</button><button class="pwa-action update" id="updateApp" hidden><span data-icon="refresh"></span>Обновить приложение</button></div></section>
-<section class="screen" id="add" hidden><h1 class="page-title" id="formTitle">Новая замена</h1><div class="oilmark" data-icon="oil"></div><h2 style="text-align:center">Замена масла (ДВС)</h2><form id="entryForm"><label class="field"><span><svg class="ico"><use href="#i-calendar" xlink:href="#i-calendar"/></svg>Дата замены</span><div class="date-wrap"><span id="dateDisplay"></span><input id="date" type="date" required aria-label="Дата замены"></div></label><label class="field"><span><svg class="ico"><use href="#i-gauge" xlink:href="#i-gauge"/></svg>Пробег при замене</span><div class="mileage-wrap"><input id="mileage" aria-label="Пробег при замене, км" type="number" min="0" max="99999999" step="1" inputmode="numeric" placeholder="—" required><span class="unit" aria-hidden="true">км</span></div></label><div class="field compact-interval"><span><svg class="ico"><use href="#i-flag" xlink:href="#i-flag"/></svg>Следующая замена</span><div class="interval-side"><div class="interval-picker"><select id="intervalChoice" aria-label="Интервал следующей замены"><option value="5000">Через 5 000 км</option><option value="6000" selected>Через 6 000 км</option><option value="7000">Через 7 000 км</option><option value="8000">Через 8 000 км</option><option value="10000">Через 10 000 км</option><option value="custom">Свой интервал</option></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="mileage-wrap" id="customWrap" hidden><input id="customInterval" type="number" min="1" max="99999999" step="1" inputmode="numeric" placeholder="Интервал" aria-label="Свой интервал, км" disabled><span class="unit">км</span></div><div class="next-preview"><svg class="ico" aria-hidden="true"><use href="#i-gauge" xlink:href="#i-gauge"/></svg><output id="nextDisplay" aria-live="polite">— км</output></div></div></div><label class="field oil-field"><span><svg class="ico" aria-hidden="true"><use href="#i-oil" xlink:href="#i-oil"/></svg>Название масла</span><input id="oilName" type="text" maxlength="120" autocomplete="off" placeholder="Например, Motul 8100 X-cess 5W-40" aria-label="Название масла (необязательно)"></label><p class="notice" id="formError" role="alert"></p><button class="primary" type="submit"><span data-icon="check"></span>Сохранить</button><button class="secondary" type="button" data-go="home">Отмена</button><button class="secondary danger hidden" type="button" id="deleteEntry">Удалить запись</button></form></section>
-<section class="screen" id="history" hidden><h1 class="page-title">История замен</h1><div id="records"></div><button class="secondary" data-go="backup"><span data-icon="db"></span>Экспорт / Резервная копия</button></section>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2C8 8 4 12 4 16a8 8 0 0 0 16 0c0-4-4-8-8-14Z M8 16a4 4 0 0 0 4 4"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M7 14h2M12 14h2M7 17h2"/></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3 19a10 10 0 1 1 18 0M12 5v3M5 10l2 2M19 10l-2 2M12 16l5-6"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V3h15l-3 5 3 5H4"/></symbol><symbol id="i-oil" viewBox="0 0 28 24"><path d="M7 9h11l6-3 3 2-7 9H8l-1-8ZM7 9 2 6 1 7v5l6 3M10 9V5h5v4M9 5h7M25 14c-1.6 2-2.2 3-2.2 4.1a2.2 2.2 0 0 0 4.4 0c0-1.1-.6-2.1-2.2-4.1Z"/></symbol><symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/></symbol></svg><div class="shell"><header><button id="backBtn" aria-label="Назад" hidden></button><span>INFINITI Oil Journal</span><h1 id="headerTitle"></h1></header>
+<main>
+<section class="screen" id="home">
+<div class="landscape"><span>INFINITI Oil Journal</span><h1>Главная</h1><strong id="vehicleTitle"></strong></div>
+<div id="latest">
+<div class="glass upcoming"><span data-icon="drop"></span><div>Следующая замена<strong id="due"></strong></div></div>
+<div class="glass metric"><span data-icon="history"></span>Последняя замена<strong id="previous"></strong></div>
+<div class="glass metric"><span data-icon="refresh"></span>Интервал<strong id="gap"></strong></div>
+</div></section>
+<section class="screen" id="add" hidden><h1 class="page-title" id="formTitle">Новая замена</h1><form id="entryForm"><div class="glass editor"><label class="field"><span><svg class="ico"><use href="#i-calendar" xlink:href="#i-calendar"/></svg>Дата</span><div class="date-wrap"><span id="dateDisplay"></span><input id="date" type="date" required aria-label="Дата замены"></div></label><label class="field"><span><svg class="ico"><use href="#i-gauge" xlink:href="#i-gauge"/></svg>Пробег</span><div class="mileage-wrap"><input id="mileage" aria-label="Пробег при замене, км" type="number" min="0" max="99999999" step="1" inputmode="numeric" placeholder="—" required><span class="unit" aria-hidden="true">км</span></div></label><div class="field compact-interval"><span><svg class="ico"><use href="#i-flag" xlink:href="#i-flag"/></svg>Интервал</span><div class="interval-side"><div class="interval-picker"><select id="intervalChoice" aria-label="Интервал следующей замены"><option value="5000">5 000 км</option><option value="6000" selected>6 000 км</option><option value="7000">7 000 км</option><option value="8000">8 000 км</option><option value="10000">10 000 км</option><option value="custom">Свой интервал</option></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="mileage-wrap" id="customWrap" hidden><input id="customInterval" type="number" min="1" max="99999999" step="1" inputmode="numeric" placeholder="Интервал" aria-label="Свой интервал, км" disabled><span class="unit">км</span></div><div class="next-preview"><svg class="ico" aria-hidden="true"><use href="#i-gauge" xlink:href="#i-gauge"/></svg><output id="nextDisplay" aria-live="polite">— км</output></div></div></div><label class="field oil-field"><span><svg class="ico" aria-hidden="true"><use href="#i-oil" xlink:href="#i-oil"/></svg>Масло</span><input id="oilName" type="text" maxlength="120" autocomplete="off" placeholder="Например, Motul 8100 X-cess 5W-40" aria-label="Название масла (необязательно)"></label></div><p class="notice" id="formError" role="alert"></p><button class="primary" type="submit"><span data-icon="check"></span>Сохранить</button><button class="secondary" type="button" data-go="home">Отмена</button><button class="secondary danger hidden" type="button" id="deleteEntry">Удалить запись</button></form></section>
+<section class="screen" id="history" hidden><div id="records"></div><button class="primary" data-go="backup"><span data-icon="install"></span>Экспорт</button></section>
 <section class="screen" id="car" hidden><h1 class="page-title">Мой Infiniti</h1>
-<div class="garage-brand"><img id="garageBrandImg" alt="INFINITI"></div>
+<div hidden class="garage-brand"><img id="garageBrandImg" alt="INFINITI"></div>
 <div id="garageProfile"><div class="garage-photo"><div class="car-art" id="garageArt" role="img" aria-label="Иллюстрация автомобиля"></div></div><div class="garage-identity"><h2 id="garageName">Ваш Infiniti</h2><p id="garageSubtitle">Выберите автомобиль</p></div><div id="garageBadges" class="garage-badges"></div><div class="garage-actions"><button type="button" class="primary" id="changeCar"><span data-icon="car"></span>Изменить автомобиль <span class="garage-arrow" aria-hidden="true">›</span></button><button class="primary" type="submit" form="carForm" id="carSave" hidden><span data-icon="check"></span>Сохранить изменения</button></div><form id="carForm">
 <input id="model" type="hidden">
 <label class="field"><span><span class="car-field-icon" data-icon="calendar"></span>Год выпуска</span><input id="year" inputmode="numeric" type="number" min="1989" max="2100" step="1" placeholder="Не указан"></label>
@@ -1239,7 +30,7 @@ body.home-locked #home #latest .accent>.ico{display:block;width:34px;height:40px
 <label class="field"><span><span class="car-field-icon" data-icon="vin"></span>VIN</span><input id="vin" placeholder="Не указан" maxlength="17" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
 </form></div>
 <div id="garageWizard" hidden><div id="wizardBody"></div><button type="button" class="primary" id="wizardContinue" hidden>Продолжить</button></div></section>
-<section class="screen guide-screen" id="guide" hidden><div id="guideVehicle" class="guide-vehicle"></div><div id="guideCategories" class="guide-categories"></div><div class="guide-note"><span data-icon="info"></span><span id="guideCoverage"></span></div></section>
+<section class="screen guide-screen" id="guide" hidden><div id="guideVehicle" class="guide-vehicle"></div><div id="guideCategories" class="guide-categories"></div><div class="coverage"><details><summary>О данных справочника</summary><span id="guideCoverage"></span></details></div></section>
 <section class="screen guide-screen guide-detail" id="guide-parts" hidden><p class="guide-context"></p><div class="guide-content"></div></section>
 <section class="screen guide-screen guide-detail" id="guide-fluids" hidden><p class="guide-context"></p><div class="guide-content"></div></section>
 <section class="screen guide-screen guide-detail" id="guide-maintenance" hidden><p class="guide-context"></p><div class="guide-content"></div></section>
@@ -1249,25 +40,25 @@ body.home-locked #home #latest .accent>.ico{display:block;width:34px;height:40px
 <section class="screen guide-screen guide-detail" id="guide-specs" hidden><p class="guide-context"></p><div class="guide-content"></div></section>
 <section class="screen guide-screen guide-detail" id="guide-fuses" hidden><p class="guide-context"></p><div class="guide-content"></div></section>
 <section class="screen" id="settings" hidden><h1 class="page-title">Настройки</h1>
-<button type="button" class="setting" data-go="car"><span class="settings-icon" data-icon="car"></span><span class="details"><strong >Мой Infiniti</strong><small class="muted" id="settingsCar">Указать автомобиль</small></span><span class="settings-chevron" aria-hidden="true">›</span></button>
-<button type="button" class="setting" data-go="interval"><span class="settings-icon" data-icon="gauge"></span><span class="details"><strong >Интервал замены</strong><small class="muted" id="settingsIntervalLabel">По умолчанию: 6 000 км</small></span><span class="settings-chevron" aria-hidden="true">›</span></button>
-<button type="button" class="setting" data-go="backup"><span class="settings-icon" data-icon="db"></span><span class="details"><strong >Резервная копия</strong><small class="muted">Сохранение и восстановление</small></span><span class="settings-chevron" aria-hidden="true">›</span></button>
-<button type="button" class="setting" id="settingsUpdate"><span class="settings-icon" data-icon="install"></span><span class="details"><strong id="settingsUpdateTitle">Проверить обновления</strong><small class="muted" id="settingsUpdateStatus">Build 37</small></span><span class="settings-chevron" aria-hidden="true">›</span></button>
-<button type="button" class="setting" data-go="about"><span class="settings-icon" data-icon="info"></span><span class="details"><strong >О приложении</strong><small class="muted" id="settingsVersion">Версия 0.1.0</small></span><span class="settings-chevron" aria-hidden="true">›</span></button>
+<button type="button" class="setting glass" data-go="car"><span class="settings-icon" data-icon="car"></span><span class="details"><strong >Мой Infiniti</strong><small class="muted" id="settingsCar">Указать автомобиль</small></span><span class="settings-chevron" aria-hidden="true">›</span></button>
+<button type="button" class="setting glass" data-go="interval"><span class="settings-icon" data-icon="oil"></span><span class="details"><strong >Интервал замены</strong><small class="muted" id="settingsIntervalLabel">По умолчанию: 6 000 км</small></span><span class="settings-chevron" aria-hidden="true">›</span></button>
+<button type="button" class="setting glass" data-go="backup"><span class="settings-icon" data-icon="db"></span><span class="details"><strong >Резервная копия</strong><small class="muted">Сохранение и восстановление</small></span><span class="settings-chevron" aria-hidden="true">›</span></button>
+<button type="button" class="setting glass" id="settingsUpdate"><span class="settings-icon" data-icon="refresh"></span><span class="details"><strong id="settingsUpdateTitle">Проверить обновления</strong><small class="muted" id="settingsUpdateStatus">Build 38</small></span><span class="settings-chevron" aria-hidden="true">›</span></button>
+<button type="button" class="setting glass" data-go="about"><span class="settings-icon" data-icon="info"></span><span class="details"><strong >О приложении</strong><small class="muted" id="settingsVersion">Версия 0.1.0</small></span><span class="settings-chevron" aria-hidden="true">›</span></button>
 </section>
-<section class="screen" id="interval" hidden><h1 class="page-title">Интервал замены</h1><div class="interval-art" aria-hidden="true"></div><h2 class="interval-heading">Интервал по умолчанию</h2><p class="info">Выберите пробег между заменами масла. Значение будет подставляться в новые записи. Уже сохранённые замены не изменятся.</p>
+<section class="screen" id="interval" hidden><h1 class="page-title">Интервал замены</h1><h2 class="interval-heading">Интервал по умолчанию</h2><p class="info">Выберите пробег между заменами масла. Значение будет подставляться в новые записи. Уже сохранённые замены не изменятся.</p>
 <form id="intervalSettingsForm"><div class="interval-options" id="defaultIntervalOptions" role="radiogroup" aria-label="Интервал по умолчанию"></div><label class="field" id="defaultCustomWrap" hidden><span>Свой интервал, км</span><input id="defaultCustomInterval" type="number" inputmode="numeric" min="1" max="99999999" step="1" aria-label="Свой интервал, км" disabled></label><button class="primary" type="submit"><span data-icon="check"></span>Сохранить</button><button class="secondary" type="button" data-go="settings">Отмена</button></form></section>
-<section class="screen" id="backup" hidden><h1 class="page-title">Резервная копия</h1><p class="info">Записи хранятся на этом устройстве. Скачайте резервную копию перед очисткой браузера или переносом на другой телефон.</p><button class="primary" id="export">Скачать копию</button><button class="secondary" id="importBtn">Восстановить из файла</button><input class="hidden" id="importFile" type="file" accept=".json,application/json"><p class="notice" id="backupMsg" role="status"></p></section>
+<section class="screen" id="backup" hidden><div class="document glass" data-icon="db"></div><h1 class="page-title">Резервная копия</h1><p class="info">Записи хранятся на этом устройстве. Скачайте резервную копию перед очисткой браузера или переносом на другой телефон.</p><button class="primary" id="export">Скачать копию</button><button class="secondary" id="importBtn">Восстановить из файла</button><input class="hidden" id="importFile" type="file" accept=".json,application/json"><p class="notice" id="backupMsg" role="status"></p></section>
 <section class="screen" id="about" hidden><h1 class="page-title">О приложении</h1><div class="about-cover">
 <h2>INFINITI Oil Journal</h2>
-<p>Версия 0.1.0 · Сборка 37</p>
+<p>Версия 0.1.0 · Сборка 38</p>
 </div>
 <div class="about-copy">
 <p>Журнал замены масла для владельцев Infiniti. Пробег и данные о замене вы вносите вручную.</p>
 <p>Приложение не подключается к автомобилю, не отслеживает пробег и не рассчитывает интервал обслуживания.</p>
 </div>
 <details class="artwork-credits"><summary>Иллюстрации автомобилей</summary><p class="info">Серебристые художественные изображения кузовов. Детали могут отличаться от заводских автомобилей.</p></details><details id="viewportDetails"><summary>Диагностика экрана</summary><pre id="viewportReport"></pre></details>
-<p class="about-note">Независимый проект. Не связан с производителем Infiniti.</p></section></main><nav class="nav" aria-label="Основная навигация"><button data-go="home"><span data-icon="home"></span>Главная</button><button data-go="history"><span data-icon="history"></span>История</button><button data-go="add"><span data-icon="plus"></span>Добавить</button><button data-go="guide"><span data-icon="book"></span>Справочник</button><button data-go="settings"><span data-icon="settings"></span>Настройки</button></nav></div><dialog id="glassPrompt" aria-labelledby="promptTitle"><form method="dialog"><h2 id="promptTitle"></h2><p id="promptBody"></p><button value="yes" id="promptYes"></button><button value="no" autofocus id="promptNo">Отмена</button></form></dialog><div class="splash" id="splash" aria-label="Загрузка приложения"><div class="splash-content"><img class="splash-brand" src="art/brand.webp" alt="INFINITI Oil Journal"><p class="splash-description">Учёт замены масла для владельцев Infiniti</p><img class="splash-car" src="art/car.webp" alt=""><div class="load-track"><span></span></div><small>Загрузка приложения...</small></div></div><div id="bottomInsetProbe" aria-hidden="true" style="position:absolute;visibility:hidden;pointer-events:none;width:0;height:env(safe-area-inset-bottom,0px)"></div><div id="toast" class="toast hidden" role="status"></div><div class="pwa-overlay" id="installGuide" hidden><div class="pwa-dialog" role="dialog" aria-modal="true" aria-labelledby="installTitle"><h2 id="installTitle">Установить приложение</h2><p id="installInstructions"></p><button class="primary" id="closeInstall">Понятно</button></div></div>
+<div class="pwa-actions" id="pwaActions"><button class="pwa-action" id="installApp" hidden><span data-icon="install"></span>Установить приложение</button><button class="pwa-action update" id="updateApp" hidden><span data-icon="refresh"></span>Обновить приложение</button></div><p class="about-note">Независимый проект. Не связан с производителем Infiniti.</p></section></main><nav class="nav" aria-label="Основная навигация"><button data-go="home" aria-label="Главная"><span data-icon="home"></span></button><button data-go="history" aria-label="История"><span data-icon="history"></span></button><button data-go="add" aria-label="Добавить"><span data-icon="plus"></span></button><button data-go="guide" aria-label="Справочник"><span data-icon="book"></span></button><button data-go="settings" aria-label="Настройки"><span data-icon="settings"></span></button></nav></div><dialog id="glassPrompt" aria-labelledby="promptTitle"><form method="dialog"><h2 id="promptTitle"></h2><p id="promptBody"></p><button value="yes" id="promptYes"></button><button value="no" autofocus id="promptNo">Отмена</button></form></dialog><div id="splash" class="splash"><b>INFINITI</b>Oil Journal</div><div id="bottomInsetProbe" aria-hidden="true" style="position:absolute;visibility:hidden;pointer-events:none;width:0;height:env(safe-area-inset-bottom,0px)"></div><div id="toast" class="toast hidden" role="status"></div><div class="pwa-overlay" id="installGuide" hidden><div class="pwa-dialog" role="dialog" aria-modal="true" aria-labelledby="installTitle"><h2 id="installTitle">Установить приложение</h2><p id="installInstructions"></p><button class="primary" id="closeInstall">Понятно</button></div></div>
 <script src="catalog/models.js"></script>
 <script src="catalog/service-guide.js"></script>
 <script src="catalog/reference-data.js"></script>
@@ -1294,12 +85,28 @@ body.home-locked #home #latest .accent>.ico{display:block;width:34px;height:40px
 })();
 const $=id=>document.getElementById(id), key='infiniti-oil-journal-v1';const icon=n=>`<svg class="ico" aria-hidden="true"><use href="#i-${n}" xlink:href="#i-${n}"/></svg>`;document.querySelectorAll('[data-icon]').forEach(x=>x.innerHTML=icon(x.dataset.icon));let state={entries:[],car:{model:'',year:''}}, editing=null,timer;const integer=n=>Number.isSafeInteger(n)&&n>=0&&n<=99999999;const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;function cleanLegacyCar(c){const next={...c};delete next.color;if(/^ESQ(?:\s|$)/i.test(next.model)||next.catalogId==='esq'){next.model='';delete next.catalogId;}return next;}function validCarExtras(c){return (c.catalogId===undefined||typeof c.catalogId==='string'&&c.catalogId.length<=80)&&(c.color===undefined||typeof c.color==='string'&&/^#[0-9a-f]{6}$/i.test(c.color))&&['engine','plate','vin','drive'].every(k=>c[k]===undefined||typeof c[k]==='string'&&c[k].length<=({engine:40,plate:20,vin:17,drive:3}[k]))&&(c.drive===undefined||['','AWD','RWD','FWD'].includes(c.drive))&&(c.photo===undefined||c.photo===''||typeof c.photo==='string'&&c.photo.length<=420000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(c.photo))}function validate(s){return s&&(s.defaultInterval===undefined||integer(s.defaultInterval)&&s.defaultInterval>0)&&Array.isArray(s.entries)&&s.entries.length<=10000&&s.car&&typeof s.car.model==='string'&&s.car.model.length<=60&&validCarExtras(s.car)&&(s.car.year===''||integer(s.car.year)&&s.car.year>=1989&&s.car.year<=2100)&&s.entries.every(e=>e&&typeof e.id==='string'&&e.id.length<=100&&validDate(e.date)&&integer(e.mileage)&&integer(e.next)&&e.next>=e.mileage&&(e.oilName===undefined||typeof e.oilName==='string'&&e.oilName.length<=120))&&new Set(s.entries.map(e=>e.id)).size===s.entries.length}try{const raw=localStorage.getItem(key);if(raw){const parsed=JSON.parse(raw);if(validate(parsed)){state={...parsed,car:cleanLegacyCar(parsed.car)};if(JSON.stringify(state.car)!==JSON.stringify(parsed.car)){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}}}else throw Error('Invalid')}}catch(e){setTimeout(()=>notify('Не удалось прочитать сохранённые данные'),100)}function save(candidate){candidate={...candidate,car:cleanLegacyCar(candidate.car)};if(!validate(candidate)){notify('Проверьте введённые данные.');return false}try{localStorage.setItem(key,JSON.stringify(candidate));state=candidate;return true}catch(e){notify('Не удалось сохранить данные. Проверьте настройки браузера.');return false}}function notify(t){$('toast').textContent=t;$('toast').classList.remove('hidden');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.add('hidden'),3500)}const km=n=>n.toLocaleString('ru-RU')+' км',fmt=d=>d.split('-').reverse().join('.'),today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};const ordered=()=>[...state.entries].reverse().sort((a,b)=>b.date.localeCompare(a.date)||b.mileage-a.mileage);function render(){const car=[state.car.model,state.car.year].filter(Boolean).join(' ');const profile=guideProfile();
  $('vehicleTitle').textContent=[profile.name||state.car.model,state.car.year,state.car.drive].filter(Boolean).join(' · ')||'Журнал замены масла';
- $('vehicleTitle').parentElement.style.setProperty('--vehicle',profile.m?'url(art/collection/silver/'+photoKey(profile.m)+'.webp)':'url(art/headlight.webp)');
- $('settingsCar').textContent=car||'Указать автомобиль';$('settingsIntervalLabel').textContent='По умолчанию: '+km(getDefaultInterval());const list=ordered(),e=list[0];const valueIcon=(name)=>name==='calendar'?icon('calendar'):'<svg class="ico value-road" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 2 21M16 3l6 18M12 3v4m0 4v3m0 4v3"/></svg>';const valueCapsule=(name,value,empty,unit=false)=>'<strong class="value-capsule'+(value===null?' value-empty':'')+'">'+valueIcon(name)+'<span class="value-content">'+(value===null?empty:unit?value.toLocaleString('ru-RU')+' <small>км</small>':value)+'</span></strong>';$('latest').innerHTML='<div class="data value-row">'+icon('calendar')+'<span class="data-label">Дата замены</span>'+valueCapsule('calendar',e?fmt(e.date):null,'Не указана')+'</div><div class="data value-row">'+icon('gauge')+'<span class="data-label">Замена на пробеге</span>'+valueCapsule('road',e?e.mileage:null,'Не указан',true)+'</div><div class="data value-row accent">'+icon('drop')+'<div class="next-block"><span class="data-label">Следующая замена</span>'+valueCapsule('road',e?e.next:null,'Не указана',true)+'</div></div>';if(e){
- const date=$('latest').firstElementChild;
- date.innerHTML='<span class="data-label">Интервал</span>'+valueCapsule('road',e.next-e.mileage,'',true);
- $('latest').append(date);
- const row=document.createElement('div');row.className='data oil-data';row.innerHTML=icon('oil')+'<span class="oil-text"><span class="data-label">Дата и масло</span><strong></strong></span>';row.querySelector('strong').textContent=fmt(e.date)+' · '+(e.oilName&&e.oilName.trim()||'Не указано');$('latest').append(row);}$('records').textContent='';if(!list.length){const p=document.createElement('p');p.className='empty';p.textContent='История пока пуста.';const art=document.createElement('div');art.className='history-art';art.setAttribute('aria-hidden','true');$('records').append(art);$('records').append(p)}list.forEach((e,i)=>{const b=document.createElement('button');b.className='record';b.innerHTML=`${icon('oil')}<span class="details"><span class="top"><strong>№ ${list.length-i}</strong><strong>${fmt(e.date)}</strong></span><span class="muted">Замена: ${km(e.mileage)}<br>Следующая: ${km(e.next)}</span></span>›`;if(e.oilName&&e.oilName.trim()){const oil=document.createElement('span');oil.className='oil-history';oil.textContent='Масло: '+e.oilName;b.querySelector('.details').appendChild(oil);}b.onclick=()=>openEntry(e);$('records').append(b)})}function show(page){document.documentElement.classList.toggle('home-locked',page==='home');document.body.classList.toggle('home-locked',page==='home');document.querySelectorAll('.screen').forEach(x=>x.hidden=x.id!==page);document.querySelectorAll('.nav button').forEach(x=>{x.classList.toggle('active',x.dataset.go===page||(page.startsWith('guide-')&&x.dataset.go==='guide')||(['backup','about','interval','car'].includes(page))&&x.dataset.go==='settings');if(x.dataset.go===page)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});const home=page==='home';document.querySelector('header').classList.toggle('home-header',home);$('backBtn').hidden=home;$('backBtn').innerHTML=icon('back');$('backBtn').onclick=()=>show(page.startsWith('guide-')?'guide':['backup','about','interval','car'].includes(page)?'settings':'home');$('headerTitle').textContent=page==='add'?$('formTitle').textContent:({history:'История замен',car:'Мой Infiniti',settings:'Настройки',backup:'Резервная копия',about:'О приложении',interval:'Интервал замены',guide:'Справочник','guide-parts':'Запчасти','guide-fluids':'Масла и жидкости','guide-maintenance':'Регламент ТО','guide-repair':'Ремонт и обслуживание','guide-faults':'Типичные неисправности','guide-obd':'Коды ошибок (OBD-II)','guide-specs':'Характеристики','guide-fuses':'Предохранители и реле'}[page]||'');document.querySelector('.nav').hidden=page==='add';if(page==='car'){loadCarForm()}else{garageStep=0;document.body.classList.remove('garage-wizard-open')}if(page==='interval')loadDefaultIntervalForm();if(page==='guide'||page.startsWith('guide-'))renderGuide(page);render();document.activeElement&&document.activeElement.blur&&document.activeElement.blur();document.querySelector('.shell>main').scrollTop=0;window.scrollTo(0,0);if(window.fitOilHome)window.fitOilHome()}const intervalKey=key+'-last-interval', intervalPresets=[5000,6000,7000,8000,10000];let legacyZero=false;
+ const isFx=profile.m?.id==='fx-s50-early';
+ document.body.classList.toggle('mountains',isFx);
+ $('home').style.setProperty('--photo',isFx?'var(--fx)':profile.m?'url(art/collection/silver/'+photoKey(profile.m)+'.webp)':'url(art/headlight.webp)');
+ $('settingsCar').textContent=car||'Указать автомобиль';
+ $('settingsIntervalLabel').textContent=km(getDefaultInterval());
+ const list=ordered(),e=list[0];
+ $('due').textContent=e?km(e.next):'— км';
+ $('previous').textContent=e?km(e.mileage):'— км';
+ $('gap').textContent=km(e?e.next-e.mileage:getDefaultInterval());
+ const records=$('records');records.replaceChildren();
+ if(!e){
+  const empty=document.createElement('button');empty.className='empty glass';
+  empty.innerHTML=icon('drop')+'<strong>Записей пока нет</strong>Добавить первую замену';
+  empty.onclick=()=>openEntry();records.append(empty);
+ }
+ for(const item of list){
+  const b=document.createElement('button');b.className='record glass';
+  b.innerHTML=icon('drop')+'<span><strong>'+km(item.mileage)+'</strong>'+fmt(item.date)+'</span>›';
+  b.onclick=()=>openEntry(item);records.append(b)
+ }
+}
+function show(page){document.body.dataset.page=page;document.querySelectorAll('.screen').forEach(x=>x.hidden=x.id!==page);document.querySelectorAll('.nav button').forEach(x=>{x.classList.toggle('active',x.dataset.go===page||(page.startsWith('guide-')&&x.dataset.go==='guide')||(['backup','about','interval','car'].includes(page))&&x.dataset.go==='settings');if(x.dataset.go===page)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});const home=page==='home';document.querySelector('header').classList.toggle('home-header',home);$('backBtn').hidden=home;$('backBtn').innerHTML=icon('back');$('backBtn').onclick=()=>show(page.startsWith('guide-')?'guide':['backup','about','interval','car'].includes(page)?'settings':'home');$('headerTitle').textContent=page==='add'?$('formTitle').textContent:({history:'История замен',car:'Мой Infiniti',settings:'Настройки',backup:'Резервная копия',about:'О приложении',interval:'Интервал замены',guide:'Справочник','guide-parts':'Запчасти','guide-fluids':'Масла и жидкости','guide-maintenance':'Регламент ТО','guide-repair':'Ремонт','guide-faults':'Неисправности','guide-obd':'Коды ошибок','guide-specs':'Характеристики','guide-fuses':'Предохранители'}[page]||'');document.querySelector('.nav').hidden=false;if(page==='car'){loadCarForm()}else{garageStep=0;document.body.classList.remove('garage-wizard-open')}if(page==='interval')loadDefaultIntervalForm();if(page==='guide'||page.startsWith('guide-'))renderGuide(page);render();document.activeElement&&document.activeElement.blur&&document.activeElement.blur();document.querySelector('.shell>main').scrollTop=0;window.scrollTo(0,0);if(window.fitOilHome)window.fitOilHome()}const intervalKey=key+'-last-interval', intervalPresets=[5000,6000,7000,8000,10000];let legacyZero=false;
 function getLastInterval(){try{const v=Number(localStorage.getItem(intervalKey));if(integer(v)&&v>0)return v}catch(e){}return 6000}
 function getDefaultInterval(){return state.defaultInterval??getLastInterval()}
 function rememberInterval(v){if(v>0)try{localStorage.setItem(intervalKey,String(v))}catch(e){}}
@@ -1308,8 +115,8 @@ function calculatedNext(){const mileage=$('mileage').valueAsNumber, distance=sel
 function refreshInterval(){const custom=$('intervalChoice').value==='custom';$('customWrap').hidden=!custom;$('customInterval').disabled=!custom;$('customInterval').required=custom;const next=calculatedNext();$('nextDisplay').textContent=integer(next)?km(next):'— км'}
 function setIntervalChoice(distance){$('customInterval').min=legacyZero?'0':'1';$('customInterval').value=intervalPresets.includes(distance)?'':distance;$('intervalChoice').value=intervalPresets.includes(distance)?String(distance):'custom';refreshInterval()}
 $('intervalChoice').addEventListener('change',refreshInterval);$('customInterval').addEventListener('input',refreshInterval);$('mileage').addEventListener('input',refreshInterval);
-function openEntry(e){editing=e?e.id:null;$('formTitle').textContent=e?'Редактирование':'Новая замена';$('date').value=e?e.date:today();$('dateDisplay').textContent=fmt($('date').value);$('mileage').value=e?e.mileage:'';legacyZero=!!(e&&e.next===e.mileage);setIntervalChoice(e?e.next-e.mileage:getDefaultInterval());$('oilName').value=e&&e.oilName||'';$('formError').textContent='';$('deleteEntry').classList.toggle('hidden',!e);show('add')}document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>b.dataset.go==='add'?openEntry():show(b.dataset.go));$('date').oninput=()=>$('dateDisplay').textContent=$('date').value?fmt($('date').value):'—';$('entryForm').onsubmit=ev=>{ev.preventDefault();const date=$('date').value,mileage=$('mileage').valueAsNumber,next=calculatedNext();if(!validDate(date)||!integer(mileage)||!integer(next)||next<mileage){$('formError').textContent='Проверьте пробег и интервал следующей замены.';return}const id=editing||((window.crypto&&window.crypto.randomUUID)?window.crypto.randomUUID():`${Date.now()}-${Math.random()}`);const oilName=$('oilName').value.trim();const entry={id,date,mileage,next,oilName};const candidate={...state,entries:editing?state.entries.map(e=>e.id===id?entry:e):[...state.entries,entry]};if(save(candidate)){if(state.defaultInterval===undefined&&!editing)rememberInterval(next-mileage);show('home');notify('Запись сохранена')}};function askGlass(title,description,action,danger=false){
- const dialog=$('glassPrompt');
+function openEntry(e){editing=e?e.id:null;$('formTitle').textContent=e?'Изменить запись':'Новая замена';$('date').value=e?e.date:today();$('dateDisplay').textContent=fmt($('date').value);$('mileage').value=e?e.mileage:'';legacyZero=!!(e&&e.next===e.mileage);setIntervalChoice(e?e.next-e.mileage:getDefaultInterval());$('oilName').value=e&&e.oilName||'';$('formError').textContent='';$('deleteEntry').classList.toggle('hidden',!e);show('add')}document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>b.dataset.go==='add'?openEntry():show(b.dataset.go));$('date').oninput=()=>$('dateDisplay').textContent=$('date').value?fmt($('date').value):'—';$('entryForm').onsubmit=ev=>{ev.preventDefault();const date=$('date').value,mileage=$('mileage').valueAsNumber,next=calculatedNext();if(!validDate(date)||!integer(mileage)||!integer(next)||next<mileage){$('formError').textContent='Проверьте пробег и интервал следующей замены.';return}const id=editing||((window.crypto&&window.crypto.randomUUID)?window.crypto.randomUUID():`${Date.now()}-${Math.random()}`);const oilName=$('oilName').value.trim();const entry={id,date,mileage,next,oilName};const candidate={...state,entries:editing?state.entries.map(e=>e.id===id?entry:e):[...state.entries,entry]};if(save(candidate)){if(state.defaultInterval===undefined&&!editing)rememberInterval(next-mileage);show('home');notify('Запись сохранена')}};function askGlass(title,description,action,danger=false){
+ const dialog=$('glassPrompt');dialog.classList.toggle('welcome',action==='Выбрать автомобиль');
  if(!dialog.showModal)return Promise.resolve(confirm(title+' '+description));
  $('promptTitle').textContent=title;$('promptBody').textContent=description;
  $('promptYes').textContent=action;$('promptYes').className=danger?'remove':'accept';
@@ -1363,7 +170,7 @@ function engineBadge(v){return (INFINITI_CATALOG.engineSpecs[v]||'Двигате
 function paintGarage(){
  const m=garageSelected,v=$('model').value,art=$('garageArt');
  const artId=m?m.id:'none';
- if(art.dataset.rendered!==artId){art.innerHTML=m?vehicleArt(m):'';art.dataset.rendered=artId}
+ if(art.dataset.rendered!==artId){art.innerHTML=m?.id==='fx-s50-early'?'<img src="art/fx-dusk.webp" alt="">':m?vehicleArt(m):'';art.dataset.rendered=artId}
  art.classList.toggle('has-model',!!m);art.classList.toggle('has-raster',!!photoKey(m));
  $('garageName').textContent=v?'INFINITI '+v.replace(/\s*\(.+\)$/,''):'Ваш Infiniti';
  $('garageSubtitle').textContent=m?[m.generation,$('year').value,m.body].filter(Boolean).join(' · '):v?'Уточните поколение в каталоге':'Выберите автомобиль';
@@ -1521,10 +328,10 @@ function renderDiagnostics(root,p){
  root.append(banner);
  gNote(root,'Русские расшифровки доступны для части кодов; оригинальные определения без проверенного перевода остаются отдельно в открытой базе. Сверяйте коды производителя с блоком управления.');
  gNote(root,old?'Для этого года стандартный OBD-II может не поддерживаться. Используйте руководство и соответствующий сканер.':'Общие P/B/C/U, отдельно справочные Nissan/Infiniti и подтверждённые в индексе модели. Не каждый код поддерживается вашим ЭБУ. Описания открытой базы не заменяют заводской диагноз.');
- const search=gEl('input','guide-search');search.type='search';search.placeholder='Код, например P0420, или название';search.setAttribute('aria-label','Поиск кода');root.append(search);
+ const search=gEl('input','guide-search');search.type='search';search.placeholder='Код, например P0420, или название';search.setAttribute('aria-label','Поиск кода');root.prepend(search);
  let scope='all',family='all',limit=40;
  const filters=gEl('div','guide-tabs'),types=gEl('div','guide-tabs'),status=gEl('p','guide-dtc-count'),list=gEl('div','guide-list'),more=gEl('button','secondary','Показать ещё 40');
- root.append(filters,types,status,list,more);
+ search.after(filters,types);root.append(status,list,more);
  const labels={generic:'Общий OBD-II',infiniti:'Infiniti · справочный',nissan:'Nissan · справочный',factory:fx09?'В списке FX35/FX50 2009':'В индексе FX35 2003'};
  function filterButtons(el,values,selected,onchange){for(const [v,label] of values){const b=gEl('button','guide-tab',label);b.type='button';b.classList.toggle('selected',v===selected);b.setAttribute('aria-pressed',String(v===selected));b.onclick=()=>{for(const x of el.children){x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b))}onchange(v);limit=40;draw()};el.append(b)}}
  filterButtons(filters,[['all','Все'],['factory','Мой автомобиль'],['infiniti','Infiniti'],['nissan','Nissan'],['generic','OBD-II']],scope,v=>scope=v);
@@ -1643,8 +450,8 @@ function gCard(parent,title,sub,ico,body,source){
  if(source)detail.append(gSource(source));d.append(detail);d.dataset.search=[title,sub,typeof body==='string'?body:body.join(' ')].join(' ').toLowerCase();parent.append(d);return d
 }
 function gSearch(root,items,placeholder,categories){
- const search=gEl('input','guide-search');search.type='search';search.placeholder=placeholder;search.setAttribute('aria-label',placeholder);root.append(search);
- let active='Все';const tabs=gEl('div','guide-tabs');root.append(tabs);
+ const search=gEl('input','guide-search');search.type='search';search.placeholder=placeholder;search.setAttribute('aria-label',placeholder);root.prepend(search);
+ let active='Все';const tabs=gEl('div','guide-tabs');search.after(tabs);
  const list=gEl('div','guide-list'),empty=gEl('p','guide-empty','Ничего не найдено');empty.hidden=true;root.append(list,empty);
  const filter=()=>{const q=search.value.toLowerCase().trim().replace(/[-\s]/g,'');let count=0;for(const item of items){const visible=(active==='Все'||item.category===active)&&(!q||item.el.dataset.search.replace(/[-\s]/g,'').includes(q));item.el.hidden=!visible;if(visible)count++}empty.hidden=count>0};
  for(const cat of ['Все',...categories]){const btn=gEl('button','guide-tab',cat);btn.type='button';btn.classList.toggle('selected',cat===active);btn.setAttribute('aria-pressed',String(cat===active));btn.onclick=()=>{active=cat;for(const b of tabs.children){b.classList.toggle('selected',b===btn);b.setAttribute('aria-pressed',String(b===btn))}filter()};tabs.append(btn)}
@@ -1653,15 +460,18 @@ function gSearch(root,items,placeholder,categories){
 function renderGuide(page){
  const p=guideProfile(),label=[p.c.model,p.c.year,p.engine,p.c.drive].filter(Boolean).join(' · ');
  if(page==='guide'){
-  const vehicle=$('guideVehicle');vehicle.replaceChildren();const info=gEl('div','guide-vehicle-info');info.append(gEl('small','','Ваш автомобиль'),gEl('h2','',p.name?'INFINITI '+p.name:'Автомобиль не выбран'),gEl('p','',[p.m?.generation,p.c.year,p.engine,p.c.drive].filter(Boolean).join(' · ')||'Укажите автомобиль в настройках'));
-  vehicle.append(info);if(p.m){const img=gEl('img','guide-car-art');img.src='art/collection/silver/'+photoKey(p.m)+'.webp';img.alt='';vehicle.append(img)}else{const btn=gEl('button','guide-setup','Перейти в настройки');btn.type='button';btn.onclick=()=>show('settings');info.append(btn)}
+  const vehicle=$('guideVehicle');vehicle.replaceChildren();const info=gEl('div','guide-vehicle-info');info.append(gEl('small','','Ваш автомобиль'),gEl('h2','',p.name?'INFINITI '+[p.name,p.m?.generation,p.c.year?'('+p.c.year+')':''].filter(Boolean).join(' '):'Автомобиль не выбран'),gEl('p','',[p.m?.generation,p.c.year,p.engine,p.c.drive].filter(Boolean).join(' · ')||'Укажите автомобиль в настройках'));
+  vehicle.append(info);if(p.m){const img=gEl('img','guide-car-art');img.src=p.m.id==='fx-s50-early'?'art/fx-dusk.webp':'art/collection/silver/'+photoKey(p.m)+'.webp';img.alt='';vehicle.append(img)}else{const btn=gEl('button','guide-setup','Перейти в настройки');btn.type='button';btn.onclick=()=>show('settings');info.append(btn)}
   const cats=$('guideCategories');cats.replaceChildren();
-  for(const item of guideData.sections){const btn=gEl('button','guide-category');btn.type='button';btn.style.setProperty('--guide-art',"url('art/"+item.art+".webp')");const ic=gEl('span','guide-icon');ic.innerHTML=icon(item.icon);const words=gEl('span','guide-label');words.append(gEl('strong','',item.title),gEl('small','',item.subtitle));btn.append(ic,words,gEl('span','guide-chevron','›'));btn.onclick=()=>show('guide-'+item.id);cats.append(btn)}
+  for(const item of guideData.sections){const btn=gEl('button','guide-category');btn.type='button';btn.setAttribute('aria-label',item.title);const ic=gEl('span','guide-icon');ic.innerHTML=icon(item.icon);const words=gEl('span','guide-label');words.append(gEl('strong','',({fluids:'Жидкости',repair:'Ремонт',faults:'Неисправности',obd:'Коды ошибок',specs:'Характеристики',fuses:'Предохранители'})[item.id]||item.title),gEl('small','',item.title+' · '+item.subtitle));btn.append(ic,words,gEl('span','guide-chevron','›'));btn.onclick=()=>show('guide-'+item.id);cats.append(btn)}
   $('guideCoverage').textContent=p.m?'Справочник для РФ. Данные привязаны к профилю; непроверенные значения не подставляются.':'Общие материалы. Выберите автомобиль для уточнения данных.';return
  }
  const id=page.slice(6),screen=$(page),root=screen.querySelector('.guide-content');root.replaceChildren();screen.querySelector('.guide-context').textContent=label||'Автомобиль не выбран';
  const items=[],temp=gEl('div','');const add=(cat,title,sub,ico,body,source)=>items.push({category:cat,el:gCard(temp,title,sub,ico,body,source)});
- ruContext(root,p,id);
+ const sources=gEl('details','guide-sources');
+ sources.append(gEl('summary','','Источники и каталоги'));
+ ruContext(sources,p,id);
+ if(sources.children.length>1)root.append(sources);
  if(id==='fuses'){if(p.m?.generation==='S51'&&fxProfile(p)&&p.diesel){gCard(root,'FX30d · отдельный дизельный IPDM','284B7-1BY0A · пример номера','engine','Бензиновая схема не подходит автоматически. Сверьте номер блока, маркировку на крышке, VIN и точный год. Фото корпуса доступно в российском каталоге.','fxIpdm9');gCard(root,'Цепи дизеля','Свечи накаливания · ECM · EGR · DPF','engine','Номиналы и номера этих цепей не подтверждены по дизельной схеме; не используйте бензиновые номиналы. Для поиска откройте руководство V9X.','fxManual');root.append(gSource('fxManual'));return}if(p.m?.generation==='S51'&&fxProfile(p)&&!p.diesel){renderFX51Fuses(root,p);return}renderFuses(root,p);return}
  if(id==='parts'){
   if(fxProfile(p)){const d=gEl('details','guide-card');const h=gEl('summary','guide-row');h.append(gEl('strong','','Полный каталог узлов FX · поиск по VIN'));d.append(h);const body=gEl('div','guide-expanded');for(const [cat,desc] of INFINITI_FX_WORKSHOP.systems){body.append(gEl('strong','',cat),gEl('p','',desc))}body.append(gSource('ruVin'),gSource('fxEpc'),gSource('fxPartsAll'),gSource('fxUsed'));if(p.m.generation==='S51')body.append(gSource('fxParts51'));d.append(body);root.append(d)}
@@ -1727,10 +537,10 @@ function renderGuide(page){
   if(fxProfile(p)&&p.diesel){const panel=gEl('div','guide-list');gNote(panel,'Коды из практики диагностики именно FX30d / QX70d; не полный заводской перечень.');for(const [code,title,desc,src] of INFINITI_FX_WORKSHOP.dieselCodes)gCard(panel,code,title,'engine',desc,src);root.append(panel)}
   if(fxProfile(p)){root.append(gSource('fxManual'));if(p.m.generation==='S50'&&Number(p.c.year)===2003)root.append(gSource('fxDtc03'));if(p.m.generation==='S50'&&Number(p.c.year)===2008)root.append(gSource('fxDtc08'));if(p.m.generation==='S51'&&!p.diesel&&Number(p.c.year)===2011)root.append(gSource('fxDtc11'));if(p.m.generation==='S51'&&['VQ35HR','VK50VE'].includes(p.engine)&&Number(p.c.year)===2009)root.append(gSource('fxDtc09'));}renderDiagnostics(root,p)
  }else if(id==='specs'){
-  if(p.m){const hero=gEl('div','guide-detail-hero guide-spec-art');const img=gEl('img','');img.src='art/collection/silver/'+photoKey(p.m)+'.webp';img.alt='';hero.append(img);root.append(hero)}
+  if(p.m){const hero=gEl('div','guide-detail-hero guide-spec-art');const img=gEl('img','');img.src=p.m.id==='fx-s50-early'?'art/fx-dusk.webp':'art/collection/silver/'+photoKey(p.m)+'.webp';img.alt='';hero.append(img);root.append(hero)}
   const r=ruSpec(p), table=gEl('div','guide-spec-table');
   const drive={AWD:'Полный (AWD)',RWD:'Задний (RWD)',FWD:'Передний (FWD)'};
-  const fields=[['Модель',p.name?'INFINITI '+p.name:p.c.model],['Поколение',p.m?.generation],['Кузов',p.m?.body],['Год выпуска',p.c.year],['Двигатель',p.engine],['Объём / конфигурация',r?.[9]?r[9]+' см³ · '+p.spec:p.spec],['Привод',drive[p.c.drive]],['Мощность',r?r[6]+' л.с.':'Нет локально проверенного значения'],['Крутящий момент',r?r[7]+' Н·м':'Нет локально проверенного значения'],['Коробка передач',r?.[8]||'Уточнить по комплектации'],...Object.entries(r?.[12]||{})];
+  const fields=[['Модель',p.name?'INFINITI '+[p.name,p.m?.generation,p.c.year?'('+p.c.year+')':''].filter(Boolean).join(' '):p.c.model],['Поколение',p.m?.generation],['Кузов',p.m?.body],['Год выпуска',p.c.year],['Двигатель',p.engine],['Объём / конфигурация',r?.[9]?r[9]+' см³ · '+p.spec:p.spec],['Привод',drive[p.c.drive]],['Мощность',r?r[6]+' л.с.':'Нет локально проверенного значения'],['Крутящий момент',r?r[7]+' Н·м':'Нет локально проверенного значения'],['Коробка передач',r?.[8]||'Уточнить по комплектации'],...Object.entries(r?.[12]||{})];
   for(const [key,val] of fields){const row=gEl('div','guide-spec-row');row.append(gEl('span','',key),gEl('strong','',val||'Не указано'));table.append(row)}root.append(table);
   if(r){gNote(root,'Справочная комплектация: '+r[11]+'. Российский источник; не идентификация по VIN. Мощность для документов сверяйте по ПТС/ЭПТС.');gLink(root,'Источник характеристик · Дром',r[10])}else gNote(root,'Для этой комбинации двигателя, года и привода локальные характеристики ещё не подтверждены. Выберите точную комплектацию в каталоге выше. Значения не подставляются от похожих моделей.');
   fxSpecExtra(root,p);
@@ -1748,7 +558,7 @@ $('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createOb
 },750);
 /* Build 6: PWA install, update and responsive viewport. */
 (function(){
-  const BUILD=37, install=$('installApp'), update=$('updateApp'), guide=$('installGuide'), row=$('pwaActions');
+  const BUILD=38, install=$('installApp'), update=$('updateApp'), guide=$('installGuide'), row=$('pwaActions');
   const media=window.matchMedia('(display-mode: standalone)'), vv=window.visualViewport;
   let promptEvent=null, installed=false, latest=BUILD, registration=null, updating=false, checkPromise=null, updateTimer=null;
   const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
